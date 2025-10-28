@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/producer/get_cancel_use_producer_request_prd806x1" xmlns:bons2="http://ei/producer/get_cancel_use_producer_reply_prd806x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/producer/producer_cancel_use_retrieval_prd806x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProducerCancelUseRetrievalPRD806X1" targetNamespace="http://ei/producer/producer_cancel_use_retrieval_prd806x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_cancel_use_retrieval_prd806x1" xmlns:bons1="http://ei/producer/get_cancel_use_producer_request_prd806x1" xmlns:bons2="http://ei/producer/get_cancel_use_producer_reply_prd806x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/producer/producer_cancel_use_retrieval_prd806x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_cancel_use_producer_reply_prd806x1" schemaLocation="GetCancelUseProducerReply.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_cancel_use_producer_request_prd806x1" schemaLocation="GetCancelUseProducerRequest.xsd"/>
+      <xsd:element name="GetCancelUseProducer">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCancelUseProducerRequest" nillable="true" type="bons1:GetCancelUseProducerRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCancelUseProducerResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCancelUseProducerReply" nillable="true" type="bons2:GetCancelUseProducerReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault_element" nillable="true" type="bons3:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetCancelUseProducerRequestMsg">
+    <wsdl:part element="tns:GetCancelUseProducer" name="GetCancelUseProducerParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCancelUseProducerResponseMsg">
+    <wsdl:part element="tns:GetCancelUseProducerResponse" name="GetCancelUseProducerResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCancelUseProducer_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault_element" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerCancelUseRetrievalPRD806X1">
+    <wsdl:operation name="GetCancelUseProducer">
+      <wsdl:input message="tns:GetCancelUseProducerRequestMsg" name="GetCancelUseProducerRequest"/>
+      <wsdl:output message="tns:GetCancelUseProducerResponseMsg" name="GetCancelUseProducerResponse"/>
+            <wsdl:fault message="tns:GetCancelUseProducer_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

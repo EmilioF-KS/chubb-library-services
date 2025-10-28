@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/corporate/get_booking_entry_typel_crp4x1">
+	<xsd:complexType name="GetBookingEntryTypeReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="BookingEntryTypeCode" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains a code identifying the type of financial booking transaction being processed.
+The E1T00271 Corporate Table contains valid values for this element in the "ENT_TY_C" column and the rows relevant to booking.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BookingEntryTypeAbbreviation" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains an abbreviation identifying the type of financial booking transaction being processed.
+The E1T00271 Corporate Table contains valid values for this element in the "ENT_TY_AB" column and the rows relevant to booking.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BookingEntryTypeName" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains the name of financial booking transaction type being processed.
+The E1T00271 Corporate Table contains valid values for this element in the "ENT_TY_N" column and the rows relevant to booking</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

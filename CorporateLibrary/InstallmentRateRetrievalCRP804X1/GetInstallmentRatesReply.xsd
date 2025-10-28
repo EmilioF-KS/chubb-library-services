@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_installment_rates_reply_crp804x1">
+	<xsd:complexType name="GetInstallmentRatesReply">
+		<xsd:sequence>			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanMinPolicyTermInMonths" type="xsd:integer">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanMaxPolicyTermInMonths" type="xsd:integer">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="NumberOfPremiumPayments"
+				type="xsd:integer">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentIntervalNumber" type="xsd:integer">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentInitialInstallmentPercent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentFinalInstallmentPercent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim1Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim2Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim3Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim4Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim5Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim6Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim7Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim8Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim9Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumPaymentPlanInterim10Percent" type="xsd:decimal">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PremiumPaymentPlanTypeCode"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="NonStandPremiumPaymentScheduleIndicator" type="xsd:string">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

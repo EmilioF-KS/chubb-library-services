@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?><schema xmlns="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ei/location/elgps007_request" xmlns:td="http://www.ibm.com/cam/2005/typedescriptor" xmlns:xsd1="http://ei/location/elgps007_request">
+  <complexType name="ELGPS020Request">
+    <annotation>
+      <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+        <td:typeDescriptorCT>
+          <td:aggregateInstanceTD accessor="readWrite" attributeInBit="false" contentSize="57" offset="0" size="57">
+            <td:platformInfo defaultAddressSize="mode32" defaultBigEndian="true" defaultCodepage="ISO-8859-1" defaultExternalDecimalSign="ascii" defaultFloatType="ieeeNonExtended" language="COBOL"/>
+          </td:aggregateInstanceTD>
+        </td:typeDescriptorCT>
+      </appinfo>
+    </annotation>
+    <sequence>
+      <element name="REQUEST_ELGPS020_ZIP_5">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="5" offset="0" size="5">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="5"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="5"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="REQUEST_ELGPS020_STATE">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2" offset="5" size="2">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="2"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="2"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="REQUEST_ELGPS020_HOUSE_NUM">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="11" offset="7" size="11">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="11"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="11"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="REQUEST_ELGPS020_PRE_DIR">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2" offset="18" size="2">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="2"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="2"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="REQUEST_ELGPS020_STR_NAME">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="30" offset="20" size="30">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="30"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="30"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="REQUEST_ELGPS020_STR_TYPE">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="4" offset="50" size="4">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="4"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="4"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="REQUEST_ELGPS020_POST_DIR">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2" offset="54" size="2">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="2"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="2"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="REQUEST_ELGPS020_PERS_LOC_IND">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="1" offset="56" size="1">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="1"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <annotation>
+    <appinfo source="commonj.connector.asi">
+      <asi:annotationSet xmlns:asi="commonj.connector.asi" asiNSURI="http://www.ibm.com/cam/2005/typedescriptor" asiSchemaLocation="TypeDescriptor.xsd"/>
+    </appinfo>
+  </annotation>
+</schema>

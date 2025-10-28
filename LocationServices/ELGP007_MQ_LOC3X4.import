@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:import xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:MQ="http://www.ibm.com/xmlns/prod/websphere/scdl/mq/6.0.0" xmlns:configuration_6.1.0="http://www.ibm.com/xmlns/prod/websphere/j2ca/configuration/6.1.0" xmlns:ns1="http://ei/location/elgps007" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="ELGP007_MQ_LOC3X4" name="ELGP007_MQ_LOC3X4">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="async" portType="ns1:EliasELGPS007">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="false"/>
+    </interface>
+  </interfaces>
+  <esbBinding xsi:type="MQ:MQImportBinding">
+    <connection target="jms/CORPORATE_MEDIATION_CF" targetAS="jms/replyQ_LOC3X4_ELGP007_AS">
+      <mqConfiguration>
+        <clientConfig>
+          <hostname></hostname>
+          <port>1414</port>
+          <channel></channel>
+        </clientConfig>
+      </mqConfiguration>
+    </connection>
+    <request>
+      <destination target="jms/requestQ_LOC3X4_ELGP007">
+        <queue></queue>
+      </destination>
+      <msgId>New</msgId>
+      <replyTo>Override</replyTo>
+      <msgType>Override</msgType>
+      <bodyDataBinding>ei.location.elgps007request.cobol.mq.ELGPS007RequestDataBinding</bodyDataBinding>
+    </request>
+    <response>
+      <destination target="jms/replyQ_LOC3X4_ELGP007">
+        <queue></queue>
+      </destination>
+      <bodyDataBinding>ei.location.elgps007reply.cobol.mq.ELGPS007ReplyDataBinding</bodyDataBinding>
+    </response>
+    <methodBinding inputDataBindingType="ei.location.elgps007request.cobol.mq.ELGPS007RequestDataBinding" method="Get4WallAggregation" outputDataBindingType="ei.location.elgps007reply.cobol.mq.ELGPS007ReplyDataBinding"/>
+    <responseCorrelationScheme>MsgIdCopiedFromMsgId</responseCorrelationScheme>
+  </esbBinding>
+</scdl:import>

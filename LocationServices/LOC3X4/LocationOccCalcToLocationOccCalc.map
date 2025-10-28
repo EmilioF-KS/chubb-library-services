@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:LocationOccCalcToLocationOccCalc="http://LocationServices/LOC3X4" xmlns:LocationOccupancyCalculation="http://ei/core/location_occupancy_calculation" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>LocationOccCalcToLocationOccCalc</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="LocationOccupancyCalculation:LocationOccupancyCalculation" name="LocationOccupancyCalculation"/>
+  <map:outputBusinessObjectVariable businessObjectRef="LocationOccupancyCalculation:LocationOccupancyCalculation" name="LocationOccupancyCalculation_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationOccupancyCalculation" property="LocationOccupancyCalcName"/>
+      <map:output businessObjectVariableRef="LocationOccupancyCalculation_1" property="LocationOccupancyCalcName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationOccupancyCalculation" property="LocationOccupancyCalcAmount"/>
+      <map:output businessObjectVariableRef="LocationOccupancyCalculation_1" property="LocationOccupancyCalcAmount"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationOccupancyCalculation" property="LocationOccupancyCalcValue"/>
+      <map:output businessObjectVariableRef="LocationOccupancyCalculation_1" property="LocationOccupancyCalcValue"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

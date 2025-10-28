@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/corporate/get_insurer_request_crp7x2" xmlns:bons2="http://ei/core/extended_insurerx1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_insurer_list_reply_crp7x2" xmlns:tns="http://ei/corporate/insurer_retrieval_crp7x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="InsurerRetrievalCRP7X2" targetNamespace="http://ei/corporate/insurer_retrieval_crp7x2">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/insurer_retrieval_crp7x2" xmlns:bons1="http://ei/corporate/get_insurer_request_crp7x2" xmlns:bons2="http://ei/core/extended_insurerx1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_insurer_list_reply_crp7x2" xmlns:tns="http://ei/corporate/insurer_retrieval_crp7x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/corporate/get_insurer_list_reply_crp7x2" schemaLocation="GetInsurerListReply.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/core/extended_insurerx1" schemaLocation="../Schemas/ExtendedInsurerX1.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_insurer_request_crp7x2" schemaLocation="GetInsurerRequest.xsd"/>
+      <xsd:element name="GetInsurer7X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsurerRequest" nillable="true" type="bons1:GetInsurerRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetInsurer7X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ExtendedInsurer" nillable="true" type="bons2:ExtendedInsurer"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+      <xsd:element name="GetInsurerList7X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element maxOccurs="1" minOccurs="0" name="AsOfDate" nillable="true" type="xsd:date"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetInsurerList7X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsurerListReply" nillable="true" type="bons4:GetInsurerListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetInsurer7X2RequestMsg">
+    <wsdl:part element="tns:GetInsurer7X2" name="GetInsurer7X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurer7X2ResponseMsg">
+    <wsdl:part element="tns:GetInsurer7X2Response" name="GetInsurer7X2Result"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurer7X2_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurerList7X2RequestMsg">
+    <wsdl:part element="tns:GetInsurerList7X2" name="GetInsurerList7X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurerList7X2ResponseMsg">
+    <wsdl:part element="tns:GetInsurerList7X2Response" name="GetInsurerList7X2Result"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurerList7X2_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="InsurerRetrievalCRP7X2">
+    <wsdl:operation name="GetInsurer7X2">
+      <wsdl:input message="tns:GetInsurer7X2RequestMsg" name="GetInsurer7X2Request"/>
+      <wsdl:output message="tns:GetInsurer7X2ResponseMsg" name="GetInsurer7X2Response"/>
+      <wsdl:fault message="tns:GetInsurer7X2_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetInsurerList7X2">
+      <wsdl:input message="tns:GetInsurerList7X2RequestMsg" name="GetInsurerList7X2Request"/>
+      <wsdl:output message="tns:GetInsurerList7X2ResponseMsg" name="GetInsurerList7X2Response"/>
+      <wsdl:fault message="tns:GetInsurerList7X2_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:bons0="http://ei/producer/producer_group_membership_information" targetNamespace="http://ei/producer/validate_producer_group_membership_reply_prd4x1">
+	<xsd:import namespace="http://ei/producer/producer_group_membership_information" schemaLocation="../Schemas/ProducerGroupMemershipInformation.xsd">
+	</xsd:import>
+	<xsd:complexType name="ValidateProducerGroupMembershipReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="ProducerGroupMembershipInformation" type="bons0:ProducerGroupMembershipInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerGroupTypeCode" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains of code that indentifies the nature of the Producer Group.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerGroupTypeName" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains a name that indentifies the nature of the Producer Group.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

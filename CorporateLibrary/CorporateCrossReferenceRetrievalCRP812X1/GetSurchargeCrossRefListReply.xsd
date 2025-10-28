@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_surcharge_cross_ref_list_reply_crp812x1"
+	xmlns:bons0="http://ei/corporate/get_surcharge_cross_ref_list_outputs_crp812x1"
+	xmlns:bons1="http://ei/core/status_informationx2">
+	<xsd:import schemaLocation="../Schemas/StatusInformationX2.xsd"
+		namespace="http://ei/core/status_informationx2">
+	</xsd:import>
+	<xsd:import schemaLocation="GetSurchargeCrossRefListOutputs.xsd"
+		namespace="http://ei/corporate/get_surcharge_cross_ref_list_outputs_crp812x1">
+	</xsd:import>
+	<xsd:complexType name="GetSurchargeCrossRefListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0"
+				name="GetSurchargeCrossRefListOutputs"
+				type="bons0:GetSurchargeCrossRefListOutputs"
+				maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons1:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

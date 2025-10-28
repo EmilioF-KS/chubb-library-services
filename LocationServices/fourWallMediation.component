@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:component xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mfc="http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0" xmlns:ns1="http://ei/location/location_retrieval_loc3x4m" xmlns:ns2="http://ei/location/elgps007" xmlns:ns3="http://service016.eliasEUZ.chubb.com" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="fourWallMediation" name="fourWallMediation">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:LocationRetrievalLOC3X4M">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="true"/>
+    </interface>
+  </interfaces>
+  <references>
+    <reference name="EliasELGPS007Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns2:EliasELGPS007"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <scdl:referenceQualifier xsi:type="scdl:DeliverAsyncAt"/>
+      <scdl:referenceQualifier xsi:type="scdl:ResponseExpiration" value="200000"/>
+      <wire target="ELGP007_MQ_LOC3X4"/>
+    </reference>
+  </references>
+  <implementation xsi:type="mfc:MediationFlowImplementation" mfcFile="LOC3X4/fourWallMediation.mfc">
+    <scdl:implementationQualifier xsi:type="scdl:Transaction" value="global"/>
+  </implementation>
+</scdl:component>

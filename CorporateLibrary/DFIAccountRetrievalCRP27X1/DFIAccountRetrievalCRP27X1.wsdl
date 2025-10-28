@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="DFIAccountRetrievalCRP27X1" targetNamespace="http://ei/corporate/dfi_account_retrieval_crp27x1" xmlns:bons1="http://ei/corporate/get_dfi_account_request_crp27x1" xmlns:bons2="http://ei/corporate/get_dfi_account_reply_crp27x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_dfi_account_list_request_crp27x1" xmlns:tns="http://ei/corporate/dfi_account_retrieval_crp27x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/dfi_account_retrieval_crp27x1" xmlns:bons0="http://ei/corporate/get_dfi_account_list_reply_crp27x1">
+            <xsd:import namespace="http://ei/corporate/get_dfi_account_list_reply_crp27x1" schemaLocation="GetDFIAccountListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_dfi_account_list_request_crp27x1" schemaLocation="GetDFIAccountListRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_dfi_account_reply_crp27x1" schemaLocation="GetDFIAccountReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_dfi_account_request_crp27x1" schemaLocation="GetDFIAccountRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetDFIAccount">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetDFIAccountRequest" nillable="true" type="bons1:GetDFIAccountRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetDFIAccountResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetDFIAccountReply" nillable="true" type="bons2:GetDFIAccountReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+      <xsd:element name="GetDFIAccountList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetDFIAccountListRequest" nillable="true" type="bons4:GetDFIAccountListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetDFIAccountListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetDFIAccountListReply" nillable="true" type="bons0:GetDFIAccountListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetDFIAccountRequestMsg">
+    <wsdl:part element="tns:GetDFIAccount" name="GetDFIAccountParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetDFIAccountResponseMsg">
+    <wsdl:part element="tns:GetDFIAccountResponse" name="GetDFIAccountResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetDFIAccount_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetDFIAccountListRequestMsg">
+    <wsdl:part element="tns:GetDFIAccountList" name="GetDFIAccountListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetDFIAccountListResponseMsg">
+    <wsdl:part element="tns:GetDFIAccountListResponse" name="GetDFIAccountListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetDFIAccountList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="DFIAccountRetrievalCRP27X1">
+    <wsdl:operation name="GetDFIAccount">
+      <wsdl:input message="tns:GetDFIAccountRequestMsg" name="GetDFIAccountRequest"/>
+      <wsdl:output message="tns:GetDFIAccountResponseMsg" name="GetDFIAccountResponse"/>
+      <wsdl:fault message="tns:GetDFIAccount_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDFIAccountList">
+      <wsdl:input message="tns:GetDFIAccountListRequestMsg" name="GetDFIAccountListRequest"/>
+      <wsdl:output message="tns:GetDFIAccountListResponseMsg" name="GetDFIAccountListResponse"/>
+      <wsdl:fault message="tns:GetDFIAccountList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

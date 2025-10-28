@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/naics_information_retrieval_crp9x1" xmlns:bons0="http://ei/corporate/naics_information_retrieval_crp9x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:this="http://ei/corporate/naics_information_retrieval_crp9x1_http" name="NAICSInformationRetrievalCRP9X1Http" targetNamespace="http://ei/corporate/naics_information_retrieval_crp9x1_http">
+  <wsdl:import location="NAICSInformationRetrievalCRP9X1.wsdl" namespace="http://ei/corporate/naics_information_retrieval_crp9x1"/>
+    <wsdl:binding name="NAICSInformationRetrievalCRP9X1HttpBinding" type="bons0:NAICSInformationRetrievalCRP9X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetNAICSInformationList">
+      <soap:operation soapAction="GetNAICSInformationList"/>
+      <wsdl:input name="GetNAICSInformationListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetNAICSInformationListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetNAICSInformation">
+      <soap:operation soapAction="GetNAICSInformation"/>
+      <wsdl:input name="GetNAICSInformationRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetNAICSInformationResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="NAICSInformationRetrievalCRP9X1HttpService">
+    <wsdl:port binding="this:NAICSInformationRetrievalCRP9X1HttpBinding" name="NAICSInformationRetrievalCRP9X1HTTP_NAICSInformationRetrievalCRP9X1HttpPort">
+      <soap:address location="http://localhost:9083/CorporateServicesWeb/sca/NAICSInformationRetrievalCRP9X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

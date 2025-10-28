@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="USPPCInformationRetrievalLOC809X1" targetNamespace="http://ei/location/us_ppc_information_retrieval_loc809x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/location/get_us_ppc_information_request_loc809x1" xmlns:bons3="http://ei/location/get_us_ppc_information_reply_loc809x1" xmlns:tns="http://ei/location/us_ppc_information_retrieval_loc809x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/us_ppc_information_retrieval_loc809x1">
+            <xsd:import namespace="http://ei/location/get_us_ppc_information_reply_loc809x1" schemaLocation="GetUSPPCInformationReply.xsd"/>
+            <xsd:import namespace="http://ei/location/get_us_ppc_information_request_loc809x1" schemaLocation="GetUSPPCInformationRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetUSPPCInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSPPCInformationRequest" nillable="true" type="bons2:GetUSPPCInformationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUSPPCInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSPPCInformationReply" nillable="true" type="bons3:GetUSPPCInformationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUSPPCInformationRequestMsg">
+    <wsdl:part element="tns:GetUSPPCInformation" name="GetUSPPCInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSPPCInformationResponseMsg">
+    <wsdl:part element="tns:GetUSPPCInformationResponse" name="GetUSPPCInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSPPCInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="USPPCInformationRetrievalLOC809X1">
+    <wsdl:operation name="GetUSPPCInformation">
+      <wsdl:input message="tns:GetUSPPCInformationRequestMsg" name="GetUSPPCInformationRequest"/>
+      <wsdl:output message="tns:GetUSPPCInformationResponseMsg" name="GetUSPPCInformationResponse"/>
+      <wsdl:fault message="tns:GetUSPPCInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

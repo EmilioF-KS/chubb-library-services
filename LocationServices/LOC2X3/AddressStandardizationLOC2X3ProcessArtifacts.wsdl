@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="AddressStandardizationLOC2X3Process" targetNamespace="http://LocationServices/LOC2X3/AddressStandardizationLOC2X3ProcessArtifacts" xmlns:plnk="http://schemas.xmlsoap.org/ws/2004/03/partner-link/" xmlns:tns="http://LocationServices/LOC2X3/AddressStandardizationLOC2X3ProcessArtifacts" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdl0="http://ei/location/address_standardization_loc2x3b" xmlns:wsdl1="http://ei/location/address_standardization_loc2x2" xmlns:wsdl2="http://ei/location/address_standardization_loc2x3m" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <plnk:partnerLinkType name="AddressStandardizationLOC2X3BPLT">
+    <plnk:role name="Interface">
+      <plnk:portType name="wsdl0:AddressStandardizationLOC2X3B"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+  <plnk:partnerLinkType name="AddressStandardizationLOC2X2PLT">
+    <plnk:role name="Interface">
+      <plnk:portType name="wsdl1:AddressStandardizationLOC2X2"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+  <plnk:partnerLinkType name="AddressStandardizationLOC2X3MPLT">
+    <plnk:role name="Interface">
+      <plnk:portType name="wsdl2:AddressStandardizationLOC2X3M"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+    <wsdl:import location="../AddressStandardizationLOC2X3B/AddressStandardizationLOC2X3B.wsdl" namespace="http://ei/location/address_standardization_loc2x3b"/>
+    <wsdl:import location="../AddressStandardizationLOC2X2/AddressStandardizationLOC2X2.wsdl" namespace="http://ei/location/address_standardization_loc2x2"/>
+    <wsdl:import location="../AddressStandardizationLOC2X3M/AddressStandardizationLOC2X3M.wsdl" namespace="http://ei/location/address_standardization_loc2x3m"/>
+</wsdl:definitions>

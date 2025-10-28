@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://cpi/core/apply_masterpiece_territory_selection_rules_reply_ebe801x1"
+	xmlns:bons0="http://cpi/core/status_information"
+	xmlns:bons2="http://cpi/core/masterpiece_territory"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import
+		schemaLocation="MasterpieceTerritoryInformation.xsd"
+		namespace="http://cpi/core/masterpiece_territory">
+	</xsd:import>
+	<xsd:import namespace="http://cpi/core/status_information"
+		schemaLocation="StatusInformation.xsd">
+	</xsd:import>
+	<xsd:complexType
+		name="ApplyMasterpieceTerritorySelectionRulesReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0"
+				name="MasterpieceTerritoryInformation"
+				type="bons2:MasterpieceTerritoryInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

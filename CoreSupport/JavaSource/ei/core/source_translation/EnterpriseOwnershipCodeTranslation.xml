@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bons0:TranslationEntries
+	xmlns:bons0="http://ei/core/source_translation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://ei/core/source_translation Translation.xsd">
+	
+	<TranslationEntry>
+		<SourceValue>ONE/TWO PERSON CORPORATION</SourceValue>
+		<TranslationCode>A</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>TRUST</SourceValue>
+		<TranslationCode>B</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>PUBLIC CORPORATION</SourceValue>
+		<TranslationCode>1</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>PRIVATE CORPORATION</SourceValue>
+		<TranslationCode>2</TranslationCode>
+	</TranslationEntry>
+		<TranslationEntry>
+		<SourceValue>NON PROFIT</SourceValue>
+		<TranslationCode>3</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>UNION</SourceValue>
+		<TranslationCode>4</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>GOVERNMENT</SourceValue>
+		<TranslationCode>5</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>PARTNERSHIP</SourceValue>
+		<TranslationCode>6</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>PROPRIETORSHIP</SourceValue>
+		<TranslationCode>7</TranslationCode>
+	</TranslationEntry>
+		<TranslationEntry>
+		<SourceValue>ASSOCIATION</SourceValue>
+		<TranslationCode>8</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>JOINT VENTURE</SourceValue>
+		<TranslationCode>9</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>A</SourceValue>
+		<TranslationCode>ONE/TWO PERSON CORPORATION</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>B</SourceValue>
+		<TranslationCode>TRUST</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>1</SourceValue>
+		<TranslationCode>PUBLIC CORPORATION</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>2</SourceValue>
+		<TranslationCode>PRIVATE CORPORATION</TranslationCode>
+	</TranslationEntry>
+		<TranslationEntry>
+		<SourceValue>3</SourceValue>
+		<TranslationCode>NON PROFIT</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>4</SourceValue>
+		<TranslationCode>UNION</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>5</SourceValue>
+		<TranslationCode>GOVERNMENT</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>6</SourceValue>
+		<TranslationCode>PARTNERSHIP</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>7</SourceValue>
+		<TranslationCode>PROPRIETORSHIP</TranslationCode>
+	</TranslationEntry>
+		<TranslationEntry>
+		<SourceValue>8</SourceValue>
+		<TranslationCode>ASSOCIATION</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>9</SourceValue>
+		<TranslationCode>JOINT VENTURE</TranslationCode>
+	</TranslationEntry>
+	
+</bons0:TranslationEntries>

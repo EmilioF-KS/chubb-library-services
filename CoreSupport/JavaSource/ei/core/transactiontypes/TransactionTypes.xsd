@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/booking/transaction_types"
+	xmlns:bons0="http://ei/booking/transaction_types">
+
+	<xsd:complexType name="BookingEntryTransactionTypes">
+
+		<xsd:sequence>
+			<xsd:element name="TransactionTypes">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TransactionType"
+							minOccurs="0" maxOccurs="unbounded">
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element
+										name="TransactionTypeName" type="xsd:string" minOccurs="0" />
+									<xsd:element
+										name="BookingEntryTypeCode" type="xsd:string" minOccurs="0" />
+									<xsd:element
+										name="CommissionTransactionTypeName" type="xsd:string" minOccurs="0" />
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="CancellationBookingEntryTypeCodes"
+				minOccurs="0" type="xsd:string" maxOccurs="unbounded">			</xsd:element>
+			<xsd:element name="FullTermBookingEntryTypeCodes"
+				minOccurs="0" type="xsd:string" maxOccurs="unbounded">			</xsd:element>
+			<xsd:element name="NewTermBookingEntryTypeCodes"
+				minOccurs="0" type="xsd:string" maxOccurs="unbounded">			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="EndorsementBookingEntryTypeCodes" type="xsd:string"
+				maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:element name="BookingEntryTransactionTypes"
+		type="bons0:BookingEntryTransactionTypes" />
+</xsd:schema>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" elementFormDefault="qualified">
+
+    <include schemaLocation="MunicipalTaxInfo.xsd"></include>
+    <include schemaLocation="TicoInfo.xsd"></include>
+    <include schemaLocation="MasterpieceInfo.xsd"></include>
+    <include schemaLocation="AtdInfo.xsd"></include>
+    <include schemaLocation="IbcInfo.xsd"></include>
+    <include schemaLocation="Location.xsd"></include>
+
+    <complexType name="ExtendedLocation">  
+		<complexContent> 
+			<extension base="tns:Location">
+        <sequence>
+        	<element name="municipalTaxInfo" type="tns:MunicipalTaxInfo" minOccurs="0"
+        		maxOccurs="1">
+        	</element>
+        	<element name="ticoInfo" type="tns:TicoInfo" minOccurs="0"
+        		maxOccurs="1">
+        	</element> 
+        	<element name="masterpieceInfo" type="tns:MasterpieceInfo" minOccurs="0"
+        		maxOccurs="unbounded">  
+        	</element>
+        	<element name="atdInfo" type="tns:AtdInfo" minOccurs="0"
+        		maxOccurs="1">  
+        	</element> 
+        	<element name="ibcInfo" type="tns:IbcInfo" minOccurs="0"
+        		maxOccurs="1">   
+        	</element>
+        </sequence>
+        </extension>
+        </complexContent>
+    </complexType>
+</schema>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/producer/producer_retrieval_prd2x2" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/producer/producer_retrieval_prd2x2_http" name="ProducerRetrievalPRD2X2Http" targetNamespace="http://ei/producer/producer_retrieval_prd2x2_http">
+  <wsdl:import location="ProducerRetrievalPRD2X2.wsdl" namespace="http://ei/producer/producer_retrieval_prd2x2"/>
+  <wsdl:binding name="ProducerRetrievalPRD2X2HttpBinding" type="Port_0:ProducerRetrievalPRD2X2">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetProducer2X2">
+      <soap:operation soapAction="GetProducer2X2"/>
+      <wsdl:input name="GetProducer2X2Request">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetProducer2X2Response">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ProducerRetrievalPRD2X2HttpService">
+    <wsdl:port binding="this:ProducerRetrievalPRD2X2HttpBinding" name="ProducerRetrievalPRD2X2Http_ProducerRetrievalPRD2X2HttpPort">
+      <soap:address location="http://localhost:9084/ProducerServicesWeb/sca/ProducerRetrievalPRD2X2Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

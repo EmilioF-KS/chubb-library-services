@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/corporate/get_wip_transaction_type_reply_crp5X1" xmlns:tns="http://ei/corporate/wip_transaction_type_retrieval_crp5X1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WIPTransactionTypeRetrievalCRP5X1" targetNamespace="http://ei/corporate/wip_transaction_type_retrieval_crp5X1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/wip_transaction_type_retrieval_crp5X1" xmlns:bons1="http://ei/corporate/get_wip_transaction_type_reply_crp5X1" xmlns:tns="http://ei/corporate/wip_transaction_type_retrieval_crp5X1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/corporate/get_wip_transaction_type_reply_crp5X1" schemaLocation="GetWIPTransactionTypeReply.xsd"/>
+      <xsd:include schemaLocation="GetWIPTransactionTypeRequest.xsd"/>
+      <xsd:element name="GetWIPTransactionType">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetWIPTransactionTypeRequest" nillable="true" type="tns:GetWIPTransactionTypeRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetWIPTransactionTypeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetWIPTransactionTypeReply" nillable="true" type="bons1:GetWIPTransactionTypeReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetWIPTransactionTypeRequestMsg">
+    <wsdl:part element="tns:GetWIPTransactionType" name="GetWIPTransactionTypeParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetWIPTransactionTypeResponseMsg">
+    <wsdl:part element="tns:GetWIPTransactionTypeResponse" name="GetWIPTransactionTypeResult"/>
+  </wsdl:message>
+    <wsdl:portType name="WIPTransactionTypeRetrievalCRP5X1">
+    <wsdl:operation name="GetWIPTransactionType">
+      <wsdl:input message="tns:GetWIPTransactionTypeRequestMsg" name="GetWIPTransactionTypeRequest"/>
+      <wsdl:output message="tns:GetWIPTransactionTypeResponseMsg" name="GetWIPTransactionTypeResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

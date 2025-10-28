@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/get_producer_request_prd2x2">
+	<xsd:complexType name="GetProducerRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerNumber"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element is a Chubb ID number for an agent or broker
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;AGT_N&quot; column.
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerSubNumber"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element identifies a subdivision of business within an agent or broker.
+This also known as Sub Agent Number or Sub Producer Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;SUB_AGT_N&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AdditionalOptionsText"
+				type="xsd:string" maxOccurs="unbounded">
+				<xsd:annotation><xsd:documentation>This element specifies which options the consumers wants executed on this service.   For exampe, this will be coud be used for enrichment.
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

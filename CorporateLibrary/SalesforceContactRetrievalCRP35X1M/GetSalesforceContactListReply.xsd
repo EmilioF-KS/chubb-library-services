@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_salesforce_contact_list_reply_crp35x1m"
+	xmlns:bons0="http://ei/core/status_informationx2"
+	xmlns:bons1="http://ei/corporate/get_salesforce_contact_list_outputs_crp35x1">
+	<xsd:import
+		schemaLocation="../SalesforceContactRetrievalCRP35X1/GetSalesforceContactListOutputs.xsd"
+		namespace="http://ei/corporate/get_salesforce_contact_list_outputs_crp35x1">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/StatusInformationX2.xsd"
+		namespace="http://ei/core/status_informationx2">
+	</xsd:import>
+	<xsd:complexType name="GetSalesforceContactListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0"
+				name="GetSalesforceContactListOutputs"
+				type="bons1:GetSalesforceContactListOutputs"
+				maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="BusinessSourceInformationRetrievalCRP39X1" targetNamespace="http://ei/corporate/business_source_information_retrieval_crp39x1" xmlns:bons0="http://ei/corporate/business_source_information_retrieval_crp39x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_business_source_information_list_reply_crp39x1" xmlns:bons3="http://ei/corporate/get_business_source_information_list_request_crp39x1" xmlns:bons4="http:/ei/corporate/get_business_source_information_reply_crp39x1" xmlns:bons5="http://ei/corporate/get_business_source_information_request_crp39x1" xmlns:tns="http://ei/corporate/business_source_information_retrieval_crp39x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/business_source_information_retrieval_crp39x1" xmlns:bons0="http://ei/corporate/business_source_information_retrieval_crp39x1">
+      <xsd:import namespace="http://ei/corporate/get_business_source_information_request_crp39x1" schemaLocation="GetBusinessSourceInformationRequest.xsd"/>
+      <xsd:import namespace="http:/ei/corporate/get_business_source_information_reply_crp39x1" schemaLocation="GetBusinessSourceInformationReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_business_source_information_list_request_crp39x1" schemaLocation="GetBusinessSourceInformationListRequest.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_business_source_information_list_reply_crp39x1" schemaLocation="GetBusinessSourceInformationListReply.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetBusinessSourceInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetBusinessSourceInformationRequest" nillable="true" type="bons5:GetBusinessSourceInformationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetBusinessSourceInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetBusinessSourceInformationReply" nillable="true" type="bons4:GetBusinessSourceInformationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetBusinessSourceInformationList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetBusinessSourceInformationListRequest" nillable="true" type="bons3:GetBusinessSourceInformationListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetBusinessSourceInformationListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetBusinessSourceInformationListReply" nillable="true" type="bons2:GetBusinessSourceInformationListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetBusinessSourceInformationRequestMsg">
+    <wsdl:part element="tns:GetBusinessSourceInformation" name="GetBusinessSourceInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetBusinessSourceInformationResponseMsg">
+    <wsdl:part element="tns:GetBusinessSourceInformationResponse" name="GetBusinessSourceInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetBusinessSourceInformationListRequestMsg">
+    <wsdl:part element="tns:GetBusinessSourceInformationList" name="GetBusinessSourceInformationListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetBusinessSourceInformationListResponseMsg">
+    <wsdl:part element="tns:GetBusinessSourceInformationListResponse" name="GetBusinessSourceInformationListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetBusinessSourceInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetBusinessSourceInformationList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="BusinessSourceInformationRetrievalCRP39X1">
+    <wsdl:operation name="GetBusinessSourceInformation">
+      <wsdl:input message="tns:GetBusinessSourceInformationRequestMsg" name="GetBusinessSourceInformationRequest"/>
+      <wsdl:output message="tns:GetBusinessSourceInformationResponseMsg" name="GetBusinessSourceInformationResponse"/>
+      <wsdl:fault message="tns:GetBusinessSourceInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetBusinessSourceInformationList">
+      <wsdl:input message="tns:GetBusinessSourceInformationListRequestMsg" name="GetBusinessSourceInformationListRequest"/>
+      <wsdl:output message="tns:GetBusinessSourceInformationListResponseMsg" name="GetBusinessSourceInformationListResponse"/>
+      <wsdl:fault message="tns:GetBusinessSourceInformationList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

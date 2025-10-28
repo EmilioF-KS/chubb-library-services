@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/corporate/cp01q3msgrequest" xmlns:bons2="http://ei/corporate/cp01p3msgreply" xmlns:tns="http://ei/corporate/resource_retrieval_crp1x2z1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ResourceRetrievalCRP1X2Z1" targetNamespace="http://ei/corporate/resource_retrieval_crp1x2z1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/resource_retrieval_crp1x2z1" xmlns:bons1="http://ei/corporate/cp01q3msgrequest" xmlns:bons2="http://ei/corporate/cp01p3msgreply" xmlns:tns="http://ei/corporate/resource_retrieval_crp1x2z1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/corporate/cp01p3msgreply" schemaLocation="CP01P3MSGREPLY.xsd"/>
+      <xsd:import namespace="http://ei/corporate/cp01q3msgrequest" schemaLocation="CP01Q3MSGREQUEST.xsd"/>
+      <xsd:element name="GetResourceList1X2Z1">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CP01Q3MSGREQUEST" nillable="true" type="bons1:CP01Q3MSGREQUEST"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetResourceList1X2Z1Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CP01P3MSGREPLY" nillable="true" type="bons2:CP01P3MSGREPLY"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetResourceList1X2Z1RequestMsg">
+    <wsdl:part element="tns:GetResourceList1X2Z1" name="GetResourceList1X2Z1Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetResourceList1X2Z1ResponseMsg">
+    <wsdl:part element="tns:GetResourceList1X2Z1Response" name="GetResourceList1X2Z1Result"/>
+  </wsdl:message>
+    <wsdl:portType name="ResourceRetrievalCRP1X2Z1">
+    <wsdl:operation name="GetResourceList1X2Z1">
+      <wsdl:input message="tns:GetResourceList1X2Z1RequestMsg" name="GetResourceList1X2Z1Request"/>
+      <wsdl:output message="tns:GetResourceList1X2Z1ResponseMsg" name="GetResourceList1X2Z1Response"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

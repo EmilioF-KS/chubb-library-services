@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:Elgps211Request="http://Location5MediationModule" xmlns:GetUKAddressListRequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fuk_address_retrieval_loc803x1%257DGetUKAddressListRequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:getAddressRequest="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice211.eliasEUZ.chubb.com%257DgetAddressRequest/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://Location5MediationModule">
+  <map:name>Elgps211Request</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetUKAddressListRequestMsg:GetUKAddressListRequestMsg" name="GetUKAddressListRequestMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="getAddressRequest:getAddressRequest" name="getAddressRequest"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKAddressListRequestMsg" property="GetUKAddressList/GetUKAddressListRequest/StandardizedAddress/CityName"/>
+      <map:output businessObjectVariableRef="getAddressRequest" property="getAddress/req/city"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKAddressListRequestMsg" property="GetUKAddressList/GetUKAddressListRequest/StandardizedAddress/StreetNumber"/>
+      <map:output businessObjectVariableRef="getAddressRequest" property="getAddress/req/buildingNum"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKAddressListRequestMsg" property="GetUKAddressList/GetUKAddressListRequest/StandardizedAddress/StreetName"/>
+      <map:output businessObjectVariableRef="getAddressRequest" property="getAddress/req/street"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKAddressListRequestMsg" property="GetUKAddressList/GetUKAddressListRequest/StandardizedAddress/BuildingName"/>
+      <map:output businessObjectVariableRef="getAddressRequest" property="getAddress/req/buildingName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKAddressListRequestMsg" property="GetUKAddressList/GetUKAddressListRequest/StandardizedAddress/ISOCountryCode"/>
+      <map:output businessObjectVariableRef="getAddressRequest" property="getAddress/req/country"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKAddressListRequestMsg" property="GetUKAddressList/GetUKAddressListRequest/StandardizedAddress/PostalCode"/>
+      <map:output businessObjectVariableRef="getAddressRequest" property="getAddress/req/postcode"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

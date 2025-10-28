@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="UWIndustrySegmentRetrievalCRP23X1" targetNamespace="http://ei/corporate/uw_industry_segment_retrieval_crp23x1" xmlns:bons1="http://ei/corporate/get_uw_industry_segment_request_crp23x1" xmlns:bons2="http://ei/core/uw_industry_segment" xmlns:bons3="http://ei/corporate/get_uw_industry_segment_list_request_crp23x1" xmlns:bons4="http://ei/corporate/get_uw_industry_segment_list_reply_crp23x1" xmlns:bons5="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/uw_industry_segment_retrieval_crp23x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/uw_industry_segment_retrieval_crp23x1">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_uw_industry_segment_list_reply_crp23x1" schemaLocation="GetUWIndustrySegmentListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_uw_industry_segment_list_request_crp23x1" schemaLocation="GetUWIndustrySegmentListRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/uw_industry_segment" schemaLocation="../Schemas/UWIndustrySegment.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_uw_industry_segment_request_crp23x1" schemaLocation="GetUWIndustrySegmentRequest.xsd"/>
+      <xsd:element name="GetUWIndustrySegment">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUWIndustrySegmentRequest" nillable="true" type="bons1:GetUWIndustrySegmentRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUWIndustrySegmentResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UWIndustrySegment" nillable="true" type="bons2:UWIndustrySegment"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUWIndustrySegmentList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUWIndustrySegmentListRequest" nillable="true" type="bons3:GetUWIndustrySegmentListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUWIndustrySegmentListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUWIndustrySegmentListReply" nillable="true" type="bons4:GetUWIndustrySegmentListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons5:SimpleFault"/>
+     </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUWIndustrySegmentRequestMsg">
+    <wsdl:part element="tns:GetUWIndustrySegment" name="GetUWIndustrySegmentParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUWIndustrySegmentResponseMsg">
+    <wsdl:part element="tns:GetUWIndustrySegmentResponse" name="GetUWIndustrySegmentResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUWIndustrySegmentListRequestMsg">
+    <wsdl:part element="tns:GetUWIndustrySegmentList" name="GetUWIndustrySegmentListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUWIndustrySegmentListResponseMsg">
+    <wsdl:part element="tns:GetUWIndustrySegmentListResponse" name="GetUWIndustrySegmentListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUWIndustrySegment_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetUWIndustrySegmentList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="UWIndustrySegmentRetrievalCRP23X1">
+    <wsdl:operation name="GetUWIndustrySegment">
+      <wsdl:input message="tns:GetUWIndustrySegmentRequestMsg" name="GetUWIndustrySegmentRequest"/>
+      <wsdl:output message="tns:GetUWIndustrySegmentResponseMsg" name="GetUWIndustrySegmentResponse"/>
+      <wsdl:fault message="tns:GetUWIndustrySegment_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetUWIndustrySegmentList">
+      <wsdl:input message="tns:GetUWIndustrySegmentListRequestMsg" name="GetUWIndustrySegmentListRequest"/>
+      <wsdl:output message="tns:GetUWIndustrySegmentListResponseMsg" name="GetUWIndustrySegmentListResponse"/>
+      <wsdl:fault message="tns:GetUWIndustrySegmentList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

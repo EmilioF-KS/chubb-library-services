@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/location/get_location_reply_loc3x4b" xmlns:bons0="http://ei/core/status_informationx2" xmlns:bons2="http://ei/location/locationx3" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+	<xsd:import namespace="http://ei/core/status_informationx2" schemaLocation="../Schemas/StatusInformationX2.xsd">
+	</xsd:import>
+	<xsd:import namespace="http://ei/location/locationx3" schemaLocation="../Schemas/LocationX3.xsd">
+	</xsd:import>
+
+	<xsd:complexType name="GetLocationReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="Location" type="bons2:Location">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation" type="bons0:StatusInformation">
+			</xsd:element>
+
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

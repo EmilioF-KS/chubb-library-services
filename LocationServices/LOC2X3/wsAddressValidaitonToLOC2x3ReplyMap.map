@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><mappingRoot xmlns="http://www.ibm.com/2008/ccl/Mapping" domainID="com.ibm.msl.mapping.xml" targetNamespace="http://LocationServices/LOC2X3/wsAddressValidaitonToLOC2x3ReplyMap" version="8.0.4.0" xmlns:map="http://LocationServices/LOC2X3/wsAddressValidaitonToLOC2x3ReplyMap">
+    <input correlationContext="" message="{http://www.informatica.com/}ws_Address_ValidationOut" sharedContext="" smoName="wsdl-primary" transientContext="" type="smo" types="" xpath="/body"/>
+    <output correlationContext="" message="{http://ei/location/address_standardization_loc2x3m}StandardizeAddressList2X3MResponseMsg" sharedContext="" smoName="wsdl-primary" transientContext="" type="smo" types="" xpath="/body"/>
+    <imports>
+        <import kind="xml" location="wsAddressValidaitonToLOC2x3ReplyMap.xml"/>
+    </imports>
+    <namespaces>
+        <namespace kind="supplement" prefix="io5" uri="http://www.ibm.com/xmlns/prod/websphere/http/sca/6.1.0"/>
+        <namespace kind="supplement" prefix="io4" uri="http://www.w3.org/2003/05/soap-envelope"/>
+        <namespace kind="supplement" prefix="io3" uri="http://www.ibm.com/xmlns/prod/websphere/mq/sca/6.0.0"/>
+        <namespace kind="supplement" prefix="io2" uri="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+        <namespace kind="supplement" prefix="io6" uri="http://www.w3.org/2005/08/addressing"/>
+        <namespace kind="supplement" prefix="io" uri="http://schemas.xmlsoap.org/ws/2004/08/addressing"/>
+        <namespace kind="extension" uri="http://www.w3.org/1999/XSL/Transform"/>
+    </namespaces>
+    <mappingDeclaration name="wsAddressValidaitonToLOC2x3ReplyMap">
+        <input path="body"/>
+        <output path="body"/>
+        <foreach>
+            <input path="ws_Address_ValidationResponse/ws_Address_ValidationResponseElement"/>
+            <output path="StandardizeAddressList2X3MResponse/StandardizeAddressListReply/StandardizedAddressListOutputs"/>
+            <move>
+                <input path="addressKey" var="addressKey"/>
+                <output path="AddressSequenceNumber"/>
+            </move>
+            <move>
+                <input path="Validator_Status_Description_Address_out"/>
+                <output path="StatusInformation/Error/ErrorDescription"/>
+            </move>
+            <move>
+                <input path="Addressline1_Address_out"/>
+                <output path="StandardizedAddress/AddressLine1"/>
+            </move>
+            <move>
+                <input path="Addressline2_Address_out"/>
+                <output path="StandardizedAddress/AddressLine2"/>
+            </move>
+            <move>
+                <input path="Addressline3_Address_out"/>
+                <output path="StandardizedAddress/AddressLine3"/>
+            </move>
+            <move>
+                <input path="City_Name_Address_out"/>
+                <output path="StandardizedAddress/CityName"/>
+            </move>
+            <move>
+                <input path="Chubb_Stat_code_Address_out"/>
+                <output path="StandardizedAddress/StateOrProvinceCode"/>
+            </move>
+            <move>
+                <input path="Validator_State_Province_Name_Address_out"/>
+                <output path="StandardizedAddress/StateOrProvinceName"/>
+            </move>
+            <move>
+                <input path="Validator_State_Province_Code_Address_out"/>
+                <output path="StandardizedAddress/PostalStateAbbreviation"/>
+            </move>
+            <move>
+                <input path="Chubb_Country_code_Address_out"/>
+                <output path="StandardizedAddress/CountryCode"/>
+            </move>
+            <move>
+                <input path="CountryCountryName1_Address_out"/>
+                <output path="StandardizedAddress/CountryName"/>
+            </move>
+            <move>
+                <input path="CountryCountryISO2Char_Address_out"/>
+                <output path="StandardizedAddress/ISOCountryCode"/>
+            </move>
+            <move>
+                <input path="Postcode1_Address_out"/>
+                <output path="StandardizedAddress/ZipCodeFirst5"/>
+            </move>
+            <move>
+                <input path="Postcode2_Address_out"/>
+                <output path="StandardizedAddress/Zip4Code"/>
+            </move>
+            <move>
+                <input path="Postcode_complete_Address_out"/>
+                <output path="StandardizedAddress/PostalCode"/>
+            </move>
+            <move>
+                <input path="StatusInformation/ErrorInformation/ErrorSeverityLevel"/>
+                <output path="StatusInformation/StatusCode"/>
+            </move>
+            <move>
+                <input path="StatusInformation/ErrorInformation/ErrorSeverityLevel"/>
+                <output path="StatusInformation/Error/ErrorSeverityLevel"/>
+            </move>
+            <assign value="Address Validation">
+                <output path="StatusInformation/Error/ErrorSourceIdentifier"/>
+            </assign>
+        </foreach>
+        <move>
+            <input path="ws_Address_ValidationResponse/StatusInformation/StatusCode"/>
+            <output path="StandardizeAddressList2X3MResponse/StandardizeAddressListReply/StatusInformation/StatusCode"/>
+        </move>
+    </mappingDeclaration>
+</mappingRoot>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:Get4WallAggregationRequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Felgps007%257DGet4WallAggregationRequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:GetLocation3X4MRequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Flocation_retrieval_loc3x4m%257DGetLocation3X4MRequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:GetLocationToGet4WallAggregation="http://LocationServices/LOC3X4" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>GetLocationToGet4WallAggregation</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetLocation3X4MRequestMsg:GetLocation3X4MRequestMsg" name="GetLocation3X4MRequestMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="Get4WallAggregationRequestMsg:Get4WallAggregationRequestMsg" name="Get4WallAggregationRequestMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="GetLocation3X4MRequestMsg" property="GetLocation3X4M/GetLocationRequest/StandardizedAddress/Latitude"/>
+      <map:output businessObjectVariableRef="Get4WallAggregationRequestMsg" property="Get4WallAggregation/Get4WallAggregationRequest/LOC_LAT"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="GetLocation3X4MRequestMsg" property="GetLocation3X4M/GetLocationRequest/StandardizedAddress/Longitude"/>
+      <map:output businessObjectVariableRef="Get4WallAggregationRequestMsg" property="Get4WallAggregation/Get4WallAggregationRequest/LOC_LON"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/corporate/get_currency_exchange_rate_reply_crp12x1m" xmlns:bons0="http://ei/core/status_informationx2">
+	<xsd:import namespace="http://ei/core/status_informationx2" schemaLocation="../Schemas/StatusInformationX2.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetCurrencyExchangeRateReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="CurrencyExchangeRate" type="xsd:decimal">
+        <xsd:annotation>
+          <xsd:documentation>This element is used in a calculation to convert a money amount from one currency to another currency. </xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExchangeRateDate" type="xsd:date">
+        <xsd:annotation>
+          <xsd:documentation>This element identifies the effective date of the currency exchange rate. </xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation" type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="AddressStandardizationLOC2X3" targetNamespace="http://ei/location/address_standardization_loc2x3" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/location/address_standardization_loc2x3" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/address_standardization_loc2x3" xmlns:bons0="http://ei/location/standardize_address_list_reply_loc2x3" xmlns:bons2="http://ei/location/standardize_address_list_request_loc2x3">
+            <xsd:import namespace="http://ei/location/standardize_address_list_request_loc2x3" schemaLocation="StandardizeAddressListRequest.xsd"/>
+            <xsd:import namespace="http://ei/location/standardize_address_list_reply_loc2x3" schemaLocation="StandardizeAddressListReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="StandardizeAddressList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StandardizeAddressListRequest" nillable="true" type="bons2:StandardizeAddressListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="StandardizeAddressListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StandardizeAddressListReply" nillable="true" type="bons0:StandardizeAddressListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="StandardizeAddressListRequestMsg">
+    <wsdl:part element="tns:StandardizeAddressList" name="StandardizeAddressListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeAddressListResponseMsg">
+    <wsdl:part element="tns:StandardizeAddressListResponse" name="StandardizeAddressListResult"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeAddressList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="AddressStandardizationLOC2X3">
+    <wsdl:operation name="StandardizeAddressList">
+      <wsdl:input message="tns:StandardizeAddressListRequestMsg" name="StandardizeAddressListRequest"/>
+      <wsdl:output message="tns:StandardizeAddressListResponseMsg" name="StandardizeAddressListResponse"/>
+      <wsdl:fault message="tns:StandardizeAddressList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/get_service_process_classification_reply_crp33x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/core/service_process_classification">
+	<xsd:import
+		schemaLocation="../Schemas/ServiceProcessClassification.xsd"
+		namespace="http://ei/core/service_process_classification">
+	</xsd:import>
+	<xsd:complexType name="GetServiceProcessClassificationReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0"
+				name="ServiceProcessClassification"
+				type="bons0:ServiceProcessClassification">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies internal/external sources of information.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the &quot;SYS_SRC_C&quot;  column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/core/associate_contract_number_request_crp37x1">
+	<xsd:complexType name="AssociateContractNumberRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="UserId"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element is used to sign on to an application.  
+This is also known as RACFId.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies internal/external sources of information.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the "SYS_SRC_C"  column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ServiceConsumerSystemId"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies internal/external sources of information, from the system that directly invokes an ICC service.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the "SYS_SRC_C"  column. </xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="SyntheticTransactionTypeCode" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element refers to a service functional test which serves no business value.  The intention of the test is to confirm the service is functioning properly.    Some services can be tested fully.
+Other services, such as those that would update a database can only perform a simple ping test.
+Valid values include 'Full' or 'Simple Ping'.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="AdditionalOptionsText" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element specifies which options the consumer wants executed on this service.   For example, this could be used for enrichment.
+</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+
+
+
+
+			<xsd:element minOccurs="0" name="ISOCountryCode"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>
+This element is the abbreviation used by the International Standards Organization (ISO) that identifies a country, nation or political state.
+The E1T00101 Corporate Table contains valid values for this element in the "ISO_CNTRY_C" column. 
+				</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+
+			<xsd:element minOccurs="0" name="EntryTypeCode"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>&lt;p&gt;
+    This&amp;nbsp;element identifies the code for the type of activity or business event being processed. Policy e.g., New
+    Line, Renewal, Endt, Brokerage Only. Claim e.g., Reserve Chg, Loss Pymt, Claim Close. Required on all financial
+    transactions.&amp;nbsp; The Corporate table E1T00271 contains the valid values for this element in the "ENT_TY_C" column.
+&lt;/p&gt;</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SourceSystemPolicyNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies an insurance contract as it is&amp;nbsp;known by the source system.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+
+
+
+			<xsd:element minOccurs="0"
+				name="SourceSystemPolicyNumberSuffix" type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies a&amp;nbsp;value appended to the end of a source system policy number.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="SourceSystemTransactionTypeName" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element is the name of the transaction type as it is called by the source system. </xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+
+
+
+			<xsd:element minOccurs="0" name="ContractPrefixCode"
+				type="xsd:string"><xsd:annotation><xsd:documentation>&lt;BR&gt;
+&lt;P&gt;This element contains a code that is assigned to a line of business and needs to be used as the prefix on the corporate contract number.&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;SPAN style='FONT-SIZE: 11pt; FONT-FAMILY: &quot;Calibri&quot;,sans-serif; COLOR: #1f497d'&gt; &lt;?xml:namespace prefix = &quot;o&quot; ns = &quot;urn:schemas-microsoft-com:office:office&quot; /&gt;&lt;o:p&gt;&lt;/o:p&gt;&lt;/SPAN&gt;&lt;/P&gt;</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ContractNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies an insurance contract.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

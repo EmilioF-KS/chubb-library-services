@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/system_function_authorization_crp21x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/system_function_authorization_crp21x1_http" name="SystemFunctionAuthorizationCRP21X1Http" targetNamespace="http://ei/corporate/system_function_authorization_crp21x1_http">
+  <wsdl:import location="SystemFunctionAuthorizationCRP21X1.wsdl" namespace="http://ei/corporate/system_function_authorization_crp21x1"/>
+  <wsdl:binding name="SystemFunctionAuthorizationCRP21X1HttpBinding" type="Port_0:SystemFunctionAuthorizationCRP21X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="AuthorizeProducerForSystemFunction">
+      <soap:operation soapAction="AuthorizeProducerForSystemFunction"/>
+      <wsdl:input name="AuthorizeProducerForSystemFunctionRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="AuthorizeProducerForSystemFunctionResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SystemFunctionAuthorizationCRP21X1HttpService">
+    <wsdl:port binding="this:SystemFunctionAuthorizationCRP21X1HttpBinding" name="SystemFunctionAuthorizationCRP21X1HTTP_SystemFunctionAuthorizationCRP21X1HttpPort">
+      <soap:address location="http://localhost:9083/Corporate3ServicesWeb/sca/SystemFunctionAuthorizationCRP21X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

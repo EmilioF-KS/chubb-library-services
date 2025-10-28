@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:LocationInformation="http://ei/location/location_informationx2" xmlns:LocationInformationSubmap="http://LocationServices/LOC3X4" xmlns:LocationInformation_1="http://ei/location/location_informationx1" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>LocationInformationSubmap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="LocationInformation_1:LocationInformation" name="LocationInformation"/>
+  <map:outputBusinessObjectVariable businessObjectRef="LocationInformation:LocationInformation" name="LocationInformation_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="CityCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="CityCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="CountyCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="CountyCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="LocationClassificationCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="LocationClassificationCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="LicenseCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="LicenseCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="MineSubsidenceCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="MineSubsidenceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="FloridaTortCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="FloridaTortCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="PublicProtectionClassification1Code"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="PublicProtectionClassification1Code"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="8">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="PublicProtectionClassification2Code"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="PublicProtectionClassification2Code"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="9">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="RatedPublicProtectionClassificationCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="RatedPublicProtectionClassificationCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="10">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="FireDistrictCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="FireDistrictCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="11">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="FireDistrictName"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="FireDistrictName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="12">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="FreeTradeZoneClass"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="FreeTradeZoneClass"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="13">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="FreeTradeZoneCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="FreeTradeZoneCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="14">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="FreeTradeZoneRiskCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="FreeTradeZoneRiskCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="15">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="TexasPlaceCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="TexasPlaceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="16">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="TexasZoneCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="TexasZoneCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="17">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="TexasCityCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="TexasCityCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="18">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="TexasCountyCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="TexasCountyCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="19">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="CrestaZoneCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="CrestaZoneCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="20">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="CrestaZoneName"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="CrestaZoneName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="21">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="CrestaSubZoneCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="CrestaSubZoneCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="22">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="CrestaSubZoneName"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="CrestaSubZoneName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="23">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="IndustrialRiskInsurerCode"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="IndustrialRiskInsurerCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="24">
+    <map:submap submapName="LocationInformationSubmap:PPCAggregatedSummary">
+      <map:input businessObjectVariableRef="LocationInformation" property="PPCAggregatedSummary" variableName="PPCAggregatedSummary"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="PPCAggregatedSummary" variableName="PPCAggregatedSummary_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="25">
+    <map:move>
+      <map:input businessObjectVariableRef="LocationInformation" property="PublicProtectionInformation"/>
+      <map:output businessObjectVariableRef="LocationInformation_1" property="PublicProtectionInformation"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

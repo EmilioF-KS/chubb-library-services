@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/producer/producer_license_identifer"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:complexType name="ProducerLicenseIdentifer">
+		<xsd:annotation><xsd:documentation>This element identifies the type of licenses being appointed 'A' agency, 'I' individual.</xsd:documentation></xsd:annotation>
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerName"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerLicenseNumber"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AppointmentLicenseTypeCode"
+				type="xsd:string">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

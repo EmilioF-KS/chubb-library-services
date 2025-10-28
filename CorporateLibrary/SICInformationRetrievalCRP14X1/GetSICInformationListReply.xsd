@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:bons0="http://ei/core/sic_information" targetNamespace="http://ei/corporate/get_sic_information_list_reply_crp14x1">
+	<xsd:import namespace="http://ei/core/sic_information" schemaLocation="../Schemas/SICInformation.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetSICInformationListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="SICInformation" type="bons0:SICInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

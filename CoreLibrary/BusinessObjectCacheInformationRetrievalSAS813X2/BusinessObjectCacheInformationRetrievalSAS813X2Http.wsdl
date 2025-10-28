@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="BusinessObjectCacheInformationRetrievalSAS813X2Http" targetNamespace="http://ei/core/business_object_cache_information_retrieval_sas813x2_http" xmlns:Port_0="http://ei/core/business_object_cache_information_retrieval_sas813x2" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/core/business_object_cache_information_retrieval_sas813x2_http">
+  <wsdl:import location="BusinessObjectCacheInformationRetrievalSAS813X2.wsdl" namespace="http://ei/core/business_object_cache_information_retrieval_sas813x2"/>
+  <wsdl:binding name="BusinessObjectCacheInformationRetrievalSAS813X2HttpBinding" type="Port_0:BusinessObjectCacheInformationRetrievalSAS813X2">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetCacheLookupValue">
+      <soap:operation soapAction="GetCacheLookupValue"/>
+      <wsdl:input name="GetCacheLookupValueRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetCacheLookupValueResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="BusinessObjectCacheInformationRetrievalSAS813X2HttpService">
+    <wsdl:port binding="this:BusinessObjectCacheInformationRetrievalSAS813X2HttpBinding" name="BusinessObjectCacheInformationRetrievalSAS813X2HTTP_BusinessObjectCacheInformationRetrievalSAS813X2HttpPort">
+      <soap:address location="http://localhost:9080/BindingMeditationWeb/sca/BusinessObjectCacheInformationRetrievalSAS813X2Export1"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="InsuranceAdminRoleRetrievalCRP29X1" targetNamespace="http://ei/corporate/insurance_admin_role_retrieval_crp29x1" xmlns:bons1="http://ei/corporate/get_insurance_admin_role_list_request_crp29x1" xmlns:bons2="http://ei/corporate/get_insurance_admin_role_list_reply_crp29x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_insurance_admin_role_request_crm29x1" xmlns:bons5="http://ei/corporate/get_insurance_admin_role_reply_crp29x1" xmlns:tns="http://ei/corporate/insurance_admin_role_retrieval_crp29x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/insurance_admin_role_retrieval_crp29x1">
+            <xsd:import namespace="http://ei/corporate/get_insurance_admin_role_reply_crp29x1" schemaLocation="GetInsuranceAdminRoleReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_insurance_admin_role_request_crm29x1" schemaLocation="GetInsuranceAdminRoleRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_insurance_admin_role_list_reply_crp29x1" schemaLocation="GetInsuranceAdminRoleListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_insurance_admin_role_list_request_crp29x1" schemaLocation="GetInsuranceAdminRoleListRequest.xsd"/>
+      <xsd:element name="GetInsuranceAdminRoleList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsuranceAdminRoleListRequest" nillable="true" type="bons1:GetInsuranceAdminRoleListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetInsuranceAdminRoleListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsuranceAdminRoleListReply" nillable="true" type="bons2:GetInsuranceAdminRoleListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+            <xsd:element name="GetInsuranceAdminRole">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsuranceAdminRoleRequest" nillable="true" type="bons4:GetInsuranceAdminRoleRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetInsuranceAdminRoleResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsuranceAdminRoleReply" nillable="true" type="bons5:GetInsuranceAdminRoleReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetInsuranceAdminRoleListRequestMsg">
+    <wsdl:part element="tns:GetInsuranceAdminRoleList" name="GetInsuranceAdminRoleListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsuranceAdminRoleListResponseMsg">
+    <wsdl:part element="tns:GetInsuranceAdminRoleListResponse" name="GetInsuranceAdminRoleListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsuranceAdminRoleList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsuranceAdminRoleRequestMsg">
+    <wsdl:part element="tns:GetInsuranceAdminRole" name="GetInsuranceAdminRoleParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsuranceAdminRoleResponseMsg">
+    <wsdl:part element="tns:GetInsuranceAdminRoleResponse" name="GetInsuranceAdminRoleResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsuranceAdminRole_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="InsuranceAdminRoleRetrievalCRP29X1">
+    <wsdl:operation name="GetInsuranceAdminRoleList">
+      <wsdl:input message="tns:GetInsuranceAdminRoleListRequestMsg" name="GetInsuranceAdminRoleListRequest"/>
+      <wsdl:output message="tns:GetInsuranceAdminRoleListResponseMsg" name="GetInsuranceAdminRoleListResponse"/>
+      <wsdl:fault message="tns:GetInsuranceAdminRoleList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetInsuranceAdminRole">
+      <wsdl:input message="tns:GetInsuranceAdminRoleRequestMsg" name="GetInsuranceAdminRoleRequest"/>
+      <wsdl:output message="tns:GetInsuranceAdminRoleResponseMsg" name="GetInsuranceAdminRoleResponse"/>
+      <wsdl:fault message="tns:GetInsuranceAdminRole_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

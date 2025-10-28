@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" >
+    <include schemaLocation="Error.xsd"></include>
+	<complexType name="StatusInformation"> 
+		<sequence>
+			<element name="Error" type="tns:Error" minOccurs="0" maxOccurs="unbounded">
+			</element> 
+			<element minOccurs="0" name="StatusCode" type="string">
+				<annotation><documentation>This element specifies a code that identifies the type of error.
+
+Valid values are 
+'S' for Sucess, 'E' for Error or 'W' for Warning.</documentation></annotation>
+			</element>
+		</sequence>    
+	</complexType>
+</schema>

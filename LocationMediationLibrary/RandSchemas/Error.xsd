@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" >
+	<complexType name="Error">
+		<sequence>
+			<element minOccurs="0" name="ErrorCode" type="string">
+				<annotation><documentation>This element represents a code associated with an error.</documentation></annotation>
+			</element>
+			<element minOccurs="0" name="ErrorDescription" type="string">
+				<annotation><documentation>This element contains the description of the error.</documentation></annotation>
+			</element>
+			<element minOccurs="0" name="ErrorSeverityLevel" type="string">
+				<annotation><documentation>This element specifies a code that represents success or failure of the service call. 
+
+Valid values for this element are 
+ 'I' for Success with additional information to convey
+ 'S' for Success
+ 'E' for Error  
+ 'W' for warning </documentation></annotation>
+			</element>
+			<element minOccurs="0" name="ErrorSourceIdentifier" type="string">
+				<annotation><documentation>This element contains information about the source of the error.</documentation></annotation>
+			</element>
+		</sequence>
+	</complexType>
+</schema>
+ 

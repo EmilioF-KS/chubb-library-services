@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="ProducerCrossReferenceRetrievalPRD6X1B" targetNamespace="http://ei/producer/producer_cross_reference_retrieval_prd6x1b" xmlns:bons0="http://ei/producer/producer_cross_reference_retrieval_prd6x1b" xmlns:bons1="http://ei/producer/get_producer_cross_reference_request_prd6x1b" xmlns:bons2="http://ei/producer/get_producer_cross_reference_reply_prd6x1b" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/producer/get_filtered_producer_cross_ref_list_request_prd6x1b" xmlns:bons5="http://ei/producer/get_filtered_producer_cross_ref_list_reply_prd6x1b" xmlns:tns="http://ei/producer/producer_cross_reference_retrieval_prd6x1b" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_cross_reference_retrieval_prd6x1b">
+            <xsd:import namespace="http://ei/producer/get_filtered_producer_cross_ref_list_reply_prd6x1b" schemaLocation="GetFilteredProducerCrossRefListReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_filtered_producer_cross_ref_list_request_prd6x1b" schemaLocation="GetFilteredProducerCrossRefListRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_producer_cross_reference_reply_prd6x1b" schemaLocation="GetProducerCrossReferenceReply.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_producer_cross_reference_request_prd6x1b" schemaLocation="GetProducerCrossReferenceRequest.xsd"/>
+      <xsd:element name="GetProducerCrossReference6X1B">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerCrossReferenceRequest" nillable="true" type="bons1:GetProducerCrossReferenceRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerCrossReference6X1BResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerCrossReferenceReply" nillable="true" type="bons2:GetProducerCrossReferenceReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+            <xsd:element name="GetFilteredProducerCrossRefList6X1B">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetFilteredProducerCrossRefListRequest" nillable="true" type="bons4:GetFilteredProducerCrossRefListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetFilteredProducerCrossRefList6X1BResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetFilteredProducerCrossRefListReply" nillable="true" type="bons5:GetFilteredProducerCrossRefListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerCrossReference6X1BRequestMsg">
+    <wsdl:part element="tns:GetProducerCrossReference6X1B" name="GetProducerCrossReference6X1BParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerCrossReference6X1BResponseMsg">
+    <wsdl:part element="tns:GetProducerCrossReference6X1BResponse" name="GetProducerCrossReference6X1BResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerCrossReference6X1B_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredProducerCrossRefList6X1BRequestMsg">
+    <wsdl:part element="bons0:GetFilteredProducerCrossRefList6X1B" name="GetFilteredProducerCrossRefList6X1BParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredProducerCrossRefList6X1BResponseMsg">
+    <wsdl:part element="bons0:GetFilteredProducerCrossRefList6X1BResponse" name="GetFilteredProducerCrossRefList6X1BResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredProducerCrossRefList6X1B_SimpleFaultReplyMsg">
+    <wsdl:part element="bons0:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerCrossReferenceRetrievalPRD6X1B">
+    <wsdl:operation name="GetProducerCrossReference6X1B">
+      <wsdl:input message="tns:GetProducerCrossReference6X1BRequestMsg" name="GetProducerCrossReference6X1BRequest"/>
+      <wsdl:output message="tns:GetProducerCrossReference6X1BResponseMsg" name="GetProducerCrossReference6X1BResponse"/>
+      <wsdl:fault message="tns:GetProducerCrossReference6X1B_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetFilteredProducerCrossRefList6X1B">
+      <wsdl:input message="bons0:GetFilteredProducerCrossRefList6X1BRequestMsg" name="GetFilteredProducerCrossRefList6X1BRequest"/>
+      <wsdl:output message="bons0:GetFilteredProducerCrossRefList6X1BResponseMsg" name="GetFilteredProducerCrossRefList6X1BResponse"/>
+            <wsdl:fault message="bons0:GetFilteredProducerCrossRefList6X1B_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

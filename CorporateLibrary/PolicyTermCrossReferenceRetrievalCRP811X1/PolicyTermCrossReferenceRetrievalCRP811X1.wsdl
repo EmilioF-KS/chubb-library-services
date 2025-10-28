@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="PolicyTermCrossReferenceRetrievalCRP811X1" targetNamespace="http://ei/corporate/policy_term_cross_reference_retrieval_crp811x1" xmlns:bons0="http://ei/corporate/policy_term_cross_reference_retrieval_crp811x1" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/policy_term_cross_reference_retrieval_crp811x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/policy_term_cross_reference_retrieval_crp811x1" xmlns:bons2="http://ei/corporate/get_policy_term_cross_reference_list_reply_crp811x1" xmlns:bons4="http://ei/corporate/get_policy_term_cross_reference_list_request_crp811x1">
+            <xsd:import namespace="http://ei/corporate/get_policy_term_cross_reference_list_reply_crp811x1" schemaLocation="GetPolicyTermCrossReferenceListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_policy_term_cross_reference_list_request_crp811x1" schemaLocation="GetPolicyTermCrossReferenceListRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetPolicyTermCrossReferenceList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetPolicyTermCrossReferenceListRequest" nillable="true" type="bons4:GetPolicyTermCrossReferenceListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetPolicyTermCrossReferenceListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetPolicyTermCrossReferenceListReply" nillable="true" type="bons2:GetPolicyTermCrossReferenceListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetPolicyTermCrossReferenceListRequestMsg">
+    <wsdl:part element="bons0:GetPolicyTermCrossReferenceList" name="GetPolicyTermCrossReferenceListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyTermCrossReferenceListResponseMsg">
+    <wsdl:part element="bons0:GetPolicyTermCrossReferenceListResponse" name="GetPolicyTermCrossReferenceListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyTermCrossReferenceList_SimpleFaultReplyMsg">
+    <wsdl:part element="bons0:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="PolicyTermCrossReferenceRetrievalCRP811X1">
+    <wsdl:operation name="GetPolicyTermCrossReferenceList">
+      <wsdl:input message="bons0:GetPolicyTermCrossReferenceListRequestMsg" name="GetPolicyTermCrossReferenceListRequest"/>
+      <wsdl:output message="bons0:GetPolicyTermCrossReferenceListResponseMsg" name="GetPolicyTermCrossReferenceListResponse"/>
+      <wsdl:fault message="bons0:GetPolicyTermCrossReferenceList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

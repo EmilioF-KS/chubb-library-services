@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:bons0="http://ei/corporate/cancellation_reason" targetNamespace="http://ei/crp/get_cancellation_reason_list_reply_crp13x1">
+    <xsd:import namespace="http://ei/corporate/cancellation_reason" schemaLocation="../Schemas/CancellationReason.xsd"/>
+	<xsd:complexType name="GetCancellationReasonListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="CancellationReason" type="bons0:CancellationReason">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

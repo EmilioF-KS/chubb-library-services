@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="WSExport1_ServiceProcessClassificationRetrievalCRP33X1Http_Service" targetNamespace="http://ei/corporate/service_process_classification_retrieval_crp33x1/Binding" xmlns:Port_0="http://ei/corporate/service_process_classification_retrieval_crp33x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/service_process_classification_retrieval_crp33x1/Binding">
+  <wsdl:import location="ServiceProcessClassificationRetrievalCRP33X1.wsdl" namespace="http://ei/corporate/service_process_classification_retrieval_crp33x1"/>
+  <wsdl:binding name="WSExport1_ServiceProcessClassificationRetrievalCRP33X1HttpBinding" type="Port_0:ServiceProcessClassificationRetrievalCRP33X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetServiceProcessClassification">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetServiceProcessClassificationRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetServiceProcessClassificationResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WSExport1_ServiceProcessClassificationRetrievalCRP33X1HttpService">
+    <wsdl:port binding="this:WSExport1_ServiceProcessClassificationRetrievalCRP33X1HttpBinding" name="WSExport1_ServiceProcessClassificationRetrievalCRP33X1HttpPort">
+      <soap:address location="http://localhost:9080/Corporate5ServicesWeb/sca/WSExport1"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

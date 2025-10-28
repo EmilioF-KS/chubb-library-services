@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?><schema xmlns="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ei/producer/get_producer_cross_reference_request_prd6x2" xmlns:td="http://www.ibm.com/cam/2005/typedescriptor" xmlns:xsd1="http://ei/producer/get_producer_cross_reference_request_prd6x2">
+  <complexType name="PD06Q1MSGREQUEST">
+    <annotation>
+      <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+        <td:typeDescriptorCT>
+          <td:aggregateInstanceTD accessor="readWrite" attributeInBit="false" contentSize="644" offset="0" size="644">
+            <td:platformInfo defaultAddressSize="mode32" defaultBigEndian="true" defaultCodepage="IBM-037" defaultExternalDecimalSign="ebcdic" defaultFloatType="ibm390Hex" language="COBOL"/>
+          </td:aggregateInstanceTD>
+        </td:typeDescriptorCT>
+      </appinfo>
+    </annotation>
+    <sequence>
+      <element name="PD06Q1_OPERATION_NAME">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="48" offset="0" size="48">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="48"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="48"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_USER_ID">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="8" offset="48" size="8">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="8"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_SRC_SYS_CODE">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2" offset="56" size="2">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="2"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="2"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_FILLER1">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="150" offset="58" size="150">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="150"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="150"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="10" minOccurs="10" name="PD06Q1_ADDL_OPTIONS_TXT" type="xsd1:PD06Q1_ADDL_OPTIONS_TXT">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:aggregateInstanceTD accessor="readWrite" attributeInBit="false" contentSize="250" offset="208" size="250">
+                <td:arrayDescr alignmentKind="byte" lowerBound="10" stride="25" strideInBit="false" upperBound="10"/>
+              </td:aggregateInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+      </element>
+      <element name="PD06Q1_CHB_PROD_NO">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="7" offset="458" size="7">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="7"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="7"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_CHB_PROD_SUB_NO">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="5" offset="465" size="5">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="5"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="5"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_PAS_SRC_PROD_CODE">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="6" offset="470" size="6">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="6"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="6"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_PAS_PROD_CATGY_CODE">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="6" offset="476" size="6">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="6"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="6"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_TAX_ID_NO">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="9" offset="482" size="9">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="9"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="9"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_CITY_NAME">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="35" offset="491" size="35">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="35"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="35"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_ST_PROV_ABBR">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="4" offset="526" size="4">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="4"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="4"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_PROD_BR_ABBR">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="3" offset="530" size="3">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="3"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_LOB_TYP_CODE">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="1" offset="533" size="1">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="1"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_PAS_CATGY_GRP_CODE">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="3" offset="534" size="3">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="3"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_PMS_SRC_PROD_CODE">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="7" offset="537" size="7">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="7"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="7"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="PD06Q1_FILLER">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="100" offset="544" size="100">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="100"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="100"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="PD06Q1_ADDL_OPTIONS_TXT">
+    <sequence>
+      <element name="PD06Q1_ADDL_OPTION_TXT">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="25" offset="208" size="25">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="25"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="25"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <annotation>
+    <appinfo source="commonj.connector.asi">
+      <asi:annotationSet xmlns:asi="commonj.connector.asi" asiNSURI="http://www.ibm.com/cam/2005/typedescriptor" asiSchemaLocation="TypeDescriptor.xsd"/>
+    </appinfo>
+  </annotation>
+</schema>

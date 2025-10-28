@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetAUFloodInformationRequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fau_flood_information_retrieval_loc805x1%257DGetAUFloodInformationRequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:LOC805X1GetAUFloodRequestMap="http://LocationServices/LOC805X1" xmlns:getFloodRequest="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice214.eliasEUZ.chubb.com%257DgetFloodRequest/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC805X1">
+  <map:name>LOC805X1GetAUFloodRequestMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetAUFloodInformationRequestMsg:GetAUFloodInformationRequestMsg" name="GetAUFloodInformationRequestMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="getFloodRequest:getFloodRequest" name="getFloodRequest"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="GetAUFloodInformationRequestMsg" property="GetAUFloodInformation/GetAUFloodInformationRequest/Latitude"/>
+      <map:output businessObjectVariableRef="getFloodRequest" property="getFlood/req/loc_lat"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="GetAUFloodInformationRequestMsg" property="GetAUFloodInformation/GetAUFloodInformationRequest/Longitude"/>
+      <map:output businessObjectVariableRef="getFloodRequest" property="getFlood/req/loc_lon"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="GetAUFloodInformationRequestMsg" property="GetAUFloodInformation/GetAUFloodInformationRequest/ISOCountryCode"/>
+      <map:output businessObjectVariableRef="getFloodRequest" property="getFlood/req/iso_cntry_cd"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="GetAUFloodInformationRequestMsg" property="GetAUFloodInformation/GetAUFloodInformationRequest/GeoCodingStatusCode"/>
+      <map:output businessObjectVariableRef="getFloodRequest" property="getFlood/req/geo_status_cd"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

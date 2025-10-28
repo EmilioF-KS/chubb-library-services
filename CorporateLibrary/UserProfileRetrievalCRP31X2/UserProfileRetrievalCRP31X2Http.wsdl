@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="UserProfileRetrievalCRP31X2Http" targetNamespace="http://ei/corporate/user_profile_retrieval_crp31x2_http" xmlns:Port_0="http://ei/corporate/user_profile_retrieval_crp31x2" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/user_profile_retrieval_crp31x2_http">
+  <wsdl:import location="UserProfileRetrievalCRP31X2.wsdl" namespace="http://ei/corporate/user_profile_retrieval_crp31x2"/>
+  <wsdl:binding name="UserProfileRetrievalCRP31X2HttpBinding" type="Port_0:UserProfileRetrievalCRP31X2">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetUserProfile">
+      <soap:operation soapAction="GetUserProfile"/>
+      <wsdl:input name="GetUserProfileRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetUserProfileResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="UserProfileRetrievalCRP31X2HttpService">
+    <wsdl:port binding="this:UserProfileRetrievalCRP31X2HttpBinding" name="UserProfileRetrievalCRP31X2HTTP_UserProfileRetrievalCRP31X2HttpPort">
+      <soap:address location="http://localhost:9080/BindingMeditationWeb/sca/UserProfileRetrievalCRP31X2Export1"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

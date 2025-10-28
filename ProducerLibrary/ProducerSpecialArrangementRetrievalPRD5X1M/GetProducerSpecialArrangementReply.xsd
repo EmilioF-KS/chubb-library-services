@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/producer/get_producer_special_arrangement_reply_prd5x1m" xmlns:bons1="http://ei/core/status_informationx1" xmlns:bons2="http://ei/core/special_arrangement_fee" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+	<xsd:import namespace="http://ei/core/special_arrangement_fee" schemaLocation="../Schemas/SpecialArrangementFee.xsd"/>
+	<xsd:import namespace="http://ei/core/status_informationx1" schemaLocation="../Schemas/StatusInformationX1.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetProducerSpecialArrangementReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="SpecialArrangementFee" type="bons2:SpecialArrangementFee">
+			</xsd:element>
+
+			<xsd:element minOccurs="0" name="StatusInformation" type="bons1:StatusInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SpecialArrangementProducerNumber" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element is a Chubb ID number for an agent or broker under a special arrangement.
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the "AGT_N" column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SpecialArrangementProducerSubNumber" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies a subdivision of business within an agent or broker under a special arrangement.
+This also known as Sub Agent Number or Sub Producer Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the "SUB_AGT_N" column.
+</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+
+			<xsd:element minOccurs="0" name="SpecialArrangementOriginalCurrencyCode" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element is a code for the original currency associated with the special arrangement prior to translation.  
+The E1T00121 Corporate Table contains valid values for this element in the "ORIG_CUR_C" column. 
+
+</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

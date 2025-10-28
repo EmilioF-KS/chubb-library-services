@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="GetAccessUserProfileUpdateCRP25X1Http" targetNamespace="http://ei/corporate/get_access_user_profile_update_crp25x1_http" xmlns:Port_0="http://ei/corporate/get_access_user_profile_update_crp25x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/get_access_user_profile_update_crp25x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="GetAccessUserProfileUpdateCRP25X1.wsdl" namespace="http://ei/corporate/get_access_user_profile_update_crp25x1"/>
+  <wsdl:binding name="GetAccessUserProfileUpdateCRP25X1HttpBinding" type="Port_0:GetAccessUserProfileUpdateCRP25X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="UpdateUserProfile">
+      <soap:operation soapAction="UpdateUserProfile"/>
+      <wsdl:input name="UpdateUserProfileRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="UpdateUserProfileResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+        <wsdl:operation name="UpdateUserPassword">
+      <soap:operation soapAction="UpdateUserPassword"/>
+      <wsdl:input name="UpdateUserPasswordRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="UpdateUserPasswordResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GetAccessUserProfileUpdateCRP25X1HttpService">
+    <wsdl:port binding="this:GetAccessUserProfileUpdateCRP25X1HttpBinding" name="GetAccessUserProfileUpdateCRP25X1HTTP_GetAccessUserProfileUpdateCRP25X1HttpPort">
+      <soap:address location="http://localhost:9080/Corporate4ServicesWeb/sca/GetAccessUserProfileUpdateCRP25X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/location/standardize_us_address_request_loc2x2"
+	xmlns:bons1="http://ei/location/standardized_addressx2">
+	<xsd:import schemaLocation="../Schemas/StandardizedAddressX2.xsd"
+		namespace="http://ei/location/standardized_addressx2">
+	</xsd:import>
+	<xsd:complexType name="StandardizeUSAddressRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="StandardizedAddress"
+				type="bons1:StandardizedAddress">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

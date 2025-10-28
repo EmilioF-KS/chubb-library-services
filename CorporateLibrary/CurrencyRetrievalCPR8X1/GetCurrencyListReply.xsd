@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:bons0="http://ei/core/currency" targetNamespace="http://ei/corporate/get_currency_list_reply_crp8x1">
+	<xsd:import namespace="http://ei/core/currency" schemaLocation="../Schemas/Currency.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetCurrencyListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="Currency" type="bons0:Currency">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

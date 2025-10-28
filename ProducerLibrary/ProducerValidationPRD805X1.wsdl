@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/producer/validate_writing_company_request_prd805x1" xmlns:bons2="http://ei/producer/validation_writing_company_reply" xmlns:bons3="http://ei/producer/validate_state_appointment_request_prd805X1" xmlns:bons4="http://ei/producer/validate_state_appointment_reply_prd805x1" xmlns:bons5="http://ei/core/simplefault" xmlns:tns="http://ei/producer/producer_validation_prd805x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProducerValidationPRD805X1" targetNamespace="http://ei/producer/producer_validation_prd805x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/producer/producer_validation_prd805x1" xmlns:tns="http://ei/producer/producer_validation_prd805x1" targetNamespace="http://ei/producer/producer_validation_prd805x1" xmlns:bons1="http://ei/producer/validate_writing_company_request_prd805x1" xmlns:bons2="http://ei/producer/validation_writing_company_reply" xmlns:bons3="http://ei/producer/validate_state_appointment_request_prd805X1" xmlns:bons4="http://ei/producer/validate_state_appointment_reply_prd805x1" xmlns:bons5="http://ei/core/simplefault" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/producer/validate_state_appointment_reply_prd805x1" schemaLocation="ProducerValidationPRD805X1/ValidateStateAppointmentReply.xsd"/>
+      <xsd:import namespace="http://ei/producer/validate_state_appointment_request_prd805X1" schemaLocation="ProducerValidationPRD805X1/ValidateStateAppointmentRequest.xsd"/>
+      <xsd:import namespace="http://ei/producer/validation_writing_company_reply" schemaLocation="ProducerValidationPRD805X1/ValidateWritingCompanyReply.xsd"/>
+      <xsd:import namespace="http://ei/producer/validate_writing_company_request_prd805x1" schemaLocation="ProducerValidationPRD805X1/ValidateWritingCompanyRequest.xsd"/>
+      <xsd:element name="ValidateStateAppointment">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateStateAppointmentRequest" nillable="true" type="bons3:ValidateStateAppointmentRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ValidateStateAppointmentResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateStateAppointmentReply" nillable="true" type="bons4:ValidateStateAppointmentReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ValidateWritingCompany">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateWritingCompanyRequest" nillable="true" type="bons1:ValidateWritingCompanyRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ValidateWritingCompanyResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateWritingCompanyReply" nillable="true" type="bons2:ValidateWritingCompanyReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault_element" nillable="true" type="bons5:SimpleFault"/>
+            <xsd:element name="SimpleFault_element2" nillable="true" type="bons5:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="ValidateStateAppointmentRequestMsg">
+    <wsdl:part element="tns:ValidateStateAppointment" name="ValidateStateAppointmentParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateStateAppointmentResponseMsg">
+    <wsdl:part element="tns:ValidateStateAppointmentResponse" name="ValidateStateAppointmentResult"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateWritingCompanyRequestMsg">
+    <wsdl:part element="tns:ValidateWritingCompany" name="ValidateWritingCompanyParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateWritingCompanyResponseMsg">
+    <wsdl:part element="tns:ValidateWritingCompanyResponse" name="ValidateWritingCompanyResult"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateStateAppointment_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault_element" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateWritingCompany_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault_element2" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerValidationPRD805X1">
+    <wsdl:operation name="ValidateStateAppointment">
+      <wsdl:input message="tns:ValidateStateAppointmentRequestMsg" name="ValidateStateAppointmentRequest"/>
+      <wsdl:output message="tns:ValidateStateAppointmentResponseMsg" name="ValidateStateAppointmentResponse"/>
+            <wsdl:fault message="tns:ValidateStateAppointment_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+    <wsdl:operation name="ValidateWritingCompany">
+      <wsdl:input message="tns:ValidateWritingCompanyRequestMsg" name="ValidateWritingCompanyRequest"/>
+      <wsdl:output message="tns:ValidateWritingCompanyResponseMsg" name="ValidateWritingCompanyResponse"/>
+            <wsdl:fault message="tns:ValidateWritingCompany_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

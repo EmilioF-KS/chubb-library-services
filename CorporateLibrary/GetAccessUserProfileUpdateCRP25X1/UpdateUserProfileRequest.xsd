@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/update_user_profile_request_crp25x1"
+	xmlns:bons0="http://ei/core/get_access_user_information"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons2="http://ei/core/addressx3">
+	<xsd:import schemaLocation="../Schemas/AddressX3.xsd"
+		namespace="http://ei/core/addressx3">
+	</xsd:import>
+	<xsd:import namespace="http://ei/core/get_access_user_information"
+		schemaLocation="../Schemas/GetAccessUserInformation.xsd">
+	</xsd:import>
+	<xsd:complexType name="UpdateUserProfileRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="GetAccessUserInformation"
+				type="bons0:GetAccessUserInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="GetAccessAddress"
+				type="bons2:Address">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UserId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is used to sign on to an application. This is also known as RACFId.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies internal/external sources of information. This is also known as
+the System Source Code. The Corporate table E1T00871 contains the valid values for this
+element in the &quot;SYS_SRC_C&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ServiceConsumerSystemId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies internal/external sources of information, from the system that directly invokes an ICC service.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the &quot;SYS_SRC_C&quot;  column. 
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

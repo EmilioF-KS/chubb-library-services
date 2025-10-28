@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/location/get_uk_flood_information_request_loc802x1" xmlns:bons2="http://ei/location/get_uk_flood_information_reply_loc802x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/location/uk_flood_information_retrieval_loc802x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="UKFloodInformationRetrievalLOC802X1" targetNamespace="http://ei/location/uk_flood_information_retrieval_loc802x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/uk_flood_information_retrieval_loc802x1" xmlns:bons1="http://ei/location/get_uk_flood_information_request_loc802x1" xmlns:bons2="http://ei/location/get_uk_flood_information_reply_loc802x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/location/uk_flood_information_retrieval_loc802x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/location/get_uk_flood_information_reply_loc802x1" schemaLocation="GetUKFloodInformationReply.xsd"/>
+            <xsd:import namespace="http://ei/location/get_uk_flood_information_request_loc802x1" schemaLocation="GetUKFloodInformationRequest.xsd"/>
+            <xsd:element name="GetUKFloodInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUKFloodInformationRequest" nillable="true" type="bons1:GetUKFloodInformationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUKFloodInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUKFloodInformationReply" nillable="true" type="bons2:GetUKFloodInformationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUKFloodInformationRequestMsg">
+    <wsdl:part element="tns:GetUKFloodInformation" name="GetUKFloodInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUKFloodInformationResponseMsg">
+    <wsdl:part element="tns:GetUKFloodInformationResponse" name="GetUKFloodInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUKFloodInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="UKFloodInformationRetrievalLOC802X1">
+    <wsdl:operation name="GetUKFloodInformation">
+      <wsdl:input message="tns:GetUKFloodInformationRequestMsg" name="GetUKFloodInformationRequest"/>
+      <wsdl:output message="tns:GetUKFloodInformationResponseMsg" name="GetUKFloodInformationResponse"/>
+      <wsdl:fault message="tns:GetUKFloodInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

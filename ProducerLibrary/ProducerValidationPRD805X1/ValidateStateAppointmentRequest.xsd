@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/validate_state_appointment_request_prd805X1">
+	<xsd:complexType name="ValidateStateAppointmentRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerSubNumber"
+				type="xsd:string"><xsd:annotation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="InsurerNumber"
+				type="xsd:string"><xsd:annotation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="LineOfBusinessTypeCode"
+				type="xsd:string"><xsd:annotation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="RiskStateOrProvinceAbbreviation" type="xsd:string"><xsd:annotation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="InsuredStateOrProvinceAbbreviation" type="xsd:string"><xsd:annotation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

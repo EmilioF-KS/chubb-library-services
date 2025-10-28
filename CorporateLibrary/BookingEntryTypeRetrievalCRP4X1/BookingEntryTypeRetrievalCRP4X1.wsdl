@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:bons3="http://ei/corporate/get_booking_entry_type_request_crp4X1" xmlns:tns="http://ei/corporate/booking_entry_type_retrieval_crp4X1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="FinancialTransactionTypeRetrieval" targetNamespace="http://ei/corporate/booking_entry_type_retrieval_crp4X1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/corporate/get_booking_entry_typel_crp4x1" xmlns:bons2="http://ei/corporate/booking_entry_type_retrieval_crp4X1" xmlns:tns="http://ei/corporate/financial_transaction_type_retrieval_crp4X1" targetNamespace="http://ei/corporate/booking_entry_type_retrieval_crp4X1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons3="http://ei/corporate/get_booking_entry_type_request_crp4X1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_booking_entry_typel_crp4x1" schemaLocation="GetBookingEntryTypeReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_booking_entry_type_request_crp4X1" schemaLocation="GetBookingEntryTypeRequest.xsd"/>
+            <xsd:element name="GetBookingEntryType">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetBookingEntryTypeRequest" nillable="true" type="bons3:GetBookingEntryTypeRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetBookingEntryTypeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetBookingEntryTypeReply" nillable="true" type="bons0:GetBookingEntryTypeReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault_element" nillable="true" type="bons1:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetBookingEntryTypeRequestMsg">
+    <wsdl:part element="tns:GetBookingEntryType" name="GetBookingEntryTypeParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetBookingEntryTypeResponseMsg">
+    <wsdl:part element="tns:GetBookingEntryTypeResponse" name="GetBookingEntryTypeResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetBookingEntryType_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault_element" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="BookingEntryTypeRetrievalCRP4X1">
+        <wsdl:operation name="GetBookingEntryType">
+      <wsdl:input message="tns:GetBookingEntryTypeRequestMsg" name="GetBookingEntryTypeRequest"/>
+      <wsdl:output message="tns:GetBookingEntryTypeResponseMsg" name="GetBookingEntryTypeResponse"/>
+            <wsdl:fault message="tns:GetBookingEntryType_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

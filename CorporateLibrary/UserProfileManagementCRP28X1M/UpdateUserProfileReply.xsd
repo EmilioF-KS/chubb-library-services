@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/corporate/update_user_profile_reply_crp28x1m" xmlns:bons0="http://ei/core/status_informationx2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import namespace="http://ei/core/status_informationx2" schemaLocation="../Schemas/StatusInformationX2.xsd">
+	</xsd:import>
+	<xsd:complexType name="UpdateUserProfileReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="StatusInformation" type="bons0:StatusInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExternalUserId" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element contains the the user id assigned to a user who needs to access systems from outside Chubb's network. </xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

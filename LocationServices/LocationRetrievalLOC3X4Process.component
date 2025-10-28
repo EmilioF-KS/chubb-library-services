@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:component xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns1="http://ei/location/location_retrieval_loc3x4b" xmlns:ns2="http://ei/location/location_retrieval_loc3x3" xmlns:ns3="http://service016.eliasEUZ.chubb.com" xmlns:ns4="http://ei/location/elgps007" xmlns:ns5="http://ei/location/location_retrieval_loc3x4m" xmlns:ns6="http://ei/location/us_control_zone_information_retrieval_loc808x1" xmlns:ns7="http://ei/location/us_brush_fire_information_retrieval_loc806x1" xmlns:ns8="http://ei/location/us_ppc_information_retrieval_loc809x1" xmlns:process="http://www.ibm.com/xmlns/prod/websphere/scdl/business-process/6.0.0" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="LocationRetrievalLOC3X4Process" name="LocationRetrievalLOC3X4Process">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:LocationRetrievalLOC3X4B">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="true"/>
+    </interface>
+  </interfaces>
+  <references>
+    <reference name="LocationRetrievalLOC3X3Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns2:LocationRetrievalLOC3X3"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <wire target="LocationRetrievalLOC3X3Mediation"/>
+    </reference>
+    <reference name="LocationRetrievalLOC3X4MPartner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns5:LocationRetrievalLOC3X4M"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability"/>
+      <scdl:referenceQualifier xsi:type="scdl:DeliverAsyncAt" value="commit"/>
+      <wire target="fourWallMediation"/>
+    </reference>
+    <reference name="LocationRetrievalLOC3X4MPartner1">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns5:LocationRetrievalLOC3X4M"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability"/>
+      <scdl:referenceQualifier xsi:type="scdl:DeliverAsyncAt" value="commit"/>
+      <wire target="HomeReferralMediation"/>
+    </reference>
+    <reference name="USControlZoneInformationRetrievalLOC808X1Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns6:USControlZoneInformationRetrievalLOC808X1"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability"/>
+      <scdl:referenceQualifier xsi:type="scdl:DeliverAsyncAt" value="commit"/>
+      <wire target="USControlZoneInformationRetrievalLOC808X1Mediation"/>
+    </reference>
+    <reference name="USBrushFireInformationRetrievalLOC806X1Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns7:USBrushFireInformationRetrievalLOC806X1"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability"/>
+      <scdl:referenceQualifier xsi:type="scdl:DeliverAsyncAt" value="commit"/>
+      <wire target="USBrushFireInformationRetrievalLOC806X1Mediation"/>
+    </reference>
+  </references>
+  <implementation xsi:type="process:ProcessImplementation">
+    <scdl:implementationQualifier xsi:type="scdl:Transaction" value="global"/>
+    <process bpel="/LOC3X4/LocationRetrievalLOC3X4Process.bpel"/>
+  </implementation>
+</scdl:component>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/core/get_component_property_request_sas810x1">
+	<xsd:complexType name="GetComponentPropertyRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="OrganizationName"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains the name of the organization.
+For example:  Chubb Specialty Insurance, Chubb Commercial Insurance, Surety, ICC.
+
+</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element maxOccurs="1" minOccurs="0"
+				name="ComponentName" type="xsd:string">
+				<xsd:annotation>
+          
+        <xsd:documentation>This element contains the name of a component such as application name or service name. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ComponentPropertyName"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains the name of the property of a component such as an application or service.
+For example: Pacing Level, RepositoryBaseURL
+</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

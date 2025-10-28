@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/core/put_business_object_request_sas812x2">
+	<xsd:complexType name="PutBusinessObjectRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="CacheName" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains the name given to a cache.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ServiceAndDataSourceDescription" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains the name of a service interface and may optionally also contain the data source where the data will be retrieved from. </xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CacheKeyText" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element is the unique key for data that is cached.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BusinessObjectXML" type="xsd:anyType">
+				<xsd:annotation>
+          <xsd:documentation>This contains the data from a business object.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

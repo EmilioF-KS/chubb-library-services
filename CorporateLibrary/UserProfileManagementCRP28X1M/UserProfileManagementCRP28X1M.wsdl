@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="UserProfileManagementCRP28X1M" targetNamespace="http://ei/corporate/user_profile_management_crp28x1m" xmlns:bons1="http://ei/core/simplefault" xmlns:bons13="http://ei/corporate/change_user_profile_identifier_reply_crp28x1m" xmlns:bons6="http://ei/corporate/change_user_profile_identifier_request_crp28x1m" xmlns:tns="http://ei/corporate/user_profile_management_crp28x1m" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/user_profile_management_crp28x1m" xmlns:bons0="http://ei/corporate/change_user_password_request_crp28x1m" xmlns:bons10="http://ei/corporate/reset_user_password_request_crp28x1m" xmlns:bons11="http://ei/corporate/user_profile_management_crp28x1m" xmlns:bons12="http://ei/corporate/add_user_profile_reply_crp28x1m" xmlns:bons2="http://ei/corporate/change_user_password_reply_crp28x1m" xmlns:bons3="http://ei/corporate/add_user_profile_request_crp28x1m" xmlns:bons4="http://ei/corporate/update_user_profile_status_reply_crp28x1m" xmlns:bons5="http://ei/corporate/update_user_profile_request_crp28x1m" xmlns:bons7="http://ei/corporate/update_user_profile_status_request_crp28x1m" xmlns:bons8="http://ei/corporate/update_user_profile_reply_crp28x1m" xmlns:bons9="http://ei/corporate/reset_user_password_reply_crp28x1m">
+            <xsd:import namespace="http://ei/corporate/change_user_profile_identifier_reply_crp28x1m" schemaLocation="ChangeUserProfileIdentifierReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/change_user_profile_identifier_request_crp28x1m" schemaLocation="ChangeUserProfileIdentifierRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/update_user_profile_status_request_crp28x1m" schemaLocation="UpdateUserProfileStatusRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/update_user_profile_status_reply_crp28x1m" schemaLocation="UpdateUserProfileStatusReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/update_user_profile_request_crp28x1m" schemaLocation="UpdateUserProfileRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/update_user_profile_reply_crp28x1m" schemaLocation="UpdateUserProfileReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/reset_user_password_request_crp28x1m" schemaLocation="ResetUserPasswordRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/reset_user_password_reply_crp28x1m" schemaLocation="ResetUserPasswordReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/change_user_password_request_crp28x1m" schemaLocation="ChangeUserPasswordRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/change_user_password_reply_crp28x1m" schemaLocation="ChangeUserPasswordReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/add_user_profile_request_crp28x1m" schemaLocation="AddUserProfileRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/add_user_profile_reply_crp28x1m" schemaLocation="AddUserProfileReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="AddUserProfile28X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AddUserProfileRequest" nillable="true" type="bons3:AddUserProfileRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="AddUserProfile28X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AddUserProfileReply" nillable="true" type="bons12:AddUserProfileReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateUserProfile28X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateUserProfileRequest" nillable="true" type="bons5:UpdateUserProfileRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateUserProfile28X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateUserProfileReply" nillable="true" type="bons8:UpdateUserProfileReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateUserProfileStatus28X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateUserProfileStatusRequest" nillable="true" type="bons7:UpdateUserProfileStatusRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateUserProfileStatus28X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateUserProfileStatusReply" nillable="true" type="bons4:UpdateUserProfileStatusReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ChangeUserPassword28X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ChangeUserPasswordRequest" nillable="true" type="bons0:ChangeUserPasswordRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ChangeUserPassword28X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ChangeUserPasswordReply" nillable="true" type="bons2:ChangeUserPasswordReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+            <xsd:element name="ResetUserPassword28X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ResetUserPasswordRequest" nillable="true" type="bons10:ResetUserPasswordRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="ResetUserPassword28X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ResetUserPasswordReply" nillable="true" type="bons9:ResetUserPasswordReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="ChangeUserProfileIdentifier28X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ChangeUserProfileIdentifierRequest" nillable="true" type="bons6:ChangeUserProfileIdentifierRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="ChangeUserProfileIdentifier28X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ChangeUserProfileIdentifierReply" nillable="true" type="bons13:ChangeUserProfileIdentifierReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="AddUserProfile28X1MRequestMsg">
+    <wsdl:part element="tns:AddUserProfile28X1M" name="AddUserProfile28X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="AddUserProfile28X1MResponseMsg">
+    <wsdl:part element="tns:AddUserProfile28X1MResponse" name="AddUserProfile28X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserProfile28X1MRequestMsg">
+    <wsdl:part element="tns:UpdateUserProfile28X1M" name="UpdateUserProfile28X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserProfile28X1MResponseMsg">
+    <wsdl:part element="tns:UpdateUserProfile28X1MResponse" name="UpdateUserProfile28X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="AddUserProfile28X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserProfile28X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserProfileStatus28X1MRequestMsg">
+    <wsdl:part element="tns:UpdateUserProfileStatus28X1M" name="UpdateUserProfileStatus28X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserProfileStatus28X1MResponseMsg">
+    <wsdl:part element="tns:UpdateUserProfileStatus28X1MResponse" name="UpdateUserProfileStatus28X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="ChangeUserPassword28X1MRequestMsg">
+    <wsdl:part element="tns:ChangeUserPassword28X1M" name="ChangeUserPassword28X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ChangeUserPassword28X1MResponseMsg">
+    <wsdl:part element="tns:ChangeUserPassword28X1MResponse" name="ChangeUserPassword28X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserProfileStatus28X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="ChangeUserPassword28X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="ResetUserPassword28X1MRequestMsg">
+    <wsdl:part element="tns:ResetUserPassword28X1M" name="ResetUserPassword28X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ResetUserPassword28X1MResponseMsg">
+    <wsdl:part element="tns:ResetUserPassword28X1MResponse" name="ResetUserPassword28X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="ResetUserPassword28X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="ChangeUserProfileIdentifier28X1MRequestMsg">
+    <wsdl:part element="tns:ChangeUserProfileIdentifier28X1M" name="ChangeUserProfileIdentifier28X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ChangeUserProfileIdentifier28X1MResponseMsg">
+    <wsdl:part element="tns:ChangeUserProfileIdentifier28X1MResponse" name="ChangeUserProfileIdentifier28X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="ChangeUserProfileIdentifier28X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="UserProfileManagementCRP28X1M">
+    <wsdl:operation name="AddUserProfile28X1M">
+      <wsdl:input message="tns:AddUserProfile28X1MRequestMsg" name="AddUserProfile28X1MRequest"/>
+      <wsdl:output message="tns:AddUserProfile28X1MResponseMsg" name="AddUserProfile28X1MResponse"/>
+      <wsdl:fault message="tns:AddUserProfile28X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfile28X1M">
+      <wsdl:input message="tns:UpdateUserProfile28X1MRequestMsg" name="UpdateUserProfile28X1MRequest"/>
+      <wsdl:output message="tns:UpdateUserProfile28X1MResponseMsg" name="UpdateUserProfile28X1MResponse"/>
+      <wsdl:fault message="tns:UpdateUserProfile28X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfileStatus28X1M">
+      <wsdl:input message="tns:UpdateUserProfileStatus28X1MRequestMsg" name="UpdateUserProfileStatus28X1MRequest"/>
+      <wsdl:output message="tns:UpdateUserProfileStatus28X1MResponseMsg" name="UpdateUserProfileStatus28X1MResponse"/>
+      <wsdl:fault message="tns:UpdateUserProfileStatus28X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeUserPassword28X1M">
+      <wsdl:input message="tns:ChangeUserPassword28X1MRequestMsg" name="ChangeUserPassword28X1MRequest"/>
+      <wsdl:output message="tns:ChangeUserPassword28X1MResponseMsg" name="ChangeUserPassword28X1MResponse"/>
+      <wsdl:fault message="tns:ChangeUserPassword28X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="ResetUserPassword28X1M">
+      <wsdl:input message="tns:ResetUserPassword28X1MRequestMsg" name="ResetUserPassword28X1MRequest"/>
+      <wsdl:output message="tns:ResetUserPassword28X1MResponseMsg" name="ResetUserPassword28X1MResponse"/>
+      <wsdl:fault message="tns:ResetUserPassword28X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="ChangeUserProfileIdentifier28X1M">
+      <wsdl:input message="tns:ChangeUserProfileIdentifier28X1MRequestMsg" name="ChangeUserProfileIdentifier28X1MRequest"/>
+      <wsdl:output message="tns:ChangeUserProfileIdentifier28X1MResponseMsg" name="ChangeUserProfileIdentifier28X1MResponse"/>
+      <wsdl:fault message="tns:ChangeUserProfileIdentifier28X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

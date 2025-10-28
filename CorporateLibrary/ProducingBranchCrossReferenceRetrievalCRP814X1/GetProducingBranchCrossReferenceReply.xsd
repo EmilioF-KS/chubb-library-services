@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/corporate/get_producing_branch_cross_reference_reply_crp814x1" xmlns:bons0="http://ei/core/status_informationx2">
+	<xsd:import namespace="http://ei/core/status_informationx2" schemaLocation="../Schemas/StatusInformationX2.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetProducingBranchCrossReferenceReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="StatusInformation" type="bons0:StatusInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BranchNumber" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BranchName" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BranchAbbreviation" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExpenseOfficeCode" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BranchOfficeCode" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AgentBranchOfficeCode" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SettlingOfficeCode" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ZoneNumber" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PASProducingBranchAbbreviation" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element identifies the branch via an abbreviation that has produced the business.
+					</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SALES_OFF_CD" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="RESP_OFF_CD" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="REGN_CD" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ACTG_OFF_CD" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="MARK_RESP_OFF_CD" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UW_OFF_CD" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="LEGAL_DOC_OFF_CD" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CLM_HDLG_OFF_CD" type="xsd:string">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

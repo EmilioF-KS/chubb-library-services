@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:AddressInfo211="http://service211.eliasEUZ.chubb.com" xmlns:StandardizedAddress="http://ei/location/standardized_addressx2" xmlns:StandardizedAddressMap="http://Location5MediationModule" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://Location5MediationModule">
+  <map:name>StandardizedAddressMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="AddressInfo211:AddressInfo211" name="AddressInfo211"/>
+  <map:outputBusinessObjectVariable businessObjectRef="StandardizedAddress:StandardizedAddress" name="StandardizedAddress"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="AddressInfo211" property="bldgName"/>
+      <map:output businessObjectVariableRef="StandardizedAddress" property="BuildingName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="AddressInfo211" property="city"/>
+      <map:output businessObjectVariableRef="StandardizedAddress" property="CityName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="AddressInfo211" property="postal"/>
+      <map:output businessObjectVariableRef="StandardizedAddress" property="PostalCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="AddressInfo211" property="country"/>
+      <map:output businessObjectVariableRef="StandardizedAddress" property="ISOCountryCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="AddressInfo211" property="state"/>
+      <map:output businessObjectVariableRef="StandardizedAddress" property="StateOrProvinceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="AddressInfo211" property="bldgNum"/>
+      <map:output businessObjectVariableRef="StandardizedAddress" property="StreetNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="AddressInfo211" property="streetName"/>
+      <map:output businessObjectVariableRef="StandardizedAddress" property="StreetName"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" elementFormDefault="qualified">
+
+
+
+    <complexType name="QccInfo">
+    	<sequence>
+    		<element name="changeEffectiveDate" type="date"></element>
+    		<element name="ppc1Code" type="string"></element>
+    		<element name="ppc2Code" type="string"></element>
+    		<element name="propertyTerritoryCode" type="string"></element>
+    		<element name="liabilityTerritoryCode" type="string"></element>
+    		<element name="flTortCode" type="string"></element>
+    		<element name="mineSubsidenceCode" type="string"></element>
+    		<element name="earthquakeProneAreaCode" type="string"></element>
+    		<element name="mercalliZoneCode" type="string"></element>
+    		<element name="isoPropertyTerritoryCode" type="string"></element>
+    	</sequence>
+    </complexType>
+</schema>

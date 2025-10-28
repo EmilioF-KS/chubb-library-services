@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/location/get_standardized_uk_address_list_request_loc1x1">
+	<xsd:complexType name="GetStandardizedAddressListRequest">
+		<xsd:sequence>			<xsd:element minOccurs="0" name="BuildingName"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element contains the name of a building at a specific address. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StreetName"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains the name of a street at a specific address. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StreetNumber"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains the number assigned to the building at a specific address.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CityName"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element is the city of an address.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="StateOrProvinceAbbreviation" type="xsd:string">
+				<xsd:annotation><xsd:documentation>
+This element is the abbreviation for a state, province or territory within a country or nation.
+The E1T00111 Corporate Table contains valid values for this element in the &quot;ST_PROV_AB&quot; column. 
+			</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PostalCode"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies a specific postal location. 
+				</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="CountryAbbreviation"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element is the abbreviation for a country, nation or political state.
+The E1T00101 Corporate Table contains valid values for this element in the &quot;CNTRY_AB&quot; column. 
+			</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

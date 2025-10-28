@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:PPCAggregatedSummary="http://ei/core/ppc_aggregated_summaryx1" xmlns:PPCAggregatedSummary_1="http://ei/core/ppc_aggregated_summary" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>PPCAggregatedSummary</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="PPCAggregatedSummary_1:PPCAggregatedSummary" name="PPCAggregatedSummary"/>
+  <map:outputBusinessObjectVariable businessObjectRef="PPCAggregatedSummary:PPCAggregatedSummary" name="PPCAggregatedSummary_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="PPCAggregatedSummary" property="PublicProtectionClassification1Code"/>
+      <map:output businessObjectVariableRef="PPCAggregatedSummary_1" property="PublicProtectionClassification1Code"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="PPCAggregatedSummary" property="PublicProtectionClassification2Code"/>
+      <map:output businessObjectVariableRef="PPCAggregatedSummary_1" property="PublicProtectionClassification2Code"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="PPCAggregatedSummary" property="PercentWithPPCValue"/>
+      <map:output businessObjectVariableRef="PPCAggregatedSummary_1" property="PercentWithPPCValue"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="PPCAggregatedSummary" property="DataSourceName"/>
+      <map:output businessObjectVariableRef="PPCAggregatedSummary_1" property="DataSourceName"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

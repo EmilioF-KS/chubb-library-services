@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_automated_renewal_type_request_crp805x1">
+	<xsd:complexType name="GetAutomatedRenewalTypeRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="AutomatedRenewalTypeCode"
+				type="xsd:string">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

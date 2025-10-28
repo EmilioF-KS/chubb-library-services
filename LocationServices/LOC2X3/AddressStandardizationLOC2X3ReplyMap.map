@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:AddressStandardizationLOC2X3ReplyMap="http://LocationServices/LOC2X3" xmlns:StandardizeAddressList2X3BResponseMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Faddress_standardization_loc2x3b%257DStandardizeAddressList2X3BResponseMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:StandardizeAddressListResponseMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Faddress_standardization_loc2x3%257DStandardizeAddressListResponseMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC2X3">
+  <map:name>AddressStandardizationLOC2X3ReplyMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="StandardizeAddressList2X3BResponseMsg:StandardizeAddressList2X3BResponseMsg" name="StandardizeAddressList2X3BResponseMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="StandardizeAddressListResponseMsg:StandardizeAddressListResponseMsg" name="StandardizeAddressListResponseMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:submap submapName="AddressStandardizationLOC2X3ReplyMap:StandardizeAddressListOutputsReplySubmap">
+      <map:input businessObjectVariableRef="StandardizeAddressList2X3BResponseMsg" property="StandardizeAddressList2X3BResponse/StandardizeAddressListReply/StandardizedAddressListOutputs" variableName="StandardizeAddressListOutputs"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListResponseMsg" property="StandardizeAddressListResponse/StandardizeAddressListReply/StandardizedAddressListOutputs" variableName="StandardizeAddressListOutputs_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressList2X3BResponseMsg" property="StandardizeAddressList2X3BResponse/StandardizeAddressListReply/StatusInformation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListResponseMsg" property="StandardizeAddressListResponse/StandardizeAddressListReply/StatusInformation"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

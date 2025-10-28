@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/source_system">
+	<xsd:complexType name="SourceSystem">
+		<xsd:sequence>
+			<xsd:element name="SystemId" type="xsd:string"><xsd:annotation><xsd:documentation>
+This element identifies internal/external sources of information.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the &quot;SYS_SRC_C&quot;  column.
+						</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SourceSystemName"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies the data entry application (Policy, Claim, other) which originated the transaction or other data feed.  The application would be the source of detailed information and history about the policy, claim, etc.
+The E1T00871 Corporate Table contains valid values for this element in the &quot;SYS_SRC_NAME&quot; column. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SourceSystemFullName"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element contains the all caps format name of the 'Source System Full Name'. 
+The E1T00871 Corporate Table contains valid values for this element in the &quot;SYS_SRC_FULL_NA&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="SourceSystemFullNameMixedCase" type="xsd:string"><xsd:annotation><xsd:documentation>This element contains the the mixed case format name of the 'Source System Full Name'. 
+The E1T00871 Corporate Table contains valid values for this element in the &quot;SYS_SRC_MXCSH_NA&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SourceSystemDescription"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is used to describe internal/external sources of information in all caps.  The E1T00871 Corporate Table contains valid values for this element in the &quot;SYS_SRC_DE&quot; column.  </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="SourceSystemDescriptionMixedCase" type="xsd:string"><xsd:annotation><xsd:documentation>This element is used to describe internal/external sources of information in mixed case.  The E1T00871 Corporate Table contains valid values for this element in the &quot;SYS_SRC_MXC_NA&quot; column. </xsd:documentation></xsd:annotation>
+			</xsd:element>		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

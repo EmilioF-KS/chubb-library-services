@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/producer/risk_location_producer_validation" xmlns:bons1="http://ei/producer/producer_license_identifer">
+    <xsd:import namespace="http://ei/producer/producer_license_identifer" schemaLocation="ProducerLicenseIdentifer.xsd"/>
+	<xsd:complexType name="RiskLocationProducerValidation">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="ProducerLicenseIdentifier" type="bons1:ProducerLicenseIdentifer">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="RiskLocationProducerValidIndicator" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation>This element indicates if a Producer is valid in a risk location. </xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element maxOccurs="1" minOccurs="0" name="RiskStateOrProvinceAbbreviation" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element is the abbreviation for a state, province or territory within a country or nation of the risk state.
+The E1T00111 Corporate Table contains valid values for this element in the "ST_PROV_AB" column. 
+ 				</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

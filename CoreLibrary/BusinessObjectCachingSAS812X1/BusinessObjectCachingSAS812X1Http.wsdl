@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="BusinessObjectCachingSAS812X1Http" targetNamespace="http://ei/core/business_object_caching_sas812x1_http" xmlns:Port_0="http://ei/core/business_object_caching_sas812x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/core/business_object_caching_sas812x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="BusinessObjectCachingSAS812X1.wsdl" namespace="http://ei/core/business_object_caching_sas812x1"/>
+  <wsdl:binding name="BusinessObjectCachingSAS812X1HttpBinding" type="Port_0:BusinessObjectCachingSAS812X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetBusinessObjectFromCache">
+      <soap:operation soapAction="GetBusinessObjectFromCache"/>
+      <wsdl:input name="GetBusinessObjectFromCacheRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetBusinessObjectFromCacheResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFault">
+        <soap:fault name="SimpleFault" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="PutBusinessObjectIntoCache">
+      <soap:operation soapAction="PutBusinessObjectIntoCache"/>
+      <wsdl:input name="PutBusinessObjectIntoCacheRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="BusinessObjectCachingSAS812X1HttpService">
+    <wsdl:port binding="this:BusinessObjectCachingSAS812X1HttpBinding" name="BusinessObjectCachingSAS812X1HTTP_BusinessObjectCachingSAS812X1HttpPort">
+      <soap:address location="http://wps70ut.chubb.com/CoreServicesWeb/sca/BusinessObjectCachingSAS812X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

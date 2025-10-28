@@ -1,0 +1,11 @@
+* SMAP
+AddMQCorrelationIdToRequest.xsl
+XMLMAP
+*S XMLMAP
+*F
++ 1 AddMQCorrelationIdToRequest.map
+/LocationMediationModule/xslt/AddMQCorrelationIdToRequest.map
+*L
+2:41,3
+1:32,1
+*E

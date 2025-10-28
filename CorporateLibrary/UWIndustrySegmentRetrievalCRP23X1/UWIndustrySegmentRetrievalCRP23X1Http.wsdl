@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="UWIndustrySegmentRetrievalCRP23X1Http" targetNamespace="http://ei/corporate/uw_industry_segment_retrieval_crp23x1_http" xmlns:Port_0="http://ei/corporate/uw_industry_segment_retrieval_crp23x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/uw_industry_segment_retrieval_crp23x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="UWIndustrySegmentRetrievalCRP23X1.wsdl" namespace="http://ei/corporate/uw_industry_segment_retrieval_crp23x1"/>
+  <wsdl:binding name="UWIndustrySegmentRetrievalCRP23X1HttpBinding" type="Port_0:UWIndustrySegmentRetrievalCRP23X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetUWIndustrySegment">
+      <soap:operation soapAction="GetUWIndustrySegment"/>
+      <wsdl:input name="GetUWIndustrySegmentRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetUWIndustrySegmentResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetUWIndustrySegmentList">
+      <soap:operation soapAction="GetUWIndustrySegmentList"/>
+      <wsdl:input name="GetUWIndustrySegmentListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetUWIndustrySegmentListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="UWIndustrySegmentRetrievalCRP23X1HttpService">
+    <wsdl:port binding="this:UWIndustrySegmentRetrievalCRP23X1HttpBinding" name="UWIndustrySegmentRetrievalCRP23X1HTTP_UWIndustrySegmentRetrievalCRP23X1HttpPort">
+      <soap:address location="http://EIUWISEGRTRVLCRP23X1-ut/Corporate2ServicesWeb/sca/UWIndustrySegmentRetrievalCRP23X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

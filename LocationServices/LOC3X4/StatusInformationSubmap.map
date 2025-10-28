@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:StatusInformation="http://ei/core/status_informationx2" xmlns:StatusInformationSubmap="http://LocationServices/LOC3X4" xmlns:StatusInformation_1="http://ei/core/status_informationx1" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>StatusInformationSubmap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="StatusInformation_1:StatusInformation" name="StatusInformation"/>
+  <map:outputBusinessObjectVariable businessObjectRef="StatusInformation:StatusInformation" name="StatusInformation_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="StatusInformation" property="StatusCode"/>
+      <map:output businessObjectVariableRef="StatusInformation_1" property="StatusCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:submap submapName="StatusInformationSubmap:ErrorSubmap">
+      <map:input businessObjectVariableRef="StatusInformation" property="Error" variableName="Error"/>
+      <map:output businessObjectVariableRef="StatusInformation_1" property="ErrorInformation" variableName="ErrorInformation"/>
+    </map:submap>
+  </map:propertyMap>
+</map:businessObjectMap>

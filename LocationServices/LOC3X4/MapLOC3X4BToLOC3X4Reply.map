@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetLocation3X4BResponseMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Flocation_retrieval_loc3x4b%257DGetLocation3X4BResponseMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:GetLocationResponseMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Flocation_retrieval_loc3x4%257DGetLocationResponseMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:MapLOC3X4BToLOC3X4Reply="http://LocationServices/LOC3X4" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>MapLOC3X4BToLOC3X4Reply</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetLocation3X4BResponseMsg:GetLocation3X4BResponseMsg" name="GetLocation3X4BResponseMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetLocationResponseMsg:GetLocationResponseMsg" name="GetLocationResponseMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="GetLocation3X4BResponseMsg" property="GetLocation3X4BResponse/GetLocationReply/Location"/>
+      <map:output businessObjectVariableRef="GetLocationResponseMsg" property="GetLocationResponse/GetLocationReply/Location"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="GetLocation3X4BResponseMsg" property="GetLocation3X4BResponse/GetLocationReply/StatusInformation"/>
+      <map:output businessObjectVariableRef="GetLocationResponseMsg" property="GetLocationResponse/GetLocationReply/StatusInformation"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

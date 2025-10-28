@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/get_resource_list_reply_crp810x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons1="http://ei/core/resourcex1">
+	<xsd:import schemaLocation="../Schemas/ResourceX1.xsd"
+		namespace="http://ei/core/resourcex1">
+	</xsd:import>
+	<xsd:complexType name="GetResourceListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" maxOccurs="unbounded"
+				name="Resource" type="bons1:Resource">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

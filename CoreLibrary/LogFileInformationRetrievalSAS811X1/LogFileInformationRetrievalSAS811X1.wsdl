@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="LogFileInformationRetrievalSAS811X1" targetNamespace="http://ei/core/log_file_information_retrieval_sas811x1" xmlns:tns="http://ei/core/log_file_information_retrieval_sas811x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/log_file_information_retrieval_sas811x1">
+      <xsd:element name="GetLogFileInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="MessageSenderGatewayName" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetLogFileInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="LogFileName" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetLogFileInformationRequestMsg">
+    <wsdl:part element="tns:GetLogFileInformation" name="GetLogFileInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetLogFileInformationResponseMsg">
+    <wsdl:part element="tns:GetLogFileInformationResponse" name="GetLogFileInformationResult"/>
+  </wsdl:message>
+    <wsdl:portType name="LogFileInformationRetrievalSAS811X1">
+    <wsdl:operation name="GetLogFileInformation">
+      <wsdl:input message="tns:GetLogFileInformationRequestMsg" name="GetLogFileInformationRequest"/>
+      <wsdl:output message="tns:GetLogFileInformationResponseMsg" name="GetLogFileInformationResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

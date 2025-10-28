@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="SalesforceContactManagementCRP34X1" targetNamespace="http://ei/corporate/salesforce_contact_management_crp34x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/manage_salesforce_contact_request_crp34x1" xmlns:bons3="http://ei/corporate/manage_salesforce_contact_reply_crp34x1" xmlns:tns="http://ei/corporate/salesforce_contact_management_crp34x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/salesforce_contact_management_crp34x1">
+            <xsd:import namespace="http://ei/corporate/manage_salesforce_contact_reply_crp34x1" schemaLocation="ManageSalesforceContactReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/manage_salesforce_contact_request_crp34x1" schemaLocation="ManageSalesforceContactRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="ManageSalesforceContact">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ManageSalesforceContactRequest" nillable="true" type="bons2:ManageSalesforceContactRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ManageSalesforceContactResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ManageSalesforceContactReply" nillable="true" type="bons3:ManageSalesforceContactReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="ManageSalesforceContactRequestMsg">
+    <wsdl:part element="tns:ManageSalesforceContact" name="ManageSalesforceContactParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ManageSalesforceContactResponseMsg">
+    <wsdl:part element="tns:ManageSalesforceContactResponse" name="ManageSalesforceContactResult"/>
+  </wsdl:message>
+    <wsdl:message name="ManageSalesforceContact_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="SalesforceContactManagementCRP34X1">
+    <wsdl:operation name="ManageSalesforceContact">
+      <wsdl:input message="tns:ManageSalesforceContactRequestMsg" name="ManageSalesforceContactRequest"/>
+      <wsdl:output message="tns:ManageSalesforceContactResponseMsg" name="ManageSalesforceContactResponse"/>
+      <wsdl:fault message="tns:ManageSalesforceContact_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

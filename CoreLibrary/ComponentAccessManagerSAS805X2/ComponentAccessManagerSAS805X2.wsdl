@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ComponentAccessManagerSAS805X2" targetNamespace="http://ei/core/component_access_manager_sas805x2" xmlns:bons1="http://ei/core/get_component_credentials_request_sas805x2" xmlns:bons2="http://ei/core/get_component_credentials_reply_sas805x2" xmlns:tns="http://ei/core/component_access_manager_sas805x2" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/component_access_manager_sas805x2">
+      <xsd:import namespace="http://ei/core/get_component_credentials_reply_sas805x2" schemaLocation="GetComponentCredentialsReply.xsd"/>
+      <xsd:import namespace="http://ei/core/get_component_credentials_request_sas805x2" schemaLocation="GetComponentCredentialsRequest.xsd"/>
+      <xsd:element name="GetComponentCredentials">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetComponentCredentialsRequest" nillable="true" type="bons1:GetComponentCredentialsRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetComponentCredentialsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetComponentCredentialsReply" nillable="true" type="bons2:GetComponentCredentialsReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetComponentCredentialsRequestMsg">
+    <wsdl:part element="tns:GetComponentCredentials" name="GetComponentCredentialsParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetComponentCredentialsResponseMsg">
+    <wsdl:part element="tns:GetComponentCredentialsResponse" name="GetComponentCredentialsResult"/>
+  </wsdl:message>
+    <wsdl:portType name="ComponentAccessManagerSAS805X2">
+    <wsdl:operation name="GetComponentCredentials">
+      <wsdl:input message="tns:GetComponentCredentialsRequestMsg" name="GetComponentCredentialsRequest"/>
+      <wsdl:output message="tns:GetComponentCredentialsResponseMsg" name="GetComponentCredentialsResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

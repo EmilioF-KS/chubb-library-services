@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/source_system_retrieval_crp18x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/source_system_retrieval_crp18x1_http" name="SourceSystemRetrievalCRP18X1Http" targetNamespace="http://ei/corporate/source_system_retrieval_crp18x1_http">
+  <wsdl:import location="SourceSystemRetrievalCRP18X1.wsdl" namespace="http://ei/corporate/source_system_retrieval_crp18x1"/>
+  <wsdl:binding name="SourceSystemRetrievalCRP18X1HttpBinding" type="Port_0:SourceSystemRetrievalCRP18X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetSourceSystemList">
+      <soap:operation soapAction="GetSourceSystemList"/>
+      <wsdl:input name="GetSourceSystemListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetSourceSystemListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSourceSystem">
+      <soap:operation soapAction="GetSourceSystem"/>
+      <wsdl:input name="GetSourceSystemRequest">
+        <soap:body parts="GetSourceSystemParameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetSourceSystemResponse">
+        <soap:body parts="GetSourceSystemResult" use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SourceSystemRetrievalCRP18X1HttpService">
+    <wsdl:port binding="this:SourceSystemRetrievalCRP18X1HttpBinding" name="SourceSystemRetrievalCRP18X1HTTP_SourceSystemRetrievalCRP18X1HttpPort">
+      <soap:address location="http://localhost:9083/Corporate2ServicesWeb/sca/SourceSystemRetrievalCRP18X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

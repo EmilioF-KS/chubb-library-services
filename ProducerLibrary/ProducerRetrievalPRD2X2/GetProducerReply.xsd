@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons1="http://ei/producer/extended_producerx1"
+	targetNamespace="http://ei/producer/get_producer_reply_prd2x2">
+	<xsd:import schemaLocation="../Schemas/ExtendedProducerX1.xsd"
+		namespace="http://ei/producer/extended_producerx1">
+	</xsd:import>
+	<xsd:complexType name="GetProducerReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerFoundIndicator"
+				type="xsd:boolean">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExtendedProducer"
+				type="bons1:ExtendedProducer">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

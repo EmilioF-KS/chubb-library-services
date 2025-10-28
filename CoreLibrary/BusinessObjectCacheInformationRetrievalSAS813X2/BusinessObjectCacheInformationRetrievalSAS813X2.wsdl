@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="BusinessObjectCacheInformationRetrievalSAS813X2" targetNamespace="http://ei/core/business_object_cache_information_retrieval_sas813x2" xmlns:tns="http://ei/core/business_object_cache_information_retrieval_sas813x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/business_object_cache_information_retrieval_sas813x2">
+      <xsd:element name="GetCacheLookupValue">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CacheName" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCacheLookupValueResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CacheLocationText" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetCacheLookupValueRequestMsg">
+    <wsdl:part element="tns:GetCacheLookupValue" name="GetCacheLookupValueParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCacheLookupValueResponseMsg">
+    <wsdl:part element="tns:GetCacheLookupValueResponse" name="GetCacheLookupValueResult"/>
+  </wsdl:message>
+    <wsdl:portType name="BusinessObjectCacheInformationRetrievalSAS813X2">
+    <wsdl:operation name="GetCacheLookupValue">
+      <wsdl:input message="tns:GetCacheLookupValueRequestMsg" name="GetCacheLookupValueRequest"/>
+      <wsdl:output message="tns:GetCacheLookupValueResponseMsg" name="GetCacheLookupValueResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

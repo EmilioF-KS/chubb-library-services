@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/location/get_us_brush_fire_information_request_loc806x1">
+	<xsd:complexType name="GetUSBrushFireInformationRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="Latitude"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="Longitude"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PostalStateAbbreviation"
+				type="xsd:string"><xsd:annotation><xsd:documentation>
+This element is the two character US Postal State Abbreviation. 
+The E1T00111 Corporate Table contains valid values for this element in the &quot;PSTL_ST_AB&quot; column. 
+				</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

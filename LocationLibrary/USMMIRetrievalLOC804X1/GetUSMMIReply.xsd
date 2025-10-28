@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/location/get_us_mmi_reply_loc804x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/core/status_informationx2"
+	xmlns:bons2="http://ei/location/locationx5">
+
+	<xsd:import schemaLocation="../Schemas/LocationX5.xsd"
+		namespace="http://ei/location/locationx5">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/StatusInformationX2.xsd"
+		namespace="http://ei/core/status_informationx2">
+	</xsd:import>
+
+
+	<xsd:complexType name="GetUSMMIReply">
+		<xsd:sequence>
+
+
+
+			<xsd:element minOccurs="0" name="Location"
+				type="bons2:Location">
+			</xsd:element>
+
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

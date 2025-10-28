@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/producer/producer_group_membership_validation_prd4x1p" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/producer/producer_group_membership_validation_prd4x1p_http" name="ProducerGroupMembershipValidationPRD4X1PHttp" targetNamespace="http://ei/producer/producer_group_membership_validation_prd4x1p_http">
+  <wsdl:import location="ProducerGroupMembershipValidationPRD4X1P.wsdl" namespace="http://ei/producer/producer_group_membership_validation_prd4x1p"/>
+  <wsdl:binding name="ProducerGroupMembershipValidationPRD4X1PHttpBinding" type="Port_0:ProducerGroupMembershipValidationPRD4X1P">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ValidateProducerGroupMembership">
+      <soap:operation soapAction="ValidateProducerGroupMembership"/>
+      <wsdl:input name="ValidateProducerGroupMembershipRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ValidateProducerGroupMembershipResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ProducerGroupMembershipValidationPRD4X1PHttpService">
+    <wsdl:port binding="this:ProducerGroupMembershipValidationPRD4X1PHttpBinding" name="ProducerGroupMembershipValidationPRD4X1PHTTP_ProducerGroupMembershipValidationPRD4X1PHttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

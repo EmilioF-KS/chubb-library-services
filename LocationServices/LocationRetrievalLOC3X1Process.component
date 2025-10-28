@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:component xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns1="http://ei/location/location_retrieval_loc3x1b" xmlns:ns2="http://ei/location/location_retrieval_loc3x1m" xmlns:ns3="http://ei/corporate/state_or_province_retrieval_crp11x1" xmlns:ns4="http://ei/country/country_retrieval_crp10X1" xmlns:process="http://www.ibm.com/xmlns/prod/websphere/scdl/business-process/6.0.0" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="LocationRetrievalLOC3X1Process" name="LocationRetrievalLOC3X1Process">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:LocationRetrievalLOC3X1B">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="true"/>
+    </interface>
+  </interfaces>
+  <references>
+    <reference name="LocationRetrievalLOC3X1MPartner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns2:LocationRetrievalLOC3X1M"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <wire target="LocationRetrievalLOC3X1Mediation"/>
+    </reference>
+    <reference name="StateOrProvinceRetrievalCRP11X1Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns3:StateOrProvinceRetrievalCRP11X1"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <wire target="StateOrProvinceRetrievalCRP11X1Partner"/>
+    </reference>
+    <reference name="CountryRetrievalCRP10X1Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns4:CountryRetrievalCRP10X1"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <wire target="CountryRetrievalCRP10X1Partner"/>
+    </reference>
+  </references>
+  <implementation xsi:type="process:ProcessImplementation">
+    <scdl:implementationQualifier xsi:type="scdl:Transaction" value="global"/>
+    <process bpel="/LocationRetrievalLOC3X1Process.bpel"/>
+  </implementation>
+</scdl:component>

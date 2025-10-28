@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_cancellation_reason_list_request_crp13x1" xmlns:tns="http://ei/crp/cancellation_reason_retrieval_crp13x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="CancellationReasonRetrievalCRP13X1" targetNamespace="http://ei/crp/cancellation_reason_retrieval_crp13x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/corporate/cancellation_reason" xmlns:bons3="http://ei/crp/get_cancellation_reason_list_reply_crp13x1" targetNamespace="http://ei/crp/cancellation_reason_retrieval_crp13x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_cancellation_reason_list_request_crp13x1" xmlns:tns="http://ei/crp/cancellation_reason_retrieval_crp13x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/corporate/cancellation_reason" schemaLocation="../Schemas/CancellationReason.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_cancellation_reason_list_request_crp13x1" schemaLocation="GetCancellationReasonListRequest.xsd"/>
+            <xsd:import namespace="http://ei/crp/get_cancellation_reason_list_reply_crp13x1" schemaLocation="GetCancellationReasonListReply.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetCancellationReason">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CancellationReasonCode" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element is a code which identifies the why a policy was cancelled.
+The Corporate table E1T00281 contains the valid values for this element in the "CANC_RSN_C" column.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+                        <xsd:element name="CancellationReasonName" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element identifies the why a policy was cancelled.
+The Corporate table E1T00281 contains the valid values for this element in the "CANC_RSN_NA" column.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+                        <xsd:element name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCancellationReasonResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CancellationReason" nillable="true" type="bons0:CancellationReason"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCancellationReasonList">
+        <xsd:complexType>
+          <xsd:sequence>
+                        <xsd:element name="GetCancellationReasonListRequest" nillable="true" type="bons4:GetCancellationReasonListRequest"/>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCancellationReasonListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCancellationReasonListReply" nillable="true" type="bons3:GetCancellationReasonListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetCancellationReasonRequestMsg">
+    <wsdl:part element="tns:GetCancellationReason" name="GetCancellationReasonParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCancellationReasonResponseMsg">
+    <wsdl:part element="tns:GetCancellationReasonResponse" name="GetCancellationReasonResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCancellationReasonListRequestMsg">
+    <wsdl:part element="tns:GetCancellationReasonList" name="GetCancellationReasonListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCancellationReasonListResponseMsg">
+    <wsdl:part element="tns:GetCancellationReasonListResponse" name="GetCancellationReasonListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCancellationReasonList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetCancellationReason_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="CancellationReasonRetrievalCRP13X1">
+    <wsdl:operation name="GetCancellationReason">
+            <wsdl:input message="tns:GetCancellationReasonRequestMsg" name="GetCancellationReasonRequest"/>
+            <wsdl:output message="tns:GetCancellationReasonResponseMsg" name="GetCancellationReasonResponse"/>
+      <wsdl:fault message="tns:GetCancellationReason_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetCancellationReasonList">
+            <wsdl:input message="tns:GetCancellationReasonListRequestMsg" name="GetCancellationReasonListRequest"/>
+            <wsdl:output message="tns:GetCancellationReasonListResponseMsg" name="GetCancellationReasonListResponse"/>
+      <wsdl:fault message="tns:GetCancellationReasonList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

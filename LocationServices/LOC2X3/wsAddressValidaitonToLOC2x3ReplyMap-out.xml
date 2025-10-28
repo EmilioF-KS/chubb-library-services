@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><body xmlns:out7="http://ei/location/standardize_address_list_reply_loc2x3m" xmlns:io6="http://www.w3.org/2005/08/addressing" xmlns:xsd4xsd="http://www.w3.org/2001/XMLSchema" xmlns:out11="http://ei/location/address_standardization_loc2x3m" xmlns:out10="http://ei/core/addressx5" xmlns:out9="http://ei/core/simplefault" xmlns:io5="http://www.ibm.com/xmlns/prod/websphere/http/sca/6.1.0" xmlns:out6="http://ei/location/standardize_address_list_inputs_loc2x3m" xmlns:out5="http://ei/core/standardized_addressx5" xmlns:io2="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:io="http://www.ibm.com/xmlns/prod/websphere/mq/sca/6.0.0" xmlns:out4="http://ei/core/error" xmlns:out8="http://ei/core/status_informationx1" xmlns:out3="wsdl.http://ei/location/address_standardization_loc2x3m" xmlns:out2="http://ei/location/standardize_address_list_outputs_loc2x3m" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:io4="http://www.ibm.com/websphere/sibx/smo/v6.0.1" xmlns:out="http://ei/location/standardize_address_list_request_loc2x3m" xmlns:io3="http://www.w3.org/2003/05/soap-envelope" xsi:type="out3:StandardizeAddressList2X3MResponseMsg">
+  <out11:StandardizeAddressList2X3MResponse>
+    <StandardizeAddressListReply>
+      <StandardizedAddressListOutputs>
+        <AddressSequenceNumber>7</AddressSequenceNumber>
+        <StandardizedAddress>
+          <AddressLine1>p:Addressline1_Address_out</AddressLine1>
+          <AddressLine2>p:Addressline2_Address_out</AddressLine2>
+          <AddressLine3>p:Addressline3_Address_out</AddressLine3>
+          <CityName>p:City_Name_Address_out</CityName>
+          <StateOrProvinceCode>p:Chubb_Stat_code_Address_out</StateOrProvinceCode>
+          <StateOrProvinceName>p:Validator_State_Province_Name_Address_out</StateOrProvinceName>
+          <PostalStateAbbreviation>p:Validator_State_Province_Code_Address_out</PostalStateAbbreviation>
+          <PostalCode>p:Postcode_complete_Address_out</PostalCode>
+          <CountryCode>p:Chubb_Country_code_Address_out</CountryCode>
+          <CountryName>p:CountryCountryName1_Address_out</CountryName>
+          <ISOCountryCode>p:CountryCountryISO2Char_Address_out</ISOCountryCode>
+          <Zip4Code>p:Postcode2_Address_out</Zip4Code>
+          <ZipCodeFirst5>p:Postcode1_Address_out</ZipCodeFirst5>
+        </StandardizedAddress>
+        <StatusInformation>
+          <Error>
+            <ErrorDescription>p:Validator_Status_Description_Address_out</ErrorDescription>
+          </Error>
+        </StatusInformation>
+      </StandardizedAddressListOutputs>
+    </StandardizeAddressListReply>
+  </out11:StandardizeAddressList2X3MResponse>
+</body>

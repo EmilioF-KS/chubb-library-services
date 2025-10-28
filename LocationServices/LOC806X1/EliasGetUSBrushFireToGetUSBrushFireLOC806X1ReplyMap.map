@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:EliasGetUSBrushFireToGetUSBrushFireLOC806X1ReplyMap="http://LocationServices/EliasServices/LOC806X1" xmlns:GetUSBrushFireInformationResponseMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fus_brush_fire_information_retrieval_loc806x1%257DGetUSBrushFireInformationResponseMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:IEliasService_GetUSBrushFire_OutputMessage="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Ftempuri.org%252F%257DIEliasService_GetUSBrushFire_OutputMessage/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/EliasServices/LOC806X1">
+  <map:name>EliasGetUSBrushFireToGetUSBrushFireLOC806X1ReplyMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="IEliasService_GetUSBrushFire_OutputMessage:IEliasService_GetUSBrushFire_OutputMessage" name="IEliasService_GetUSBrushFire_OutputMessage"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetUSBrushFireInformationResponseMsg:GetUSBrushFireInformationResponseMsg" name="GetUSBrushFireInformationResponseMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:custom>
+      <map:input businessObjectVariableRef="IEliasService_GetUSBrushFire_OutputMessage" property="GetUSBrushFireResponse/GetUSBrushFireResult/brushfireDet"/>
+      <map:output businessObjectVariableRef="GetUSBrushFireInformationResponseMsg" property="GetUSBrushFireInformationResponse/GetUSBrushFireInformationReply/HazardousArea"/>
+      <map:javaCode>java.lang.String __IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult_brushfireDet = (java.lang.String)IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult_brushfireDet;&#xD;
+java.util.List __GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_HazardousArea = (java.util.List)GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_HazardousArea;&#xD;
+java.util.List targetList = __GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_HazardousArea;&#xD;
+java.lang.String brushFireDetermination = __IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult_brushfireDet;&#xD;
+boolean __result__6 = ei.core.map.MapUtility.isValued(brushFireDetermination);&#xD;
+if (__result__6){&#xD;
+	commonj.sdo.DataObject __result__9;&#xD;
+	{// create HazardousArea&#xD;
+		com.ibm.websphere.bo.BOFactory factory = 
+		   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&quot;com/ibm/websphere/bo/BOFactory&quot;);
+		 __result__9 = factory.create(&quot;http://ei/core/hazardous_areax1&quot;,&quot;HazardousArea&quot;);&#xD;
+	}&#xD;
+	commonj.sdo.DataObject hazardousArea = __result__9;&#xD;
+	java.lang.String __result__11 = &quot;Brushfire&quot;;&#xD;
+	hazardousArea.setString(&quot;HazardousAreaTypeName&quot;, __result__11);&#xD;
+	java.lang.String __result__13 = &quot;BrushfireRiskLevel&quot;;&#xD;
+	hazardousArea.setString(&quot;HazardousAreaName&quot;, __result__13);&#xD;
+	hazardousArea.setString(&quot;HazardousAreaText&quot;, brushFireDetermination);&#xD;
+	java.lang.String __result__17 = &quot;Coremap&quot;;&#xD;
+	hazardousArea.setString(&quot;DataSourceName&quot;, __result__17);&#xD;
+	boolean __result__21;&#xD;
+	{// add item to list&#xD;
+		__result__21 = targetList.add(hazardousArea);&#xD;
+	}&#xD;
+}&#xD;
+else{&#xD;
+}&#xD;
+
+//@generated:com.ibm.wbit.activity.ui
+//&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>
+//&lt;com.ibm.wbit.activity:CompositeActivity xmi:version=&quot;2.0&quot; xmlns:xmi=&quot;http://www.omg.org/XMI&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:com.ibm.wbit.activity=&quot;http:///com/ibm/wbit/activity.ecore&quot; name=&quot;ActivityMethod&quot;>
+//  &lt;parameters name=&quot;IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult_brushfireDet&quot; objectType=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/parameters>
+//  &lt;exceptions>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Exception&quot;/>
+//  &lt;/exceptions>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_HazardousArea&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.1&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.0/@dataOutputs.0&quot; value=&quot;targetList&quot; localVariable=&quot;//@localVariables.1&quot; variable=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult_brushfireDet&quot; variable=&quot;true&quot; assignable=&quot;false&quot; input=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.3&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.2/@dataOutputs.0&quot; value=&quot;brushFireDetermination&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;brushFireDetermination&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.5/@parameters.0&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:JavaActivity&quot; name=&quot;isValued&quot; category=&quot;ei.core.map.MapUtility&quot; className=&quot;ei.core.map.MapUtility&quot; static=&quot;true&quot; memberName=&quot;isValued&quot;>
+//    &lt;parameters name=&quot;str&quot; dataInputs=&quot;//@executableElements.4/@dataOutputs.0&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.String&quot;/>
+//    &lt;/parameters>
+//    &lt;result>
+//      &lt;dataOutputs target=&quot;//@executableElements.6&quot;/>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:BranchElement&quot; dataInputs=&quot;//@executableElements.5/@result/@dataOutputs.0&quot;>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;create HazardousArea&quot; description=&quot;create a new HazardousArea {http://ei/core/hazardous_areax1}&quot; category=&quot;Advanced Integration and BO services&quot; template=&quot;com.ibm.websphere.bo.BOFactory factory = &amp;#xA;   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&amp;quot;com/ibm/websphere/bo/BOFactory&amp;quot;);&amp;#xA; &amp;lt;%return%> factory.create(&amp;quot;http://ei/core/hazardous_areax1&amp;quot;,&amp;quot;HazardousArea&amp;quot;);&quot;>
+//        &lt;result>
+//          &lt;dataOutputs target=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.1&quot;/>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;HazardousArea&quot; namespace=&quot;http://ei/core/hazardous_areax1&quot; nillable=&quot;false&quot;/>
+//        &lt;/result>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.0/@result/@dataOutputs.0&quot; value=&quot;hazardousArea&quot; localVariable=&quot;//@executableElements.6/@conditionalActivities.0/@localVariables.0&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;HazardousArea&quot; namespace=&quot;http://ei/core/hazardous_areax1&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;Brushfire&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.3&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.2/@dataOutputs.0&quot; value=&quot;hazardousArea.HazardousAreaTypeName&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;BrushfireRiskLevel&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.5&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.4/@dataOutputs.0&quot; value=&quot;hazardousArea.HazardousAreaName&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;brushFireDetermination&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.7&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.6/@dataOutputs.0&quot; value=&quot;hazardousArea.HazardousAreaText&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;Coremap&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.9&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.8/@dataOutputs.0&quot; value=&quot;hazardousArea.DataSourceName&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;hazardousArea&quot; localVariable=&quot;//@executableElements.6/@conditionalActivities.0/@localVariables.0&quot; variable=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.12/@parameters.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;HazardousArea&quot; namespace=&quot;http://ei/core/hazardous_areax1&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;targetList&quot; localVariable=&quot;//@localVariables.1&quot; variable=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.12/@parameters.0&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;add item to list&quot; description=&quot;Add the provided Object at the end of the list&quot; category=&quot;list&quot; template=&quot;&amp;lt;%return%> &amp;lt;%list%>.add(&amp;lt;%object%>);&quot;>
+//        &lt;parameters name=&quot;list&quot; dataInputs=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.11/@dataOutputs.0&quot; displayName=&quot;list&quot;>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//        &lt;/parameters>
+//        &lt;parameters name=&quot;object&quot; dataInputs=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.10/@dataOutputs.0&quot; displayName=&quot;object&quot;>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Object&quot;/>
+//        &lt;/parameters>
+//        &lt;result name=&quot;added&quot; displayName=&quot;added&quot;>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//        &lt;/result>
+//      &lt;/executableElements>
+//      &lt;localVariables name=&quot;hazardousArea&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;HazardousArea&quot; namespace=&quot;http://ei/core/hazardous_areax1&quot;/>
+//      &lt;/localVariables>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.0 //@executableElements.6/@conditionalActivities.0/@executableElements.1&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.2 //@executableElements.6/@conditionalActivities.0/@executableElements.3&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.4 //@executableElements.6/@conditionalActivities.0/@executableElements.5&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.6 //@executableElements.6/@conditionalActivities.0/@executableElements.7&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.8 //@executableElements.6/@conditionalActivities.0/@executableElements.9&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.6/@conditionalActivities.0/@executableElements.10 //@executableElements.6/@conditionalActivities.0/@executableElements.11 //@executableElements.6/@conditionalActivities.0/@executableElements.12&quot;/>
+//      &lt;condition value=&quot;true&quot;/>
+//    &lt;/conditionalActivities>
+//    &lt;conditionalActivities>
+//      &lt;condition value=&quot;&quot;/>
+//    &lt;/conditionalActivities>
+//  &lt;/executableElements>
+//  &lt;localVariables name=&quot;brushFireDetermination&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/localVariables>
+//  &lt;localVariables name=&quot;targetList&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//  &lt;/localVariables>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.0 //@executableElements.1&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.2 //@executableElements.3&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.4 //@executableElements.5 //@executableElements.6&quot;/>
+//&lt;/com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG&#xD;
+//!SMAP!*L&#xD;
+//!SMAP!2:3,1&#xD;
+//!SMAP!4:4,1&#xD;
+//!SMAP!6:5,1&#xD;
+//!SMAP!7:6,1&#xD;
+//!SMAP!9:7,6&#xD;
+//!SMAP!10:13,1&#xD;
+//!SMAP!11:14,1&#xD;
+//!SMAP!12:15,1&#xD;
+//!SMAP!13:16,1&#xD;
+//!SMAP!14:17,1&#xD;
+//!SMAP!16:18,1&#xD;
+//!SMAP!17:19,1&#xD;
+//!SMAP!18:20,1&#xD;
+//!SMAP!21:21,4&#xD;
+//!SMAP!1000000:166,1</map:javaCode>
+    </map:custom>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:custom>
+      <map:input businessObjectVariableRef="IEliasService_GetUSBrushFire_OutputMessage" property="GetUSBrushFireResponse/GetUSBrushFireResult"/>
+      <map:output businessObjectVariableRef="GetUSBrushFireInformationResponseMsg" property="GetUSBrushFireInformationResponse/GetUSBrushFireInformationReply/StatusInformation"/>
+      <map:javaCode>commonj.sdo.DataObject __IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult = (commonj.sdo.DataObject)IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult;&#xD;
+commonj.sdo.DataObject __GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation = (commonj.sdo.DataObject)GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation;&#xD;
+java.lang.String __result__2 = &quot;&quot;;&#xD;
+java.lang.String returnMessage = __result__2;&#xD;
+boolean __result__4 = ei.core.map.MapUtility.isValued(__GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation);&#xD;
+if (__result__4){&#xD;
+}&#xD;
+else{&#xD;
+	commonj.sdo.DataObject __result__8;&#xD;
+	{// create StatusInformation&#xD;
+		com.ibm.websphere.bo.BOFactory factory = 
+		   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&quot;com/ibm/websphere/bo/BOFactory&quot;);
+		 __result__8 = factory.create(&quot;http://ei/core/status_informationx2&quot;,&quot;StatusInformation&quot;);&#xD;
+	}&#xD;
+	__GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation = __result__8;&#xD;
+	GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation = __GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation;&#xD;
+}&#xD;
+java.lang.String __result__10 = &quot;S&quot;;&#xD;
+__GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation.setString(&quot;StatusCode&quot;, __result__10);&#xD;
+java.lang.String __result__12 = __IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult.getString(&quot;msg&quot;);&#xD;
+returnMessage = __result__12;&#xD;
+boolean __result__15 = ei.core.map.MapUtility.isValued(returnMessage);&#xD;
+if (__result__15){&#xD;
+	java.lang.String __result__18 = &quot;W&quot;;&#xD;
+	__GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation.setString(&quot;StatusCode&quot;, __result__18);&#xD;
+	commonj.sdo.DataObject __result__20;&#xD;
+	{// create ErrorInformation&#xD;
+		com.ibm.websphere.bo.BOFactory factory = 
+		   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&quot;com/ibm/websphere/bo/BOFactory&quot;);
+		 __result__20 = factory.create(&quot;http://ei/core/error_information&quot;,&quot;ErrorInformation&quot;);&#xD;
+	}&#xD;
+	commonj.sdo.DataObject errorInformation = __result__20;&#xD;
+	java.lang.String __result__22 = &quot;EPLOC03001&quot;;&#xD;
+	errorInformation.setString(&quot;ErrorCode&quot;, __result__22);&#xD;
+	errorInformation.setString(&quot;ErrorDescription&quot;, returnMessage);&#xD;
+	java.lang.String __result__26 = &quot;W&quot;;&#xD;
+	errorInformation.setString(&quot;ErrorSeverityLevel&quot;, __result__26);&#xD;
+	java.lang.String __result__28 = &quot;ELIAS&quot;;&#xD;
+	errorInformation.setString(&quot;ErrorSourceIdentifier&quot;, __result__28);&#xD;
+	java.util.List __result__30 = __GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation.getList(&quot;ErrorInformation&quot;);&#xD;
+	boolean __result__32;&#xD;
+	{// add item to list&#xD;
+		__result__32 = __result__30.add(errorInformation);&#xD;
+	}&#xD;
+}&#xD;
+else{&#xD;
+}&#xD;
+
+//@generated:com.ibm.wbit.activity.ui
+//&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>
+//&lt;com.ibm.wbit.activity:CompositeActivity xmi:version=&quot;2.0&quot; xmlns:xmi=&quot;http://www.omg.org/XMI&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:com.ibm.wbit.activity=&quot;http:///com/ibm/wbit/activity.ecore&quot; name=&quot;ActivityMethod&quot;>
+//  &lt;parameters name=&quot;IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult&quot; objectType=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;GetBrushfireResponse&quot; namespace=&quot;http://schemas.datacontract.org/2004/07/ACE.Epicenter.Libraries.Messages&quot;/>
+//  &lt;/parameters>
+//  &lt;exceptions>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Exception&quot;/>
+//  &lt;/exceptions>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.3/@parameters.0&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;StatusInformation&quot; namespace=&quot;http://ei/core/status_informationx2&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;&amp;quot;&quot; assignable=&quot;false&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.2&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.1/@dataOutputs.0&quot; value=&quot;returnMessage&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:JavaActivity&quot; name=&quot;isValued&quot; category=&quot;ei.core.map.MapUtility&quot; className=&quot;ei.core.map.MapUtility&quot; static=&quot;true&quot; memberName=&quot;isValued&quot;>
+//    &lt;parameters name=&quot;dataObject&quot; dataInputs=&quot;//@executableElements.0/@dataOutputs.0&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;commonj.sdo.DataObject&quot;/>
+//    &lt;/parameters>
+//    &lt;result>
+//      &lt;dataOutputs target=&quot;//@executableElements.4&quot;/>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:BranchElement&quot; dataInputs=&quot;//@executableElements.3/@result/@dataOutputs.0&quot;>
+//    &lt;conditionalActivities>
+//      &lt;condition value=&quot;true&quot;/>
+//    &lt;/conditionalActivities>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;create StatusInformation&quot; description=&quot;create a new StatusInformation {http://ei/core/status_informationx2}&quot; category=&quot;Advanced Integration and BO services&quot; template=&quot;com.ibm.websphere.bo.BOFactory factory = &amp;#xA;   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&amp;quot;com/ibm/websphere/bo/BOFactory&amp;quot;);&amp;#xA; &amp;lt;%return%> factory.create(&amp;quot;http://ei/core/status_informationx2&amp;quot;,&amp;quot;StatusInformation&amp;quot;);&quot;>
+//        &lt;result>
+//          &lt;dataOutputs target=&quot;//@executableElements.4/@conditionalActivities.1/@executableElements.1&quot;/>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;StatusInformation&quot; namespace=&quot;http://ei/core/status_informationx2&quot; nillable=&quot;false&quot;/>
+//        &lt;/result>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.4/@conditionalActivities.1/@executableElements.0/@result/@dataOutputs.0&quot; value=&quot;GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;StatusInformation&quot; namespace=&quot;http://ei/core/status_informationx2&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.4/@conditionalActivities.1/@executableElements.0 //@executableElements.4/@conditionalActivities.1/@executableElements.1&quot;/>
+//      &lt;condition value=&quot;&quot;/>
+//    &lt;/conditionalActivities>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;S&amp;quot;&quot; assignable=&quot;false&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.6&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.5/@dataOutputs.0&quot; value=&quot;GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation.StatusCode&quot; field=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;IEliasService_GetUSBrushFire_OutputMessage_GetUSBrushFireResponse_GetUSBrushFireResult.msg&quot; field=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.8&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.7/@dataOutputs.0&quot; value=&quot;returnMessage&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;returnMessage&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.10/@parameters.0&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:JavaActivity&quot; name=&quot;isValued&quot; category=&quot;ei.core.map.MapUtility&quot; className=&quot;ei.core.map.MapUtility&quot; static=&quot;true&quot; memberName=&quot;isValued&quot;>
+//    &lt;parameters name=&quot;str&quot; dataInputs=&quot;//@executableElements.9/@dataOutputs.0&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.String&quot;/>
+//    &lt;/parameters>
+//    &lt;result>
+//      &lt;dataOutputs target=&quot;//@executableElements.11&quot;/>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:BranchElement&quot; dataInputs=&quot;//@executableElements.10/@result/@dataOutputs.0&quot;>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;W&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.0/@dataOutputs.0&quot; value=&quot;GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation.StatusCode&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;create ErrorInformation&quot; description=&quot;create a new ErrorInformation {http://ei/core/error_information}&quot; category=&quot;Advanced Integration and BO services&quot; template=&quot;com.ibm.websphere.bo.BOFactory factory = &amp;#xA;   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&amp;quot;com/ibm/websphere/bo/BOFactory&amp;quot;);&amp;#xA; &amp;lt;%return%> factory.create(&amp;quot;http://ei/core/error_information&amp;quot;,&amp;quot;ErrorInformation&amp;quot;);&quot;>
+//        &lt;result>
+//          &lt;dataOutputs target=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.3&quot;/>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot; nillable=&quot;false&quot;/>
+//        &lt;/result>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.2/@result/@dataOutputs.0&quot; value=&quot;errorInformation&quot; localVariable=&quot;//@executableElements.11/@conditionalActivities.0/@localVariables.0&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;EPLOC03001&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.5&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.4/@dataOutputs.0&quot; value=&quot;errorInformation.ErrorCode&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;returnMessage&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.7&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.6/@dataOutputs.0&quot; value=&quot;errorInformation.ErrorDescription&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;W&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.9&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.8/@dataOutputs.0&quot; value=&quot;errorInformation.ErrorSeverityLevel&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;ELIAS&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.11&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.10/@dataOutputs.0&quot; value=&quot;errorInformation.ErrorSourceIdentifier&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;GetUSBrushFireInformationResponseMsg_GetUSBrushFireInformationResponse_GetUSBrushFireInformationReply_StatusInformation.ErrorInformation&quot; field=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.14/@parameters.0&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;errorInformation&quot; localVariable=&quot;//@executableElements.11/@conditionalActivities.0/@localVariables.0&quot; variable=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.14/@parameters.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;add item to list&quot; description=&quot;Add the provided Object at the end of the list&quot; category=&quot;list&quot; template=&quot;&amp;lt;%return%> &amp;lt;%list%>.add(&amp;lt;%object%>);&quot;>
+//        &lt;parameters name=&quot;list&quot; dataInputs=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.12/@dataOutputs.0&quot; displayName=&quot;list&quot;>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//        &lt;/parameters>
+//        &lt;parameters name=&quot;object&quot; dataInputs=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.13/@dataOutputs.0&quot; displayName=&quot;object&quot;>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Object&quot;/>
+//        &lt;/parameters>
+//        &lt;result name=&quot;added&quot; displayName=&quot;added&quot;>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//        &lt;/result>
+//      &lt;/executableElements>
+//      &lt;localVariables name=&quot;errorInformation&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot;/>
+//      &lt;/localVariables>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.0 //@executableElements.11/@conditionalActivities.0/@executableElements.1&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.2 //@executableElements.11/@conditionalActivities.0/@executableElements.3&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.4 //@executableElements.11/@conditionalActivities.0/@executableElements.5&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.6 //@executableElements.11/@conditionalActivities.0/@executableElements.7&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.8 //@executableElements.11/@conditionalActivities.0/@executableElements.9&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.10 //@executableElements.11/@conditionalActivities.0/@executableElements.11&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.11/@conditionalActivities.0/@executableElements.12 //@executableElements.11/@conditionalActivities.0/@executableElements.13 //@executableElements.11/@conditionalActivities.0/@executableElements.14&quot;/>
+//      &lt;condition value=&quot;true&quot;/>
+//    &lt;/conditionalActivities>
+//    &lt;conditionalActivities>
+//      &lt;condition value=&quot;&quot;/>
+//    &lt;/conditionalActivities>
+//  &lt;/executableElements>
+//  &lt;localVariables name=&quot;returnMessage&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/localVariables>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.1 //@executableElements.2&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.0 //@executableElements.3 //@executableElements.4&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.5 //@executableElements.6&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.7 //@executableElements.8&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.9 //@executableElements.10 //@executableElements.11&quot;/>
+//&lt;/com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG&#xD;
+//!SMAP!*L&#xD;
+//!SMAP!2:3,1&#xD;
+//!SMAP!3:4,1&#xD;
+//!SMAP!4:5,1&#xD;
+//!SMAP!5:6,1&#xD;
+//!SMAP!8:9,6&#xD;
+//!SMAP!9:15,2&#xD;
+//!SMAP!10:18,1&#xD;
+//!SMAP!11:19,1&#xD;
+//!SMAP!12:20,1&#xD;
+//!SMAP!13:21,1&#xD;
+//!SMAP!15:22,1&#xD;
+//!SMAP!16:23,1&#xD;
+//!SMAP!18:24,1&#xD;
+//!SMAP!19:25,1&#xD;
+//!SMAP!20:26,6&#xD;
+//!SMAP!21:32,1&#xD;
+//!SMAP!22:33,1&#xD;
+//!SMAP!23:34,1&#xD;
+//!SMAP!25:35,1&#xD;
+//!SMAP!26:36,1&#xD;
+//!SMAP!27:37,1&#xD;
+//!SMAP!28:38,1&#xD;
+//!SMAP!29:39,1&#xD;
+//!SMAP!30:40,1&#xD;
+//!SMAP!32:41,4&#xD;
+//!SMAP!1000000:242,1</map:javaCode>
+    </map:custom>
+  </map:propertyMap>
+</map:businessObjectMap>

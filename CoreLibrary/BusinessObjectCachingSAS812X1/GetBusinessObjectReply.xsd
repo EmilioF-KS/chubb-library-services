@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/core/get_business_object_reply_sas812x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:complexType name="GetBusinessObjectReply">
+		<xsd:annotation/>
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="BusinessObjectXML" type="xsd:anyType">
+				<xsd:annotation>
+          <xsd:documentation>This contains the data from a business object.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

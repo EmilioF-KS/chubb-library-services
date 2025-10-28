@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://service211.eliasEUZ.chubb.com" xmlns:impl="http://service211.eliasEUZ.chubb.com" xmlns:intf="http://service211.eliasEUZ.chubb.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsi="http://ws-i.org/profiles/basic/1.1/xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <wsdl:types>
+    <schema targetNamespace="http://service211.eliasEUZ.chubb.com" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <complexType name="Elgps211Request">
+    <sequence>
+     <element name="postcode" nillable="true" type="xsd:string"/>
+     <element name="buildingName" nillable="true" type="xsd:string"/>
+     <element name="city" nillable="true" type="xsd:string"/>
+     <element name="country" nillable="true" type="xsd:string"/>
+     <element name="buildingNum" nillable="true" type="xsd:string"/>
+     <element name="street" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+   <element name="getAddressResponse">
+    <complexType>
+     <sequence>
+      <element name="getAddressReturn" nillable="true" type="impl:Elgps211Reply"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getAddress">
+    <complexType>
+     <sequence>
+      <element name="req" nillable="true" type="impl:Elgps211Request"/>
+     </sequence>
+    </complexType>
+   </element>
+   <complexType name="Elgps211Reply">
+    <sequence>
+     <element name="error_flag" nillable="true" type="xsd:string"/>
+     <element name="msg" nillable="true" type="xsd:string"/>
+     <element name="RMcount" type="xsd:int"/>
+     <element name="royalMailInfoArr" nillable="true" type="impl:ArrayOfAddressInfo211"/>
+    </sequence>
+   </complexType>
+   <complexType name="AddressInfo211">
+    <sequence>
+     <element name="bldgNum" nillable="true" type="xsd:string"/>
+     <element name="streetName" nillable="true" type="xsd:string"/>
+     <element name="bldgName" nillable="true" type="xsd:string"/>
+     <element name="city" nillable="true" type="xsd:string"/>
+     <element name="postal" nillable="true" type="xsd:string"/>
+     <element name="country" nillable="true" type="xsd:string"/>
+     <element name="state" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+   <complexType name="ArrayOfAddressInfo211">
+    <sequence>
+     <element maxOccurs="unbounded" minOccurs="0" name="AddressInfo211" nillable="true" type="impl:AddressInfo211"/>
+    </sequence>
+   </complexType>
+  </schema>
+  </wsdl:types>
+  <wsdl:message name="getAddressResponse">
+    <wsdl:part element="impl:getAddressResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getAddressRequest">
+    <wsdl:part element="impl:getAddress" name="parameters"/>
+  </wsdl:message>
+  <wsdl:portType name="Elgps211Web">
+    <wsdl:operation name="getAddress">
+      <wsdl:input message="impl:getAddressRequest" name="getAddressRequest"/>
+      <wsdl:output message="impl:getAddressResponse" name="getAddressResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Elgps211WebSoapBinding" type="impl:Elgps211Web">
+    <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getAddress">
+      <wsdlsoap:operation soapAction="getAddress"/>
+      <wsdl:input name="getAddressRequest">
+        <wsdlsoap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getAddressResponse">
+        <wsdlsoap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Elgps211WebService">
+    <wsdl:port binding="impl:Elgps211WebSoapBinding" name="Elgps211Web">
+      <wsdlsoap:address location="http://int.chubb.com:80/EliasEUZ/services/Elgps211Web"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

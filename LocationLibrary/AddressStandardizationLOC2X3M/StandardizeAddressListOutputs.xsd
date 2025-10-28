@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/location/standardize_address_list_outputs_loc2x3m"
+	xmlns:bons0="http://ei/core/status_informationx1"
+	xmlns:bons1="http://ei/core/standardized_addressx5"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import namespace="http://ei/core/status_informationx1"
+		schemaLocation="../Schemas/StatusInformationX1.xsd">
+	</xsd:import>
+	<xsd:import namespace="http://ei/core/standardized_addressx5"
+		schemaLocation="../Schemas/StandardizedAddressX5.xsd">
+	</xsd:import>
+	<xsd:complexType name="StandardizeAddressListOutputs">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="AddressSequenceNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains a numeric value to keep track of the addresses entered within the system. </xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StandardizedAddress"
+				type="bons1:StandardizedAddress">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

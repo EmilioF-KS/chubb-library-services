@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="PolicyTypeEnglishAbbreviationRetrievalCRP803X1Http" targetNamespace="http://ei/corporate/policy_type_english_abbreviation_retrieval_crp803x1_http" xmlns:Port_0="http://ei/corporate/policy_type_english_abbreviation_retrieval_crp803x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/policy_type_english_abbreviation_retrieval_crp803x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="PolicyTypeEnglishAbbreviationRetrievalCRP803X1.wsdl" namespace="http://ei/corporate/policy_type_english_abbreviation_retrieval_crp803x1"/>
+  <wsdl:binding name="PolicyTypeEnglishAbbreviationRetrievalCRP803X1HttpBinding" type="Port_0:PolicyTypeEnglishAbbreviationRetrievalCRP803X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetPolicyTypeEnglishAbbreviation">
+      <soap:operation soapAction="GetPolicyTypeEnglishAbbreviation"/>
+      <wsdl:input name="GetPolicyTypeEnglishAbbreviationRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetPolicyTypeEnglishAbbreviationResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PolicyTypeEnglishAbbreviationRetrievalCRP803X1HttpService">
+    <wsdl:port binding="this:PolicyTypeEnglishAbbreviationRetrievalCRP803X1HttpBinding" name="PolicyTypeEnglishAbbreviationRetrievalCRP803X1HTTP_PolicyTypeEnglishAbbreviationRetrievalCRP803X1HttpPort">
+      <soap:address location="http://localhost:9080/Corporate2ServicesWeb/sca/PolicyTypeEnglishAbbreviationRetrievalCRP803X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

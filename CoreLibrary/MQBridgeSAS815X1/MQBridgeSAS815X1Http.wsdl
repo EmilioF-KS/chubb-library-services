@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="MQBridgeSAS815X1Http" targetNamespace="http://ei/core/mq_bridge_sas815x1_http" xmlns:Port_0="http://ei/core/mq_bridge_sas815x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/core/mq_bridge_sas815x1_http">
+  <wsdl:import location="MQBridgeSAS815X1.wsdl" namespace="http://ei/core/mq_bridge_sas815x1"/>
+  <wsdl:binding name="MQBridgeSAS815X1HttpBinding" type="Port_0:MQBridgeSAS815X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="PutMQBridge">
+      <soap:operation soapAction="PutMQBridge"/>
+      <wsdl:input name="PutMQBridgeRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="PutMQBridgeResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MQBridgeSAS815X1Export1_MQBridgeSAS815X1HttpService">
+    <wsdl:port binding="this:MQBridgeSAS815X1HttpBinding" name="MQBridgeSAS815X1HTTP_MQBridgeSAS815X1HttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

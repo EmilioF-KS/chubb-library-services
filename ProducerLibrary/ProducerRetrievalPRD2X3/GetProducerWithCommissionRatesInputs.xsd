@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/get_producer_with_commission_rates_inputs_prd2x3">
+	<xsd:complexType name="GetProducerWithCommissionRatesInputs">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="LineOfBusinessName"
+				type="xsd:string" maxOccurs="1"><xsd:annotation><xsd:documentation>This element contains the name of the line of business.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="LineOfBusinessTypeCode"
+				type="xsd:string" maxOccurs="1"><xsd:annotation><xsd:documentation>This element indicates if this transaction is on behalf of a Commercial or Personal Policy.
+Valid values are: &quot;C&quot; or &quot;P&quot;.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="EnterpriseOwnershipCode"
+				type="xsd:string" maxOccurs="1"><xsd:annotation><xsd:documentation>This element describes the regulatory system under which a  company is organized and operated (e.g. PUBLIC, PRIVATE, NON-PROFIT).
+The E1T00291 Corporate Table contains valid values for this element in the &quot;ENTRPRS_OWNER_C&quot; column. 
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PolicyTypeCode"
+				type="xsd:string" maxOccurs="1"><xsd:annotation><xsd:documentation>This element identifies the type of insurance contract with a code.
+The Corporate table E1T00221 contain the valid values for this element in the &quot;POL_TY_C&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PolicyTypeSubCode"
+				type="xsd:string" maxOccurs="1"><xsd:annotation><xsd:documentation>The element is used to divide Policy Type Code in order to provide more categories for some insurance contracts.  (This is also known as PolicySubTypeCode.)
+The Corporate table E1T00221 contain the valid values for this element if the &quot;POL_SUB_TY_C&quot; column.
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="MarketingProgramCode"
+				type="xsd:string" maxOccurs="1"><xsd:annotation><xsd:documentation>This element identifies policies written as part of a specific marketing program. 
+The Corporate table E1T00091 contains valid values for this element in the &quot;MRKTG_PGM_C&quot; column.
+				</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

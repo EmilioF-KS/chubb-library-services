@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ProducerGroupRetrievalPRD3X4" targetNamespace="http://ei/producer/producer_group_retrieval_prd3x4" xmlns:bons3="http://ei/producer/get_producer_group_with_membership_list_request_prd3x2" xmlns:bons5="http://ei/producer/pd03p3msgreply" xmlns:bons6="http://ei/producer/pd03p4msgreply" xmlns:bons7="http://ei/producer/get_producer_identifier_with_group_list_request_prd3x2" xmlns:tns="http://ei/producer/producer_group_retrieval_prd3x4" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_group_retrieval_prd3x4">
+      <xsd:import namespace="http://ei/producer/get_producer_identifier_with_group_list_request_prd3x2" schemaLocation="../ProducerGroupRetrievalPRD3X2/GetProducerIdentifierWithGroupListRequest.xsd"/>
+      <xsd:import namespace="http://ei/producer/pd03p4msgreply" schemaLocation="PD03P4MSGREPLY.xsd"/>
+      <xsd:import namespace="http://ei/producer/pd03p3msgreply" schemaLocation="PD03P3MSGREPLY.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_producer_group_with_membership_list_request_prd3x2" schemaLocation="../ProducerGroupRetrievalPRD3X2/GetProducerGroupWithMembershipListRequest.xsd"/>
+      <xsd:element name="GetProducerGroupWithMembershipList3X4">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerGroupWithMembershipListRequest" nillable="true" type="bons3:GetProducerGroupWithMembershipListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerGroupWithMembershipList3X4Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerGroupWithMembershipListReply" nillable="true" type="bons5:PD03P3MSGREPLY"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerIdentifierWithGroupList3X4">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerIdentifierWithGroupListRequest" nillable="true" type="bons7:GetProducerIdentifierWithGroupListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerIdentifierWithGroupList3X4Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerIdentifierWithGroupListReply" nillable="true" type="bons6:PD03P4MSGREPLY"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerGroupWithMembershipList3X4RequestMsg">
+    <wsdl:part element="tns:GetProducerGroupWithMembershipList3X4" name="GetProducerGroupWithMembershipList3X4Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerGroupWithMembershipList3X4ResponseMsg">
+    <wsdl:part element="tns:GetProducerGroupWithMembershipList3X4Response" name="GetProducerGroupWithMembershipList3X4Result"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerIdentifierWithGroupList3X4RequestMsg">
+    <wsdl:part element="tns:GetProducerIdentifierWithGroupList3X4" name="GetProducerIdentifierWithGroupList3X4Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerIdentifierWithGroupList3X4ResponseMsg">
+    <wsdl:part element="tns:GetProducerIdentifierWithGroupList3X4Response" name="GetProducerIdentifierWithGroupList3X4Result"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerGroupRetrievalPRD3X4">
+    <wsdl:operation name="GetProducerGroupWithMembershipList3X4">
+      <wsdl:input message="tns:GetProducerGroupWithMembershipList3X4RequestMsg" name="GetProducerGroupWithMembershipList3X4Request"/>
+      <wsdl:output message="tns:GetProducerGroupWithMembershipList3X4ResponseMsg" name="GetProducerGroupWithMembershipList3X4Response"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetProducerIdentifierWithGroupList3X4">
+      <wsdl:input message="tns:GetProducerIdentifierWithGroupList3X4RequestMsg" name="GetProducerIdentifierWithGroupList3X4Request"/>
+      <wsdl:output message="tns:GetProducerIdentifierWithGroupList3X4ResponseMsg" name="GetProducerIdentifierWithGroupList3X4Response"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

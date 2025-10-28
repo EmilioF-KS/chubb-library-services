@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/corporate/get_resource_list_request_crp1x1z1" xmlns:bons2="http://ei/corporate/get_resource_list_reply_crp1x1z1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/resource_retrieval_crp1x1z1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ResourceRetrievalCRP1X1Z1" targetNamespace="http://ei/corporate/resource_retrieval_crp1x1z1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/resource_retrieval_crp1x1z1" xmlns:bons1="http://ei/corporate/get_resource_list_request_crp1x1z1" xmlns:bons2="http://ei/corporate/get_resource_list_reply_crp1x1z1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/resource_retrieval_crp1x1z1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_resource_list_reply_crp1x1z1" schemaLocation="GetResourceListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_resource_list_request_crp1x1z1" schemaLocation="GetResourceListRequest.xsd"/>
+      <xsd:element name="GetResourceList1X1Z1">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetResourceListRequest" nillable="true" type="bons1:GetResourceListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetResourceList1X1Z1Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetResourceListReply" nillable="true" type="bons2:GetResourceListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetResourceList1X1Z1RequestMsg">
+    <wsdl:part element="tns:GetResourceList1X1Z1" name="GetResourceList1X1Z1Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetResourceList1X1Z1ResponseMsg">
+    <wsdl:part element="tns:GetResourceList1X1Z1Response" name="GetResourceList1X1Z1Result"/>
+  </wsdl:message>
+    <wsdl:message name="GetResourceList1X1Z1_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ResourceRetrievalCRP1X1Z1">
+    <wsdl:operation name="GetResourceList1X1Z1">
+      <wsdl:input message="tns:GetResourceList1X1Z1RequestMsg" name="GetResourceList1X1Z1Request"/>
+      <wsdl:output message="tns:GetResourceList1X1Z1ResponseMsg" name="GetResourceList1X1Z1Response"/>
+            <wsdl:fault message="tns:GetResourceList1X1Z1_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

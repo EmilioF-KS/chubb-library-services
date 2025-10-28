@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/producer/get_producer_list_outputs_prd2x5m" xmlns:bons1="http://ei/producer/extended_producerx3" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import namespace="http://ei/producer/extended_producerx3" schemaLocation="../Schemas/ExtendedProducerX3.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetProducerListOutputs">
+		<xsd:sequence>
+
+			<xsd:element minOccurs="0" name="ExtendedProducer" type="bons1:ExtendedProducer">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

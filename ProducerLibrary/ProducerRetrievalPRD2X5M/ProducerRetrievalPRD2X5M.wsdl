@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ProducerRetrievalPRD2X5M" targetNamespace="http://ei/producer/producer_retrieval_prd2x5m" xmlns:bons1="http://ei/producer/get_producer_request_prd2x5m" xmlns:bons2="http://ei/producer/get_producer_reply_prd2x5m" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/producer/get_producer_with_commission_rates_request_prd2x5m" xmlns:bons5="http://ei/producer/get_producer_with_commission_rates_reply_prd2X5m" xmlns:bons6="http://ei/producer/get_producer_list_request_prd2x5m" xmlns:bons7="http://ei/producer/get_producer_list_reply_prd2x5m" xmlns:bons8="http://ei/producer/get_filtered_producer_list_request_prd2X5m" xmlns:bons9="http://ei/producer/get_filtered_producer_list_reply_prd2x5m" xmlns:tns="http://ei/producer/producer_retrieval_prd2x5m" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_retrieval_prd2x5m">
+            <xsd:import namespace="http://ei/producer/get_filtered_producer_list_reply_prd2x5m" schemaLocation="GetFilteredProducerListReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_filtered_producer_list_request_prd2X5m" schemaLocation="GetFilteredProducerListRequest.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_producer_list_reply_prd2x5m" schemaLocation="GetProducerListReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_producer_list_request_prd2x5m" schemaLocation="GetProducerListRequest.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_producer_with_commission_rates_reply_prd2X5m" schemaLocation="GetProducerWithCommissionRatesReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_producer_with_commission_rates_request_prd2x5m" schemaLocation="GetProducerWithCommissionRatesRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_producer_reply_prd2x5m" schemaLocation="GetProducerReply.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_producer_request_prd2x5m" schemaLocation="GetProducerRequest.xsd"/>
+      <xsd:element name="GetProducer2X5M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerRequest" nillable="true" type="bons1:GetProducerRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducer2X5MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerReply" nillable="true" type="bons2:GetProducerReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+            <xsd:element name="GetProducerWithCommissionRates2X5M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerWithCommissionRatesRequest" nillable="true" type="bons4:GetProducerWithCommissionRatesRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetProducerWithCommissionRates2X5MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerWithCommissionRatesReply" nillable="true" type="bons5:GetProducerWithCommissionRatesReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetProducerList2X5M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerListRequest" nillable="true" type="bons6:GetProducerListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetProducerList2X5MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerListReply" nillable="true" type="bons7:GetProducerListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetFilteredProducerList2X5M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetFilteredProducerListRequest" nillable="true" type="bons8:GetFilteredProducerListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetFilteredProducerList2X5MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetFilteredProducerListReply" nillable="true" type="bons9:GetFilteredProducerListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducer2X5MRequestMsg">
+    <wsdl:part element="tns:GetProducer2X5M" name="GetProducer2X5MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducer2X5MResponseMsg">
+    <wsdl:part element="tns:GetProducer2X5MResponse" name="GetProducer2X5MResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducer2X5M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerWithCommissionRates2X5MRequestMsg">
+    <wsdl:part element="tns:GetProducerWithCommissionRates2X5M" name="GetProducerWithCommissionRates2X5MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerWithCommissionRates2X5MResponseMsg">
+    <wsdl:part element="tns:GetProducerWithCommissionRates2X5MResponse" name="GetProducerWithCommissionRates2X5MResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerWithCommissionRates2X5M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerList2X5MRequestMsg">
+    <wsdl:part element="tns:GetProducerList2X5M" name="GetProducerList2X5MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerList2X5MResponseMsg">
+    <wsdl:part element="tns:GetProducerList2X5MResponse" name="GetProducerList2X5MResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerList2X5M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredProducerList2X5MRequestMsg">
+    <wsdl:part element="tns:GetFilteredProducerList2X5M" name="GetFilteredProducerList2X5MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredProducerList2X5MResponseMsg">
+    <wsdl:part element="tns:GetFilteredProducerList2X5MResponse" name="GetFilteredProducerList2X5MResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredProducerList2X5M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerRetrievalPRD2X5M">
+    <wsdl:operation name="GetProducer2X5M">
+      <wsdl:input message="tns:GetProducer2X5MRequestMsg" name="GetProducer2X5MRequest"/>
+      <wsdl:output message="tns:GetProducer2X5MResponseMsg" name="GetProducer2X5MResponse"/>
+      <wsdl:fault message="tns:GetProducer2X5M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetProducerWithCommissionRates2X5M">
+      <wsdl:input message="tns:GetProducerWithCommissionRates2X5MRequestMsg" name="GetProducerWithCommissionRates2X5MRequest"/>
+      <wsdl:output message="tns:GetProducerWithCommissionRates2X5MResponseMsg" name="GetProducerWithCommissionRates2X5MResponse"/>
+      <wsdl:fault message="tns:GetProducerWithCommissionRates2X5M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetProducerList2X5M">
+      <wsdl:input message="tns:GetProducerList2X5MRequestMsg" name="GetProducerList2X5MRequest"/>
+      <wsdl:output message="tns:GetProducerList2X5MResponseMsg" name="GetProducerList2X5MResponse"/>
+      <wsdl:fault message="tns:GetProducerList2X5M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetFilteredProducerList2X5M">
+      <wsdl:input message="tns:GetFilteredProducerList2X5MRequestMsg" name="GetFilteredProducerList2X5MRequest"/>
+      <wsdl:output message="tns:GetFilteredProducerList2X5MResponseMsg" name="GetFilteredProducerList2X5MResponse"/>
+      <wsdl:fault message="tns:GetFilteredProducerList2X5M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/producer/get_filtered_producer_list_inputs_prd2x5m"
+	xmlns:bons0="http://ei/core/policy_type_identifierx1"
+	xmlns:bons1="http://ei/producer/producer_identifierx1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import schemaLocation="../Schemas/PolicyTypeIdentifierX1.xsd"
+		namespace="http://ei/core/policy_type_identifierx1">
+	</xsd:import>
+	<xsd:import namespace="http://ei/producer/producer_identifierx1"
+		schemaLocation="../Schemas/ProducerIdentifierX1.xsd">
+	</xsd:import>
+
+	<xsd:complexType name="GetFilteredProducerListInputs">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="ProducerIdentifier" type="bons1:ProducerIdentifier">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies the type of the insurance contract with a code.
+The Corporate table E1T00221 contain the valid values for this element in the "POL_TY_C" column.
+					</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="PolicyTypeIdentifier" type="bons0:PolicyTypeIdentifier">
+				<xsd:annotation>
+          <xsd:documentation>The element is used to divide Policy Type Code in order to provide more categories for some insurance contracts.  (This is also known as PolicySubTypeCode.)
+The Corporate table E1T00221 contain the valid values for this element if the "POL_SUB_TY_C" column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="BusinessSourceInformationRetrievalCRP39X1Http" targetNamespace="http://ei/corporate/business_source_information_retrieval_crp39x1_http" xmlns:bons0="http://ei/corporate/business_source_information_retrieval_crp39x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:this="http://ei/corporate/business_source_information_retrieval_crp39x1_http">
+  <wsdl:import location="BusinessSourceInformationRetrievalCRP39X1.wsdl" namespace="http://ei/corporate/business_source_information_retrieval_crp39x1"/>
+    <wsdl:binding name="BusinessSourceInformationRetrievalCRP39X1HttpBinding" type="bons0:BusinessSourceInformationRetrievalCRP39X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetBusinessSourceInformation">
+      <soap:operation soapAction="GetBusinessSourceInformation"/>
+      <wsdl:input name="GetBusinessSourceInformationRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetBusinessSourceInformationResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetBusinessSourceInformationList">
+      <soap:operation soapAction="GetBusinessSourceInformationList"/>
+      <wsdl:input name="GetBusinessSourceInformationListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetBusinessSourceInformationListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="BusinessSourceInformationCRP39X1HttpService">
+    <wsdl:port binding="this:BusinessSourceInformationRetrievalCRP39X1HttpBinding" name="BusinessSourceInformationRetrievalCRP39X1HTTP_BusinessSourceInformationRetrievalCRP39X1HttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

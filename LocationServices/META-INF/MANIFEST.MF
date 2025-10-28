@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Class-Path: copiedjars/CoreSupport/lib/CommonComponentsResettable.jar 
+ CorporateLibrary.jar 
+ copiedjars/CoreSupport/lib/ChubbUtilityClasses.jar 
+ JDBC_ORACLE.rar 
+ JMSBindingLibrary.jar 
+ copiedjars/CoreSupport/lib/EndpointRetrievalClient.jar 
+ copiedjars/CoreSupport/lib/MqBroker.jar 
+ copiedjars/CoreSupport/lib/cuwtrackingclient.jar 
+ LocationServicesSupport.jar 
+ copiedjars/CoreSupport/lib/Jndi.jar 
+ copiedjars/CoreSupport/lib/eablib.jar 
+ CoreSupport.jar 
+ copiedjars/CoreSupport/lib/recjava.jar 
+ LocationLibrary.jar 
+ LocationMediationLibrary.jar 
+ CoreLibrary.jar
+Created-By: 1.5.0 (IBM Corporation)
+

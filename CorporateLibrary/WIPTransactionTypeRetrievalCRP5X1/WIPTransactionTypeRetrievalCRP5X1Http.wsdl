@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="WIPTransactionTypeRetrievalCRP5X1Http" targetNamespace="http://ei/corporate/wip_transaction_type_retrieval_crp5X1_http" xmlns:Port_0="http://ei/corporate/wip_transaction_type_retrieval_crp5X1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/wip_transaction_type_retrieval_crp5X1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="WIPTransactionTypeRetrievalCRP5X1.wsdl" namespace="http://ei/corporate/wip_transaction_type_retrieval_crp5X1"/>
+  <wsdl:binding name="WIPTransactionTypeRetrievalCRP5X1HttpBinding" type="Port_0:WIPTransactionTypeRetrievalCRP5X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetWIPTransactionType">
+      <soap:operation soapAction="GetWIPTransactionType"/>
+      <wsdl:input name="GetWIPTransactionTypeRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetWIPTransactionTypeResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WIPTransactionTypeRetrievalCRP5X1HttpService">
+    <wsdl:port binding="this:WIPTransactionTypeRetrievalCRP5X1HttpBinding" name="WIPTransactionTypeRetrievalCRP5X1HTTP_WIPTransactionTypeRetrievalCRP5X1HttpPort">
+      <soap:address location="http://localhost:9080/Corporate2ServicesWeb/sca/WIPTransactionTypeRetrievalCRP5X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/get_endpoint_list_request_sas809x1" xmlns:bons2="http://ei/core/get_endpoint_list_reply_sas809x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/core/endpoint_retrieval_sas809x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="EndpointRetrievalSAS809X1" targetNamespace="http://ei/core/endpoint_retrieval_sas809x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/endpoint_retrieval_sas809x1" xmlns:bons1="http://ei/core/get_endpoint_list_request_sas809x1" xmlns:bons2="http://ei/core/get_endpoint_list_reply_sas809x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/core/endpoint_retrieval_sas809x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/core/get_endpoint_list_reply_sas809x1" schemaLocation="GetEndpointListReply.xsd"/>
+      <xsd:import namespace="http://ei/core/get_endpoint_list_request_sas809x1" schemaLocation="GetEndpointListRequest.xsd"/>
+      <xsd:element name="GetEndpointList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="SystemId" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element identifies internal/external systems. &#13;
+Also know as System Source Code. &#13;
+&#13;
+Corporate table E1T00871 contains the valid values.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="UserId" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element identifies the person who is using a system or accessing a service.&#13;
+ &#13;
+This is also know as a RCAF ID. Used By WIP and PBSS.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="GetEndpointListRequest" nillable="true" type="bons1:GetEndpointListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetEndpointListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetEndpointListReply" nillable="true" type="bons2:GetEndpointListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetEndpointListRequestMsg">
+    <wsdl:part element="tns:GetEndpointList" name="GetEndpointListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetEndpointListResponseMsg">
+    <wsdl:part element="tns:GetEndpointListResponse" name="GetEndpointListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetEndpointList_SimpleFaultMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFault"/>
+  </wsdl:message>
+    <wsdl:portType name="EndpointRetrievalSAS809X1">
+    <wsdl:operation name="GetEndpointList">
+      <wsdl:input message="tns:GetEndpointListRequestMsg" name="GetEndpointListRequest"/>
+      <wsdl:output message="tns:GetEndpointListResponseMsg" name="GetEndpointListResponse"/>
+      <wsdl:fault message="tns:GetEndpointList_SimpleFaultMsg" name="SimpleFault"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

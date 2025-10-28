@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="EliasELGPS020" targetNamespace="http://ei/location/elgps020" xmlns:bons1="http://ei/location/elgps007_request" xmlns:bons2="http://ei/location/elgps020_reply" xmlns:tns="http://ei/location/elgps020" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/elgps020">
+      <xsd:import namespace="http://ei/location/elgps020_reply" schemaLocation="ELGPS020Reply.xsd"/>
+      <xsd:import namespace="http://ei/location/elgps007_request" schemaLocation="ELGPS020Request.xsd"/>
+      <xsd:element name="PPCDetermination">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PPCDeterminationRequest" nillable="true" type="bons1:ELGPS020Request"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PPCDeterminationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PPCDeterminationReply" nillable="true" type="bons2:ELGPS020Reply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="PPCDeterminationRequestMsg">
+    <wsdl:part element="tns:PPCDetermination" name="PPCDeterminationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="PPCDeterminationResponseMsg">
+    <wsdl:part element="tns:PPCDeterminationResponse" name="PPCDeterminationResult"/>
+  </wsdl:message>
+    <wsdl:portType name="EliasELGPS020">
+    <wsdl:operation name="PPCDetermination">
+      <wsdl:input message="tns:PPCDeterminationRequestMsg" name="PPCDeterminationRequest"/>
+      <wsdl:output message="tns:PPCDeterminationResponseMsg" name="PPCDeterminationResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

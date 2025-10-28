@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/validate_producer_for_risk_location_with_license_list_reply_prd808x1"
+	xmlns:bons0="http://ei/producer/extended_producerx3"
+	xmlns:bons1="http://ei/core/status_informationx1"
+	xmlns:bons2="http://ei/producer/risk_location_producer_validation">
+	<xsd:import
+		schemaLocation="../Schemas/RiskLocationProducerValidation.xsd"
+		namespace="http://ei/producer/risk_location_producer_validation">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/StatusInformationX1.xsd"
+		namespace="http://ei/core/status_informationx1">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/ExtendedProducerX3.xsd"
+		namespace="http://ei/producer/extended_producerx3">
+	</xsd:import>
+	<xsd:complexType
+		name="ValidateProducerForRiskLocationWithLicenseListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerFoundIndicator"
+				type="xsd:boolean"><xsd:annotation><xsd:documentation>This element indicates if the Producer sent in by the consumer was found.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerValidIndicator"
+				type="xsd:boolean"><xsd:annotation><xsd:documentation>This element indicates if the Producer sent in by the consumer is valid.  </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerReplacedIndicator"
+				type="xsd:boolean"><xsd:annotation><xsd:documentation>This element indicates if the Producer sent in by the consumer has been replaced with the Cancel and Use Producer.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExtendedProducer"
+				type="bons0:ExtendedProducer">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons1:StatusInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" maxOccurs="unbounded"
+				name="RiskLocationProducerValidation"
+				type="bons2:RiskLocationProducerValidation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

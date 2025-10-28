@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="MarketingProgramRetrievalCRP26X1" targetNamespace="http://ei/corporate/marketing_program_retrieval_crp26x1" xmlns:bons1="http://ei/corporate/get_marketing_program_request_crp26x1" xmlns:bons2="http://ei/corporate/get_marketing_program_reply_crp26x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_marketing_program_list_request_crp26x1" xmlns:bons5="http://ei/corporate/get_marketing_program_list_reply_crp26x1" xmlns:tns="http://ei/corporate/marketing_program_retrieval_crp26x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/marketing_program_retrieval_crp26x1">
+            <xsd:import namespace="http://ei/corporate/get_marketing_program_list_reply_crp26x1" schemaLocation="GetMarketingProgramListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_marketing_program_list_request_crp26x1" schemaLocation="GetMarketingProgramListRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_marketing_program_reply_crp26x1" schemaLocation="GetMarketingProgramReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_marketing_program_request_crp26x1" schemaLocation="GetMarketingProgramRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetMarketingProgram">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetMarketingProgramRequest" nillable="true" type="bons1:GetMarketingProgramRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetMarketingProgramResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetMarketingProgramReply" nillable="true" type="bons2:GetMarketingProgramReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+      <xsd:element name="GetMarketingProgramList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetMarketingProgramListRequest" nillable="true" type="bons4:GetMarketingProgramListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetMarketingProgramListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetMarketingProgramListReply" nillable="true" type="bons5:GetMarketingProgramListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetMarketingProgramRequestMsg">
+    <wsdl:part element="tns:GetMarketingProgram" name="GetMarketingProgramParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetMarketingProgramResponseMsg">
+    <wsdl:part element="tns:GetMarketingProgramResponse" name="GetMarketingProgramResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetMarketingProgram_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetMarketingProgramListRequestMsg">
+    <wsdl:part element="tns:GetMarketingProgramList" name="GetMarketingProgramListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetMarketingProgramListResponseMsg">
+    <wsdl:part element="tns:GetMarketingProgramListResponse" name="GetMarketingProgramListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetMarketingProgramList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="MarketingProgramRetrievalCRP26X1">
+    <wsdl:operation name="GetMarketingProgram">
+      <wsdl:input message="tns:GetMarketingProgramRequestMsg" name="GetMarketingProgramRequest"/>
+      <wsdl:output message="tns:GetMarketingProgramResponseMsg" name="GetMarketingProgramResponse"/>
+      <wsdl:fault message="tns:GetMarketingProgram_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetMarketingProgramList">
+      <wsdl:input message="tns:GetMarketingProgramListRequestMsg" name="GetMarketingProgramListRequest"/>
+      <wsdl:output message="tns:GetMarketingProgramListResponseMsg" name="GetMarketingProgramListResponse"/>
+      <wsdl:fault message="tns:GetMarketingProgramList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

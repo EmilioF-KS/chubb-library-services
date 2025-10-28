@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://service212.eliasEUZ.chubb.com" xmlns:impl="http://service212.eliasEUZ.chubb.com" xmlns:intf="http://service212.eliasEUZ.chubb.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsi="http://ws-i.org/profiles/basic/1.1/xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+ <wsdl:types>
+  <schema targetNamespace="http://service212.eliasEUZ.chubb.com" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <complexType name="Elgps212Request">
+    <sequence>
+     <element name="loc_lat" nillable="true" type="xsd:string"/>
+     <element name="loc_lon" nillable="true" type="xsd:string"/>
+     <element name="iso_cntry_cd" nillable="true" type="xsd:string"/>
+     <element name="geo_status_cd" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+   <element name="getFloodResponse">
+    <complexType>
+     <sequence>
+      <element name="getFloodReturn" nillable="true" type="impl:Elgps212Reply"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getFlood">
+    <complexType>
+     <sequence>
+      <element name="req" nillable="true" type="impl:Elgps212Request"/>
+     </sequence>
+    </complexType>
+   </element>
+   <complexType name="Elgps212Reply">
+    <sequence>
+     <element name="error_flag" nillable="true" type="xsd:string"/>
+     <element name="msg" nillable="true" type="xsd:string"/>
+     <element name="flood_zone" nillable="true" type="xsd:string"/>
+     <element name="flood_source" nillable="true" type="xsd:string"/>
+     <element name="str100_yr_tidal_band" nillable="true" type="xsd:string"/>
+     <element name="str250_yr_tidal_band" nillable="true" type="xsd:string"/>
+     <element name="str500_yr_tidal_band" nillable="true" type="xsd:string"/>
+     <element name="str1000_yr_tidal_band" nillable="true" type="xsd:string"/>
+     <element name="str100_yr_fluvial_band" nillable="true" type="xsd:string"/>
+     <element name="str250_yr_fluvial_band" nillable="true" type="xsd:string"/>
+     <element name="str500_yr_fluvial_band" nillable="true" type="xsd:string"/>
+     <element name="str1000_yr_fluvial_band" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+  </schema>
+ </wsdl:types>
+
+   <wsdl:message name="getFloodResponse">
+     <wsdl:part element="impl:getFloodResponse" name="parameters"/>
+
+  </wsdl:message>
+
+   <wsdl:message name="getFloodRequest">
+     <wsdl:part element="impl:getFlood" name="parameters"/>
+
+  </wsdl:message>
+
+   <wsdl:portType name="Elgps212Web">
+     <wsdl:operation name="getFlood">
+       <wsdl:input message="impl:getFloodRequest" name="getFloodRequest"/>
+
+       <wsdl:output message="impl:getFloodResponse" name="getFloodResponse"/>
+
+    </wsdl:operation>
+
+  </wsdl:portType>
+
+   <wsdl:binding name="Elgps212WebSoapBinding" type="impl:Elgps212Web">
+     <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+     <wsdl:operation name="getFlood">
+       <wsdlsoap:operation soapAction="getFlood"/>
+
+       <wsdl:input name="getFloodRequest">
+         <wsdlsoap:body use="literal"/>
+
+      </wsdl:input>
+
+       <wsdl:output name="getFloodResponse">
+         <wsdlsoap:body use="literal"/>
+
+      </wsdl:output>
+
+    </wsdl:operation>
+
+  </wsdl:binding>
+
+   <wsdl:service name="Elgps212WebService">
+     <wsdl:port binding="impl:Elgps212WebSoapBinding" name="Elgps212Web">
+       <wsdlsoap:address location="http://localhost:9080/EliasEUZ/services/Elgps212Web"/>
+
+    </wsdl:port>
+
+  </wsdl:service>
+
+</wsdl:definitions>

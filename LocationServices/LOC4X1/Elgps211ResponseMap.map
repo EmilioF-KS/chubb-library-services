@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:Elgps211ResponseMap="http://Location5MediationModule" xmlns:GetUKAddressListResponseMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fuk_address_retrieval_loc803x1%257DGetUKAddressListResponseMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:getAddressResponse="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice211.eliasEUZ.chubb.com%257DgetAddressResponse/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://Location5MediationModule">
+  <map:name>Elgps211ResponseMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="getAddressResponse:getAddressResponse" name="getAddressResponse"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetUKAddressListResponseMsg:GetUKAddressListResponseMsg" name="GetUKAddressListResponseMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:submap submapName="Elgps211ResponseMap:StandardizedAddressMap">
+      <map:input businessObjectVariableRef="getAddressResponse" property="getAddressResponse/getAddressReturn/royalMailInfoArr/AddressInfo211" variableName="AddressInfo211"/>
+      <map:output businessObjectVariableRef="GetUKAddressListResponseMsg" property="GetUKAddressListResponse/GetUKAddressListReply/StandardizedAddress" variableName="StandardizedAddress"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:set value="S">
+      <map:output businessObjectVariableRef="GetUKAddressListResponseMsg" property="GetUKAddressListResponse/GetUKAddressListReply/StatusInformation/StatusCode"/>
+    </map:set>
+  </map:propertyMap>
+</map:businessObjectMap>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/currency_retrieval_crp8x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/currency_retrieval_crp8x1_http" name="CurrencyRetrievalCRP8X1Http" targetNamespace="http://ei/corporate/currency_retrieval_crp8x1_http">
+  <wsdl:import location="CurrencyRetrievalCRP8X1.wsdl" namespace="http://ei/corporate/currency_retrieval_crp8x1"/>
+  <wsdl:binding name="CurrencyRetrievalCRP8X1HttpBinding" type="Port_0:CurrencyRetrievalCRP8X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetCurrencyList">
+      <soap:operation soapAction="GetCurrencyList"/>
+      <wsdl:input name="GetCurrencyListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetCurrencyListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CurrencyRetrievalCRP8X1HttpService">
+    <wsdl:port binding="this:CurrencyRetrievalCRP8X1HttpBinding" name="CurrencyRetrievalCRP8X1HTTP_CurrencyRetrievalCRP8X1HttpPort">
+      <soap:address location="http://localhost:9083/CorporateServicesWeb/sca/CurrencyRetrievalCRP8X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

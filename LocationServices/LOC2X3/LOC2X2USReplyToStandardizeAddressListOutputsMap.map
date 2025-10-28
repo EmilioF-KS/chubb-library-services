@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:LOC2X2USReplyToStandardizeAddressListOutputsMap="http://LocationServices/LOC2X3" xmlns:StandardizeAddressListInputs="http://ei/location/standardize_address_list_inputs_loc2x3b" xmlns:StandardizeAddressListOutputs="http://ei/location/standardize_address_list_outputs_loc2x3b" xmlns:StandardizeUSAddressReply="http://ei/location/standardize_us_address_reply_loc2x2" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC2X3">
+  <map:name>LOC2X2USReplyToStandardizeAddressListOutputsMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="StandardizeAddressListInputs:StandardizeAddressListInputs" name="StandardizeAddressListInputs"/>
+  <map:inputBusinessObjectVariable businessObjectRef="StandardizeUSAddressReply:StandardizeUSAddressReply" name="StandardizeUSAddressReply"/>
+  <map:outputBusinessObjectVariable businessObjectRef="StandardizeAddressListOutputs:StandardizeAddressListOutputs" name="StandardizeAddressListOutputs"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="AddressSequenceNumber"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="AddressSequenceNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StatusInformation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StatusInformation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/AddressLine1"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/AddressLine1"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/AddressLine2"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/AddressLine2"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/AddressLine3"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/AddressLine3"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/CityName"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/CityName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/CountyName"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/CountyName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="8">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/StateOrProvinceCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/StateOrProvinceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="9">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/StateOrProvinceName"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/StateOrProvinceName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="10">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/StateOrProvinceAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/StateOrProvinceAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="11">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/PostalStateAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/PostalStateAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="12">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/PostalCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/PostalCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="13">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/CountryCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/CountryCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="14">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/CountryName"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/CountryName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="15">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/CountryAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/CountryAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="16">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/ISOCountryCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/ISOCountryCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="17">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/LocationPlaceCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/LocationPlaceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="18">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/POBoxIndicator"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/POBoxIndicator"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="19">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/BuildingName"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/BuildingName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="20">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/StreetNumber"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/StreetNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="21">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/PreDirectionalAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/PreDirectionalAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="22">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/StreetName"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/StreetName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="23">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/StreetSuffixAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/StreetSuffixAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="24">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/PostDirectionalAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/PostDirectionalAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="25">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/AddressUnitNumber"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/AddressUnitNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="26">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/AddressUnitTypeAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/AddressUnitTypeAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="27">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/DeliveryPointNumber"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/DeliveryPointNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="28">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/Latitude"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/Latitude"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="29">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/Longitude"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/Longitude"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="30">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/FIPSCountyCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/FIPSCountyCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="31">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/FIPSStateCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/FIPSStateCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="32">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/EnclosingPostalCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/EnclosingPostalCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="33">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeUSAddressReply" property="StandardizedAddress/GeoCodingStatusCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListOutputs" property="StandardizedAddress/GeoCodingStatusCode"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

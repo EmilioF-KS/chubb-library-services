@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsp:Policy xmlns:wsrr="http://www.ibm.com/xmlns/prod/serviceregistry/6/2/wspolicy" xmlns:sibx="http://www.ibm.com/wbi/mediation/200812/LocationServices.LocationRetrievalLOC3X3Mediation" xmlns:wsp="http://www.w3.org/ns/ws-policy" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" wsrr:policyClass="LocationServices.LocationRetrievalLOC3X3Mediation_CLASS" wsu:Id="LocationServices.LocationRetrievalLOC3X3Mediation_DefaultPolicy" wsrr:policyClassDomain="http://www.ibm.com/wbi/mediation/200812/LocationServices.LocationRetrievalLOC3X3Mediation">
+  <sibx:ELGP040Partner_GetGLTerritoryCode_Callout.retryCount
+      value="0">
+  </sibx:ELGP040Partner_GetGLTerritoryCode_Callout.retryCount>
+  <sibx:ELGP040Partner_GetGLTerritoryCode_Callout.retryOn
+      value="0">
+  </sibx:ELGP040Partner_GetGLTerritoryCode_Callout.retryOn>
+  <sibx:Elgps006WebPartner_getUSFlood_Callout.retryCount
+      value="0">
+  </sibx:Elgps006WebPartner_getUSFlood_Callout.retryCount>
+  <sibx:Elgps006WebPartner_getUSFlood_Callout.retryDelay
+      value="0">
+  </sibx:Elgps006WebPartner_getUSFlood_Callout.retryDelay>
+  <sibx:ELGP040Partner_GetGLTerritoryCode_Callout.retryDelay
+      value="0">
+  </sibx:ELGP040Partner_GetGLTerritoryCode_Callout.retryDelay>
+  <sibx:Elgps006WebPartner_getUSFlood_Callout.retryOn
+      value="0">
+  </sibx:Elgps006WebPartner_getUSFlood_Callout.retryOn>
+</wsp:Policy>

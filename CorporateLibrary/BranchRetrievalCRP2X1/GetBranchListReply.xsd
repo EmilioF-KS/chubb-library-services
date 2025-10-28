@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_branch_list_reply_crp2x1"
+	xmlns:bons0="http://ei/core/extendedbranch">
+	<xsd:import schemaLocation="../Schemas/ExtendedBranch.xsd"
+		namespace="http://ei/core/extendedbranch">
+	</xsd:import>
+	<xsd:complexType name="GetBranchListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ExtendedBranch"
+				type="bons0:ExtendedBranch" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

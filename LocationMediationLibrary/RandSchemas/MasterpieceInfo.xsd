@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" elementFormDefault="qualified">
+
+    <complexType name="MasterpieceInfo">
+    	<sequence>
+    		<element name="changeEffectiveDate" type="date"></element>
+    		<element name="masterpieceTerritoryCode" type="string"></element>
+    		<element name="altMasterpieceTerritoryCode" type="string"></element>
+    		<element name="prvAltMasterpieceTerritoryCode"
+    			type="string">
+    		</element>
+    		<element name="autoTerritoryCode" type="string"></element>
+    		<element name="homeownersTerritoryCode" type="string"></element>
+    		<element name="prvMasterpieceTerritoryCode" type="string"></element>
+    	</sequence>
+    </complexType>
+</schema>  

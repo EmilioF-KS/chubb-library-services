@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ServiceLevelEligibilityForServiceSAS814X1" targetNamespace="http://ei/core/service_level_eligibility_for_service_sas814x1" xmlns:bons1="http://ei/core/get_service_level_eligibility_for_service_sas814x1" xmlns:bons2="http://ei/core/get_service_level_eligibility_for_service_response_sas814x1" xmlns:tns="http://ei/core/service_level_eligibility_for_service_sas814x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<wsdl:types>
+		<xsd:schema targetNamespace="http://ei/core/service_level_eligibility_for_service_sas814x1">
+            <xsd:import namespace="http://ei/core/get_service_level_eligibility_for_service_sas814x1" schemaLocation="GetServiceLevelEligibilityForService.xsd"/>            
+			<xsd:import namespace="http://ei/core/get_service_level_eligibility_for_service_response_sas814x1" schemaLocation="GetServiceLevelEligibilityForServiceResponse.xsd"/>	
+			<xsd:element name="GetServiceLevelEligibilityForServiceRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="GetServiceLevelEligibilityForService" nillable="true" type="bons1:GetServiceLevelEligibilityForService"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="GetServiceLevelEligibilityForServiceResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="GetServiceLevelEligibilityForServiceResponse" nillable="true" type="bons2:GetServiceLevelEligibilityForServiceResponse"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="GetServiceLevelEligibilityForServiceRequestMsg">
+		<wsdl:part element="tns:GetServiceLevelEligibilityForServiceRequest" name="GetServiceLevelEligibilityForServiceParameters"/>
+	</wsdl:message>
+	<wsdl:message name="GetServiceLevelEligibilityForServiceResponseMsg">
+		<wsdl:part element="tns:GetServiceLevelEligibilityForServiceResponse" name="GetServiceLevelEligibilityForServiceResult"/>
+	</wsdl:message>
+	<wsdl:portType name="ServiceLevelEligibilityForServiceSAS814X1">
+		<wsdl:operation name="GetServiceLevelEligibilityForService">
+			<wsdl:input message="tns:GetServiceLevelEligibilityForServiceRequestMsg" name="GetServiceLevelEligibilityForServiceRequest"/>
+			<wsdl:output message="tns:GetServiceLevelEligibilityForServiceResponseMsg" name="GetServiceLevelEligibilityForServiceResponse"/>
+		</wsdl:operation>
+	</wsdl:portType>
+</wsdl:definitions>

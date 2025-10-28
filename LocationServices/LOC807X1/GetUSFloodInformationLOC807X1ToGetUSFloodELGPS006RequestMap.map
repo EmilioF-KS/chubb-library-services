@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetUSFloodInformationLOC807X1ToGetUSFloodELGPS006RequestMap="http://LocationServices/LOC807X1" xmlns:GetUSFloodInformationRequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fus_flood_information_retrieval_loc807x1%257DGetUSFloodInformationRequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:getUSFloodRequest="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice006.eliasEUZ.chubb.com%257DgetUSFloodRequest/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC807X1">
+  <map:name>GetUSFloodInformationLOC807X1ToGetUSFloodELGPS006RequestMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetUSFloodInformationRequestMsg:GetUSFloodInformationRequestMsg" name="GetUSFloodInformationRequestMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="getUSFloodRequest:getUSFloodRequest" name="getUSFloodRequest"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUSFloodInformationRequestMsg" property="GetUSFloodInformation/GetUSFloodInformationRequest/Latitude"/>
+      <map:output businessObjectVariableRef="getUSFloodRequest" property="getUSFlood/req/loc_lat"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUSFloodInformationRequestMsg" property="GetUSFloodInformation/GetUSFloodInformationRequest/Longitude"/>
+      <map:output businessObjectVariableRef="getUSFloodRequest" property="getUSFlood/req/loc_lon"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

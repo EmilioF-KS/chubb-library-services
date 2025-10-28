@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/producerx1"
+	xmlns:bons0="http://ei/core/addressx1"
+	xmlns:bons1="http://ei/producer/producer_enrollment_options">
+	<xsd:import schemaLocation="ProducerEnrollmentOptions.xsd"
+		namespace="http://ei/producer/producer_enrollment_options">
+	</xsd:import>
+	<xsd:import schemaLocation="AddressX1.xsd"
+		namespace="http://ei/core/addressx1">
+	</xsd:import>
+	<xsd:complexType name="Producer">
+		<xsd:annotation>
+			<xsd:documentation> This Business Object describes Chubb's representatives in negotiating, servicing or effecting Insurance contracts.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="MailingAddress"
+				type="bons0:Address" />
+			<xsd:element minOccurs="0" name="ProducerName"
+				type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+This element is the name of an agent or broker.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerNumber"
+				type="xsd:string">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element is a Chubb ID number for an agent or broker
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the "AGT_N" column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerSubNumber"
+				type="xsd:string">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element identifies a subdivision of business within an agent or broker.
+This also known as Sub Agent Number or Sub Producer Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the "SUB_AGT_N" column.
+
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="TaxPayerIdNumber"
+				type="xsd:string">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element is an identification number assigned by the U.S. government to identify a legal entity that has employees.  This is also known as EIN.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerRoleCode"
+				type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+This element identifies via a code the function an agent or broker plays on a policy.
+This is also known as Producer Office Role Code or Agent Role Code.
+The E1T00801 Corporate Table contains valid values for this element in the "PROD_OFF_ROLE_C" column. 
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerRoleName"
+				type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+This element is a name for the function an agent or broker plays on a policy.
+This is also knows as Producer Office Role Name.
+The E1T00801 Corporate Table contains valid values for this element in the "PROD_OFF_ROLE_NA" column. 
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerRoleAbbreviation"
+				type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+This element is an abbreviation for the function an agent or broker plays on a policy.
+This is also known as Producer Office Role Abbreviation.
+The E1T00801 Corporate Table contains valid values for this element in the "PROD_OFF_ROLE_AB" column. 
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProcessingOfficeNumber"
+				type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+This element identifies an office and/or work center that functions as a processing location.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducingBranchNumber"
+				type="xsd:string">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element specifies the number of the Chubb office that receives premium credit for a policy.
+The E1T00031 Corporate Table contains valid values for this element in the "BR_LOC_N" column.
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducingBranchCode"
+				type="xsd:string">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element specifies the code of the Chubb office that receives premium credit for a policy.
+The E1T00031 Corporate Table contains valid values for this element in the "BR_OFF_C" column.
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="ProducingBranchAbbreviation" type="xsd:string">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element identifies the branch via an abbreviation that has produced the business.
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PhoneNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element contains a person's phone number.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="FaxNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element contains a person's fax number.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerEnrollmentOptions"
+				type="bons1:ProducerEnrollmentOptions" maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="NonAppointedProducerIndicator" type="xsd:boolean"><xsd:annotation><xsd:documentation>This element specifies if a Producer is liscenced to do business with Chubb and Son and their Writing Companies.
+The E1T00801 Corporate Table contains valid values for this element in the "NON_APPOINT_PROD_I" column. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerClassificationCode"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains a code that describes the classification of the producer (retail or wholesale).</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerClassificationName"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains a name that describes the classification of the producer (retail or wholesale).</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerAppointmentDate"
+				type="xsd:date"><xsd:annotation><xsd:documentation>This element contains the date when the producer was appointed to solicit business for Chubb.
+
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/manage_salesforce_contact_request_crp34x1m"
+	xmlns:bons0="http://ei/core/business_contactx3"
+	xmlns:bons1="http://ei/core/salesforce_contact_notification_preferences"
+	xmlns:bons2="http://ei/core/customizationx1">
+	<xsd:import schemaLocation="../Schemas/CustomizationX1.xsd"
+		namespace="http://ei/core/customizationx1">
+	</xsd:import>
+	<xsd:import
+		schemaLocation="../Schemas/SalesforceContactNotificationPreferences.xsd"
+		namespace="http://ei/core/salesforce_contact_notification_preferences">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/BusinessContactX3.xsd"
+		namespace="http://ei/core/business_contactx3">
+	</xsd:import>
+	<xsd:complexType name="ManageSalesforceContactRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="BusinessContact"
+				type="bons0:BusinessContact">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="SalesforceContactNotificationPreferences"
+				type="bons1:SalesforceContactNotificationPreferences"
+				maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UserId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExternalUserId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="SyntheticTransactionTypeCode" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ServiceConsumerSystemId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UserTypeDescription"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AdditionalOptionsText"
+				type="xsd:string" maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ContactStatusName"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProvisioningGroupCode"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="Customization"
+				type="bons2:Customization" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

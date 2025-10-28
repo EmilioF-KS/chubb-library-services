@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:Limit="http://ei/core/limitx2" xmlns:LimitToLimit="http://LocationServices/LOC3X4" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>LimitToLimit</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="Limit:Limit" name="Limit"/>
+  <map:outputBusinessObjectVariable businessObjectRef="Limit:Limit" name="Limit_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="LimitTypeReferenceCode"/>
+      <map:output businessObjectVariableRef="Limit_1" property="LimitTypeReferenceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="LimitName"/>
+      <map:output businessObjectVariableRef="Limit_1" property="LimitName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="LimitAmount"/>
+      <map:output businessObjectVariableRef="Limit_1" property="LimitAmount"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="LimitCurrencyCode"/>
+      <map:output businessObjectVariableRef="Limit_1" property="LimitCurrencyCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="LimitAmountTypeName"/>
+      <map:output businessObjectVariableRef="Limit_1" property="LimitAmountTypeName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="UnitOfMeasure"/>
+      <map:output businessObjectVariableRef="Limit_1" property="UnitOfMeasure"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="LimitOptionsTypeCode"/>
+      <map:output businessObjectVariableRef="Limit_1" property="LimitOptionsTypeCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="8">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="CoverageSharedLimitIndicator"/>
+      <map:output businessObjectVariableRef="Limit_1" property="CoverageSharedLimitIndicator"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="9">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="LimitCurrencyExchangeRate"/>
+      <map:output businessObjectVariableRef="Limit_1" property="LimitCurrencyExchangeRate"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="10">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="LimitRate"/>
+      <map:output businessObjectVariableRef="Limit_1" property="LimitRate"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="11">
+    <map:move>
+      <map:input businessObjectVariableRef="Limit" property="LimitPercent"/>
+      <map:output businessObjectVariableRef="Limit_1" property="LimitPercent"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

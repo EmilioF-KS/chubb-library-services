@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="CorporateCrossReferenceRetrievalCRP812X1" targetNamespace="http://ei/corporate/corporate_cross_reference_retrieval_crp812x1" xmlns:bons3="http://ei/corporate/get_enterprise_ownership_cross_ref_list_request_crp812x1" xmlns:bons5="http://ei/core/simplefault" xmlns:bons6="http://ei/corporate/get_enterprise_ownership_cross_ref_list_reply_crp812x1" xmlns:bons7="http://ei/corporate/get_surcharge_cross_ref_list_request_crp812x1" xmlns:bons8="http://ei/corporate/get_surcharge_cross_ref_list_reply_crp812x1" xmlns:tns="http://ei/corporate/corporate_cross_reference_retrieval_crp812x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/corporate_cross_reference_retrieval_crp812x1" xmlns:bons0="http://ei/corporate/get_filtered_enterprise_ownership_cross_ref_list_reply_crp812x1" xmlns:bons1="http://ei/corporate/get_filtered_surcharge_cross_ref_list_crp812x1" xmlns:bons2="http://ei/corporate/get_filtered_enterprise_ownership_cross_ref_list_request_crp812x1" xmlns:bons4="http://ei/corporate/get_filtered_surcharge_cross_ref_list_request_crp812x1">
+            <xsd:import namespace="http://ei/corporate/get_surcharge_cross_ref_list_reply_crp812x1" schemaLocation="GetSurchargeCrossRefListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_surcharge_cross_ref_list_request_crp812x1" schemaLocation="GetSurchargeCrossRefListRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_enterprise_ownership_cross_ref_list_reply_crp812x1" schemaLocation="GetEnterpriseOwnershipCrossRefListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_enterprise_ownership_cross_ref_list_request_crp812x1" schemaLocation="GetEnterpriseOwnershipCrossRefListRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_filtered_surcharge_cross_ref_list_request_crp812x1" schemaLocation="GetFilteredSurchargeCrossRefListRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_filtered_surcharge_cross_ref_list_crp812x1" schemaLocation="GetFilteredSurchargeCrossRefListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_filtered_enterprise_ownership_cross_ref_list_request_crp812x1" schemaLocation="GetFilteredEnterpriseOwnershipCrossRefListRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_filtered_enterprise_ownership_cross_ref_list_reply_crp812x1" schemaLocation="GetFilteredEnterpriseOwnershipCrossRefListReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetFilteredEnterpriseOwnershipCrossRefList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetFilteredEnterpriseOwnershipCrossRefListRequest" nillable="true" type="bons2:GetFilteredEnterpriseOwnershipCrossRefListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetFilteredEnterpriseOwnershipCrossRefListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetFilteredEnterpriseOwnershipCrossRefListReply" nillable="true" type="bons0:GetFilteredEnterpriseOwnershipCrossRefListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetFilteredSurchargeCrossRefList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetFilteredSurchargeCrossRefListRequest" nillable="true" type="bons4:GetFilteredSurchargeCrossRefListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetFilteredSurchargeCrossRefListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetFilteredSurchargeCrossRefListReply" nillable="true" type="bons1:GetFilteredSurchargeCrossRefListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons5:SimpleFault"/>
+            <xsd:element name="GetEnterpriseOwnershipCrossRefList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetEnterpriseOwnershipCrossRefListRequest" nillable="true" type="bons3:GetEnterpriseOwnershipCrossRefListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetEnterpriseOwnershipCrossRefListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetEnterpriseOwnershipCrossRefListReply" nillable="true" type="bons6:GetEnterpriseOwnershipCrossRefListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetSurchargeCrossRefList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSurchargeCrossRefListRequest" nillable="true" type="bons7:GetSurchargeCrossRefListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetSurchargeCrossRefListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSurchargeCrossRefListReply" nillable="true" type="bons8:GetSurchargeCrossRefListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="operation1Fault1_SimpleFaultReply" nillable="true" type="bons5:SimpleFault"/>
+            <xsd:element name="operation2Fault1_SimpleFaultReply" nillable="true" type="bons5:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetFilteredEnterpriseOwnershipCrossRefListRequestMsg">
+    <wsdl:part element="tns:GetFilteredEnterpriseOwnershipCrossRefList" name="GetFilteredEnterpriseOwnershipCrossRefListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredEnterpriseOwnershipCrossRefListResponseMsg">
+    <wsdl:part element="tns:GetFilteredEnterpriseOwnershipCrossRefListResponse" name="GetFilteredEnterpriseOwnershipCrossRefListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredSurchargeCrossRefListRequestMsg">
+    <wsdl:part element="tns:GetFilteredSurchargeCrossRefList" name="GetFilteredSurchargeCrossRefListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredSurchargeCrossRefListResponseMsg">
+    <wsdl:part element="tns:GetFilteredSurchargeCrossRefListResponse" name="GetFilteredSurchargeCrossRefListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredEnterpriseOwnershipCrossRefList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetFilteredSurchargeCrossRefList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetEnterpriseOwnershipCrossRefListRequestMsg">
+    <wsdl:part element="tns:GetEnterpriseOwnershipCrossRefList" name="GetEnterpriseOwnershipCrossRefListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetEnterpriseOwnershipCrossRefListResponseMsg">
+    <wsdl:part element="tns:GetEnterpriseOwnershipCrossRefListResponse" name="GetEnterpriseOwnershipCrossRefListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetSurchargeCrossRefListRequestMsg">
+    <wsdl:part element="tns:GetSurchargeCrossRefList" name="GetSurchargeCrossRefListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetSurchargeCrossRefListResponseMsg">
+    <wsdl:part element="tns:GetSurchargeCrossRefListResponse" name="GetSurchargeCrossRefListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetEnterpriseOwnershipCrossRefList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:operation1Fault1_SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetSurchargeCrossRefList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:operation2Fault1_SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="CorporateCrossReferenceRetrievalCRP812X1">
+    <wsdl:operation name="GetFilteredEnterpriseOwnershipCrossRefList">
+      <wsdl:input message="tns:GetFilteredEnterpriseOwnershipCrossRefListRequestMsg" name="GetFilteredEnterpriseOwnershipCrossRefListRequest"/>
+      <wsdl:output message="tns:GetFilteredEnterpriseOwnershipCrossRefListResponseMsg" name="GetFilteredEnterpriseOwnershipCrossRefListResponse"/>
+      <wsdl:fault message="tns:GetFilteredEnterpriseOwnershipCrossRefList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetFilteredSurchargeCrossRefList">
+      <wsdl:input message="tns:GetFilteredSurchargeCrossRefListRequestMsg" name="GetFilteredSurchargeCrossRefListRequest"/>
+      <wsdl:output message="tns:GetFilteredSurchargeCrossRefListResponseMsg" name="GetFilteredSurchargeCrossRefListResponse"/>
+      <wsdl:fault message="tns:GetFilteredSurchargeCrossRefList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+        <wsdl:operation name="GetEnterpriseOwnershipCrossRefList">
+      <wsdl:input message="tns:GetEnterpriseOwnershipCrossRefListRequestMsg" name="GetEnterpriseOwnershipCrossRefListRequest"/>
+      <wsdl:output message="tns:GetEnterpriseOwnershipCrossRefListResponseMsg" name="GetEnterpriseOwnershipCrossRefListResponse"/>
+      <wsdl:fault message="tns:GetEnterpriseOwnershipCrossRefList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetSurchargeCrossRefList">
+      <wsdl:input message="tns:GetSurchargeCrossRefListRequestMsg" name="GetSurchargeCrossRefListRequest"/>
+      <wsdl:output message="tns:GetSurchargeCrossRefListResponseMsg" name="GetSurchargeCrossRefListResponse"/>
+      <wsdl:fault message="tns:GetSurchargeCrossRefList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

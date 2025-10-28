@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/cancellation_reason">
+	<xsd:complexType name="CancellationReason">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="CancellationReasonCode"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element is a code which identifies the why a policy was cancelled. 
+The Corporate table E1T00281 contains the valid values for this element in the "CANC_RSN_C" column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CancellationReasonName"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies the why a policy was cancelled. 
+The Corporate table E1T00281 contains the valid values for this element in the "CANC_RSN_NA" column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>			<xsd:element minOccurs="0"
+				name="CancellationReasonGroupNames" type="xsd:string"
+				maxOccurs="unbounded">
+				<xsd:annotation><xsd:documentation>This element contains a logical grouping of cancellation reasons.
+Valid options for this element are 'Decline', 'QuoteRejected', 'Cancel', 'NonRenewed', 'XProspect',  'ProposalDead', 'ContractRejected', 'Booking',
+
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

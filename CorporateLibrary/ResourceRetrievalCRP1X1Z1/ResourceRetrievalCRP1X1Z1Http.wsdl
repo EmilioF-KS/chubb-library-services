@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ResourceRetrievalCRP1X1Z1Http" xmlns:Port_0="http://ei/corporate/resource_retrieval_crp1x1z1" targetNamespace="http://ei/corporate/resource_retrieval_crp1x1z1_http" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/resource_retrieval_crp1x1z1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="ResourceRetrievalCRP1X1Z1.wsdl" namespace="http://ei/corporate/resource_retrieval_crp1x1z1"/>
+  <wsdl:binding name="ResourceRetrievalCRP1X1Z1HttpBinding" type="Port_0:ResourceRetrievalCRP1X1Z1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetResourceList1X1Z1">
+      <soap:operation soapAction="GetResourceList1X1Z1"/>
+      <wsdl:input name="GetResourceList1X1Z1Request">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetResourceList1X1Z1Response">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ResourceRetrievalCRP1X1Z1HttpService">
+    <wsdl:port binding="this:ResourceRetrievalCRP1X1Z1HttpBinding" name="ResourceRetrievalCRP1X1Z1HTTP_ResourceRetrievalCRP1X1Z1HttpPort">
+      <soap:address location="http://localhost:9080/Corporate4ServicesWeb/sca/ResourceRetrievalCRP1X1Z1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

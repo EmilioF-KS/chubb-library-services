@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/producer/producer_group"
+	targetNamespace="http://ei/producer/producer_identifier_with_group"
+	version="1.1">
+
+	<!--
+		Version 1.1-LD-7/26/2011
+		Added elements ProducerAgreementCode, CommercialAgreementNumber and PersonalAgreementNumber
+	-->
+
+	<xsd:import namespace="http://ei/producer/producer_group"
+		schemaLocation="ProducerGroup.xsd">
+	</xsd:import>
+	<xsd:complexType name="ProducerIdentifierWithGroup">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="ProducerGroup" type="bons0:ProducerGroup">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element is a Chubb ID number for an agent or broker
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the "AGT_N" column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerSubNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies a subdivision of business within an agent or broker.
+This also known as Sub Agent Number or Sub Producer Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the "SUB_AGT_N" column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerTagDescription"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains a tag assigned to a producer.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerAgreementRoleCode"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies the role the producer plays in regard to the agreement.
+Valid values for this element are: 
+'MAINP'- Main Producer
+'SUBPR'- Sub-Producer</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CommercialAgreementNumber"
+				type="xsd:integer"><xsd:annotation><xsd:documentation>This element contains the value used to identify a commercial agreement.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PersonalAgreementNumber"
+				type="xsd:integer"><xsd:annotation><xsd:documentation>This element contains a value used to uniquely identify a personal agreement.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="MasterpieceTerritorySelectionRulesEBE801X1" targetNamespace="http://cpi/business/masterpiece_territory_selection_rules_ebe801x1" xmlns:bons0="http://cpi/business/masterpiece_territory_selection_rules_ebe801x1" xmlns:bons1="http://cpi/core/simple_fault" xmlns:tns="http://cpi/business/masterpiece_territory_selection_rules_ebe801x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://cpi/business/masterpiece_territory_selection_rules_ebe801x1" xmlns:bons3="http://cpi/business/apply_masterpiece_territory_selection_rules_request_ebe801x1" xmlns:bons4="http://cpi/core/apply_masterpiece_territory_selection_rules_reply_ebe801x1">
+            <xsd:import namespace="http://cpi/business/apply_masterpiece_territory_selection_rules_request_ebe801x1" schemaLocation="ApplyMasterpieceTerritorySelectionRulesRequest.xsd"/>
+            <xsd:import namespace="http://cpi/core/apply_masterpiece_territory_selection_rules_reply_ebe801x1" schemaLocation="ApplyMasterpieceTerritorySelectionRulesReply.xsd"/>
+      <xsd:import namespace="http://cpi/core/simple_fault" schemaLocation="SimpleFault.xsd"/>
+      <xsd:element name="ApplyMasterpieceTerritorySelectionRules">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ApplyMasterpieceTerritorySelectionRulesRequest" nillable="true" type="bons3:ApplyMasterpieceTerritorySelectionRulesRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ApplyMasterpieceTerritorySelectionRulesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ApplyMasterpieceTerritorySelectionRulesReply" nillable="true" type="bons4:ApplyMasterpieceTerritorySelectionRulesReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="ApplyMasterpieceTerritorySelectionRulesRequestMsg">
+    <wsdl:part element="bons0:ApplyMasterpieceTerritorySelectionRules" name="ApplyMasterpieceTerritorySelectionRulesParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ApplyMasterpieceTerritorySelectionRulesResponseMsg">
+    <wsdl:part element="bons0:ApplyMasterpieceTerritorySelectionRulesResponse" name="ApplyMasterpieceTerritorySelectionRulesResult"/>
+  </wsdl:message>
+    <wsdl:message name="ApplyMasterpieceTerritorySelectionRules_SimpleFaultReplyMsg">
+    <wsdl:part element="bons0:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="MasterpieceTerritorySelectionRulesEBE801X1">
+    <wsdl:operation name="ApplyMasterpieceTerritorySelectionRules">
+      <wsdl:input message="bons0:ApplyMasterpieceTerritorySelectionRulesRequestMsg" name="ApplyMasterpieceTerritorySelectionRulesRequest"/>
+      <wsdl:output message="bons0:ApplyMasterpieceTerritorySelectionRulesResponseMsg" name="ApplyMasterpieceTerritorySelectionRulesResponse"/>
+      <wsdl:fault message="bons0:ApplyMasterpieceTerritorySelectionRules_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

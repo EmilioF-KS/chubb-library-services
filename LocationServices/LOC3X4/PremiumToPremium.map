@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:Premium="http://ei/core/premiumx5" xmlns:PremiumToPremium="http://LocationServices/LOC3X4" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>PremiumToPremium</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="Premium:Premium" name="Premium"/>
+  <map:outputBusinessObjectVariable businessObjectRef="Premium:Premium" name="Premium_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="PremiumTypeReferenceCode"/>
+      <map:output businessObjectVariableRef="Premium_1" property="PremiumTypeReferenceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="PremiumName"/>
+      <map:output businessObjectVariableRef="Premium_1" property="PremiumName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="PremiumAmount"/>
+      <map:output businessObjectVariableRef="Premium_1" property="PremiumAmount"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="PremiumCurrencyCode"/>
+      <map:output businessObjectVariableRef="Premium_1" property="PremiumCurrencyCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="PremiumRate"/>
+      <map:output businessObjectVariableRef="Premium_1" property="PremiumRate"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="FlatPremiumIndicator"/>
+      <map:output businessObjectVariableRef="Premium_1" property="FlatPremiumIndicator"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="PremiumCurrencyExchangeRate"/>
+      <map:output businessObjectVariableRef="Premium_1" property="PremiumCurrencyExchangeRate"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="8">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="OriginalCurrencyCode"/>
+      <map:output businessObjectVariableRef="Premium_1" property="OriginalCurrencyCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="9">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="PremiumCurrencyUsageName"/>
+      <map:output businessObjectVariableRef="Premium_1" property="PremiumCurrencyUsageName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="10">
+    <map:move>
+      <map:input businessObjectVariableRef="Premium" property="PremiumPercent"/>
+      <map:output businessObjectVariableRef="Premium_1" property="PremiumPercent"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

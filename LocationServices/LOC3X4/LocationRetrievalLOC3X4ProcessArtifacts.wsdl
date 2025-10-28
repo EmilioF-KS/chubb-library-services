@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="LocationRetrievalLOC3X4Process" targetNamespace="http://LocationServices/LOC3X4/LocationRetrievalLOC3X4ProcessArtifacts" xmlns:ns="http://ei/location/us_control_zone_information_retrieval_loc808x1" xmlns:ns0="http://ei/location/us_brush_fire_information_retrieval_loc806x1" xmlns:ns1="http://ei/location/us_ppc_information_retrieval_loc809x1" xmlns:plnk="http://schemas.xmlsoap.org/ws/2004/03/partner-link/" xmlns:tns="http://LocationServices/LOC3X4/LocationRetrievalLOC3X4ProcessArtifacts" xmlns:wsdl0="http://ei/location/location_retrieval_loc3x4b" xmlns:wsdl1="http://ei/location/location_retrieval_loc3x3" xmlns:wsdl2="http://service016.eliasEUZ.chubb.com" xmlns:wsdl3="http://ei/location/elgps007" xmlns:wsdl4="http://ei/location/location_retrieval_loc3x4m" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <plnk:partnerLinkType name="LocationRetrievalLOC3X4BPLT">
+    <plnk:role name="Interface">
+      <plnk:portType name="wsdl0:LocationRetrievalLOC3X4B"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+  <plnk:partnerLinkType name="LocationRetrievalLOC3X3PLT">
+    <plnk:role name="Interface">
+      <plnk:portType name="wsdl1:LocationRetrievalLOC3X3"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+    <plnk:partnerLinkType name="LocationRetrievalLOC3X4MPLT">
+    <plnk:role name="Interface">
+      <plnk:portType name="wsdl4:LocationRetrievalLOC3X4M"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+    <plnk:partnerLinkType name="LocationRetrievalLOC3X4MPLT1">
+    <plnk:role name="Interface">
+      <plnk:portType name="wsdl4:LocationRetrievalLOC3X4M"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+    <plnk:partnerLinkType name="USControlZoneInformationRetrievalLOC808X1PartnerPLT">
+    <plnk:role name="Reference">
+      <plnk:portType name="ns:USControlZoneInformationRetrievalLOC808X1"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+    <plnk:partnerLinkType name="USBrushFireInformationRetrievalLOC806X1PartnerPLT">
+    <plnk:role name="Reference">
+      <plnk:portType name="ns0:USBrushFireInformationRetrievalLOC806X1"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+    <wsdl:import location="../LocationRetrievalLOC3X4B/LocationRetrievalLOC3X4B.wsdl" namespace="http://ei/location/location_retrieval_loc3x4b"/>
+    <wsdl:import location="../LocationRetrievalLOC3X3/LocationRetrievalLOC3X3.wsdl" namespace="http://ei/location/location_retrieval_loc3x3"/>
+    <wsdl:import location="../LocationRetrievalLOC3X4M/LocationRetrievalLOC3X4M.wsdl" namespace="http://ei/location/location_retrieval_loc3x4m"/>
+    <wsdl:import location="../USControlZoneInformationRetrievalLOC808X1/USControlZoneInformationRetrievalLOC808X1.wsdl" namespace="http://ei/location/us_control_zone_information_retrieval_loc808x1"/>
+    <wsdl:import location="../USBrushFireInformationRetrievalLOC806X1/USBrushFireInformationRetrievalLOC806X1.wsdl" namespace="http://ei/location/us_brush_fire_information_retrieval_loc806x1"/>
+</wsdl:definitions>

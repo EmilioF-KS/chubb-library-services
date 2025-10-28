@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http:/ei/corporate/get_business_source_information_reply_crp39x1"
+	xmlns:bons0="http://ei/core/business_source_information">
+	<xsd:import
+		schemaLocation="../Schemas/BusinessSourceInformation.xsd"
+		namespace="http://ei/core/business_source_information">
+	</xsd:import>
+	<xsd:complexType name="GetBusinessSourceInformationReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="BusinessSourceInformation"
+				type="bons0:BusinessSourceInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

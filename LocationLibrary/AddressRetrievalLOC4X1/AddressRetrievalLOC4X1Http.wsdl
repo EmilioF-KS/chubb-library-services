@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/location/address_retrieval_loc4x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/location/address_retrieval_loc4x1_http" name="AddressRetrievalLOC4X1Http" targetNamespace="http://ei/location/address_retrieval_loc4x1_http">
+  <wsdl:import location="AddressRetrievalLOC4X1.wsdl" namespace="http://ei/location/address_retrieval_loc4x1"/>
+  <wsdl:binding name="AddressRetrievalLOC4X1HttpBinding" type="Port_0:AddressRetrievalLOC4X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetAddressList">
+      <soap:operation soapAction="GetAddressList"/>
+      <wsdl:input name="GetAddressListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetAddressListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AddressRetrievalLOC4X1HttpService">
+    <wsdl:port binding="this:AddressRetrievalLOC4X1HttpBinding" name="AddressRetrievalLOC4X1HTTP_AddressRetrievalLOC4X1HttpPort">
+      <soap:address location="http://localhost:9083/LocationServicesWeb/sca/AddressRetrievalLOC4X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

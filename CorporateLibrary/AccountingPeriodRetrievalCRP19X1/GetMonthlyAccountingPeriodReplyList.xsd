@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_montly_accounting_period_reply_list_crp19x1"
+	xmlns:bons0="http://ei/core/accounting_period">
+	<xsd:import schemaLocation="../Schemas/AccountingPeriod.xsd"
+		namespace="http://ei/core/accounting_period">
+	</xsd:import>
+	<xsd:complexType name="GetMonthlyAccountingPeriodReplyList">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="AccountingPeriod"
+				type="bons0:AccountingPeriod" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

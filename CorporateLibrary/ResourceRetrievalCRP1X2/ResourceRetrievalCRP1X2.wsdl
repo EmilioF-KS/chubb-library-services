@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/corporate/cp01p1msgreply" xmlns:bons2="http://ei/corporate/cp01p1msgrequest" xmlns:bons3="http://ei/corporate/cp01p2msgreply" xmlns:bons4="http://ei/corporate/cp01p2msgrequest" xmlns:tns="http://ei/corporate/resource_retrieval_crp1x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ResourceRetrievalCRP1X2" targetNamespace="http://ei/corporate/resource_retrieval_crp1x2">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/resource_retrieval_crp1x2" xmlns:bons1="http://ei/corporate/cp01p1msgreply" xmlns:bons2="http://ei/corporate/cp01p1msgrequest" xmlns:bons3="http://ei/corporate/cp01p2msgreply" xmlns:bons4="http://ei/corporate/cp01p2msgrequest" xmlns:tns="http://ei/corporate/resource_retrieval_crp1x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/corporate/cp01p2msgrequest" schemaLocation="CP01Q2MSGREQUEST.xsd"/>
+            <xsd:import namespace="http://ei/corporate/cp01p2msgreply" schemaLocation="CP01P2MSGREPLY.xsd"/>
+            <xsd:import namespace="http://ei/corporate/cp01p1msgrequest" schemaLocation="CP01Q1MSGREQUEST.xsd"/>
+            <xsd:import namespace="http://ei/corporate/cp01p1msgreply" schemaLocation="CP01P1MSGREPLY.xsd"/>
+      <xsd:element name="GetResourceList1X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CP01Q1MSGREQUEST" nillable="true" type="bons2:CP01Q1MSGREQUEST"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetResourceList1X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CP01P1MSGREPLY" nillable="true" type="bons1:CP01P1MSGREPLY"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetAssignedResourceForPolicy1X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CP01Q2MSGREQUEST" nillable="true" type="bons4:CP01Q2MSGREQUEST"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetAssignedResourceForPolicy1X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CP01P2MSGREPLY" nillable="true" type="bons3:CP01P2MSGREPLY"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetResourceList1X2RequestMsg">
+    <wsdl:part element="tns:GetResourceList1X2" name="GetResourceList1X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetResourceList1X2ResponseMsg">
+    <wsdl:part element="tns:GetResourceList1X2Response" name="GetResourceList1X2Result"/>
+  </wsdl:message>
+    <wsdl:message name="GetAssignedResourceForPolicy1X2RequestMsg">
+    <wsdl:part element="tns:GetAssignedResourceForPolicy1X2" name="GetAssignedResourceForPolicy1X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetAssignedResourceForPolicy1X2ResponseMsg">
+    <wsdl:part element="tns:GetAssignedResourceForPolicy1X2Response" name="GetAssignedResourceForPolicy1X2Result"/>
+  </wsdl:message>
+    <wsdl:portType name="ResourceRetrievalCRP1X2">
+    <wsdl:operation name="GetResourceList1X2">
+      <wsdl:input message="tns:GetResourceList1X2RequestMsg" name="GetResourceList1X2Request"/>
+      <wsdl:output message="tns:GetResourceList1X2ResponseMsg" name="GetResourceList1X2Response"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetAssignedResourceForPolicy1X2">
+      <wsdl:input message="tns:GetAssignedResourceForPolicy1X2RequestMsg" name="GetAssignedResourceForPolicy1X2Request"/>
+      <wsdl:output message="tns:GetAssignedResourceForPolicy1X2ResponseMsg" name="GetAssignedResourceForPolicy1X2Response"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

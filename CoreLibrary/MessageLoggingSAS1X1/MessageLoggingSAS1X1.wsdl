@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons2="http://ei/core/log_message_reply_sas1x1" xmlns:tns="http://ei/core/message_logging_sas1x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="MessageLoggingSAS1X1" targetNamespace="http://ei/core/message_logging_sas1x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons1="http://ei/core/message_logging_information" xmlns:bons3="http://ei/core/message_logging_sas1x1" xmlns:tns="http://ei/core/message_logging" targetNamespace="http://ei/core/message_logging_sas1x1" xmlns:bons2="http://ei/core/log_message_reply_sas1x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/log_message_reply_sas1x1" schemaLocation="LogMessageReply.xsd"/>
+            <xsd:import namespace="http://ei/core/message_logging_information" schemaLocation="../Schemas/MessageLoggingInformation.xsd"/>
+      <xsd:element name="LogMessage">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="MessageLoggingInformation" nillable="true" type="bons1:MessageLoggingInformation"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LogMessageResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="LogMessageReply" nillable="true" type="bons2:LogMessageReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="LogMessageRequestMsg">
+    <wsdl:part element="tns:LogMessage" name="LogMessageParameters"/>
+  </wsdl:message>
+    <wsdl:message name="LogMessageResponseMsg">
+    <wsdl:part element="tns:LogMessageResponse" name="LogMessageResult"/>
+  </wsdl:message>
+    <wsdl:portType name="MessageLoggingSAS1X1">
+    <wsdl:operation name="LogMessage">
+      <wsdl:input message="tns:LogMessageRequestMsg" name="LogMessageRequest"/>
+      <wsdl:output message="tns:LogMessageResponseMsg" name="LogMessageResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

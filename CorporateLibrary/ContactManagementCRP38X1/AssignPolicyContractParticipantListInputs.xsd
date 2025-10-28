@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/crp/assign_policy_contract_participant_list_inputs_crp38x1"
+	xmlns:bons0="http://ei/core/business_contactx4">
+	<xsd:import schemaLocation="../Schemas/BusinessContactX4.xsd"
+		namespace="http://ei/core/business_contactx4">
+	</xsd:import>
+	<xsd:complexType name="AssignPolicyContractParticipantListInputs">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" maxOccurs="unbounded"
+				name="BusinessContact" type="bons0:BusinessContact">
+			</xsd:element>
+			<xsd:element minOccurs="0" maxOccurs="unbounded"
+				name="OfferingNumber" type="xsd:string"><xsd:annotation><xsd:documentation>This element is a unique identifier for each policy or submission in the Client / WIP system.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

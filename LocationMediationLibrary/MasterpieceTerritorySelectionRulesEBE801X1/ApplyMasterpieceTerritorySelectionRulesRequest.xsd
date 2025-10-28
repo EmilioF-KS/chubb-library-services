@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://cpi/business/apply_masterpiece_territory_selection_rules_request_ebe801x1"
+	xmlns:bons1="http://cpi/core/masterpiece_territory"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import
+		schemaLocation="MasterpieceTerritoryInformation.xsd"
+		namespace="http://cpi/core/masterpiece_territory">
+	</xsd:import>
+	<xsd:complexType
+		name="ApplyMasterpieceTerritorySelectionRulesRequest">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="MasterpieceTerritoryInformation"
+				type="bons1:MasterpieceTerritoryInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StateOrProvinceCode"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element is a code for a state, province or territory within a country or nation.
+The E1T00111 Corporate Table contains valid values for this element in the &quot;ST_PROV_C&quot; column. 
+ 				</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CountryCode"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is a code for a country, nation or political state.
+The E1T00101 Corporate Table contains valid values for this element in the &quot;CNTRY_C&quot; column. 
+				</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AsOfDate"
+				type="xsd:date">
+				<xsd:annotation>
+          <xsd:documentation>This element contains the search start date.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+
+
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

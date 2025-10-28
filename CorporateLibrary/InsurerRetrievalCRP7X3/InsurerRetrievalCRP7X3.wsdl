@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="InsurerRetrievalCRP7X3" targetNamespace="http://ei/corporate/insurer_retrieval_crp7x3" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_insurer_request_crp7x3" xmlns:bons3="http://ei/corporate/get_insurer_reply_crp7x3" xmlns:bons4="http://ei/corporate/get_insurer_list_request_crp7x3" xmlns:bons5="http://ei/corporate/get_insurer_list_reply_crp7x3" xmlns:tns="http://ei/corporate/insurer_retrieval_crp7x3" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/insurer_retrieval_crp7x3">
+      <xsd:import namespace="http://ei/corporate/get_insurer_list_reply_crp7x3" schemaLocation="GetInsurerListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_insurer_list_request_crp7x3" schemaLocation="GetInsurerListRequest.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_insurer_reply_crp7x3" schemaLocation="GetInsurerReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_insurer_request_crp7x3" schemaLocation="GetInsurerRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetInsurer">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsurerRequest" nillable="true" type="bons2:GetInsurerRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetInsurerResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsurerReply" nillable="true" type="bons3:GetInsurerReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetInsurerList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsurerListRequest" nillable="true" type="bons4:GetInsurerListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetInsurerListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInsurerListReply" nillable="true" type="bons5:GetInsurerListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetInsurerRequestMsg">
+    <wsdl:part element="tns:GetInsurer" name="GetInsurerParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurerResponseMsg">
+    <wsdl:part element="tns:GetInsurerResponse" name="GetInsurerResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurerListRequestMsg">
+    <wsdl:part element="tns:GetInsurerList" name="GetInsurerListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurerListResponseMsg">
+    <wsdl:part element="tns:GetInsurerListResponse" name="GetInsurerListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurer_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetInsurerList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="InsurerRetrievalCRP7X3">
+    <wsdl:operation name="GetInsurer">
+      <wsdl:input message="tns:GetInsurerRequestMsg" name="GetInsurerRequest"/>
+      <wsdl:output message="tns:GetInsurerResponseMsg" name="GetInsurerResponse"/>
+      <wsdl:fault message="tns:GetInsurer_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetInsurerList">
+      <wsdl:input message="tns:GetInsurerListRequestMsg" name="GetInsurerListRequest"/>
+      <wsdl:output message="tns:GetInsurerListResponseMsg" name="GetInsurerListResponse"/>
+      <wsdl:fault message="tns:GetInsurerList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

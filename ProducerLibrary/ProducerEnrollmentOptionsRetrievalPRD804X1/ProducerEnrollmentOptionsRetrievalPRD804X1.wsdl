@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/producer/get_producer_enrollment_options_reply_prd804x1" xmlns:tns="http://ei/producer/producer_enrollment_options_retrieval_prd804X1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProducerEnrollmentOptionsRetrievalPRD804X1" targetNamespace="http://ei/producer/producer_enrollment_options_retrieval_prd804X1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/producer/get_producer_enrollment_options_request_prd804x1" targetNamespace="http://ei/producer/producer_enrollment_options_retrieval_prd804X1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/producer/get_producer_enrollment_options_reply_prd804x1" xmlns:tns="http://ei/producer/producer_enrollment_options_retrieval_prd804X1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_producer_enrollment_options_request_prd804x1" schemaLocation="../ProducerEnrollmentRetrievalPRD804X1/GetProducerEnrollmentOptionsRequest.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_producer_enrollment_options_reply_prd804x1" schemaLocation="../ProducerEnrollmentRetrievalPRD804X1/GetProducerEnrollmentOptionsReply.xsd"/>
+      <xsd:element name="GetProducerEnrollmentOptions">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerEnrollmentOptionsRequest" nillable="true" type="bons0:GetProducerEnrollmentOptionsRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerEnrollmentOptionsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerEnrollmentOptionsReply" nillable="true" type="bons2:GetProducerEnrollmentOptionsReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerEnrollmentOptionsRequestMsg">
+    <wsdl:part element="tns:GetProducerEnrollmentOptions" name="GetProducerEnrollmentOptionsParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerEnrollmentOptionsResponseMsg">
+    <wsdl:part element="tns:GetProducerEnrollmentOptionsResponse" name="GetProducerEnrollmentOptionsResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerEnrollmentOptions_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerEnrollmentOptionsRetrievalPRD804X1">
+    <wsdl:operation name="GetProducerEnrollmentOptions">
+      <wsdl:input message="tns:GetProducerEnrollmentOptionsRequestMsg" name="GetProducerEnrollmentOptionsRequest"/>
+      <wsdl:output message="tns:GetProducerEnrollmentOptionsResponseMsg" name="GetProducerEnrollmentOptionsResponse"/>
+            <wsdl:fault message="tns:GetProducerEnrollmentOptions_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

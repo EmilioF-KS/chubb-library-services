@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons0="http://ei/corporate/currency_retrieval_crp8x1" xmlns:bons2="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/currency_retrieval_crp8x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="CurrencyRetrievalCRP8X1" targetNamespace="http://ei/corporate/currency_retrieval_crp8x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons1="http://ei/corporate/get_currency_list_reply_crp8x1" xmlns:tns="http://ei/corporate/currency_list_retrieval" targetNamespace="http://ei/corporate/currency_retrieval_crp8x1" xmlns:bons0="http://ei/corporate/currency_retrieval_crp8x1" xmlns:bons2="http://ei/core/simplefault" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_currency_list_reply_crp8x1" schemaLocation="GetCurrencyListReply.xsd"/>
+            <xsd:element name="GetCurrencyList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCurrencyListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCurrencyListReply" nillable="true" type="bons1:GetCurrencyListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault_element" nillable="true" type="bons2:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetCurrencyListRequestMsg">
+    <wsdl:part element="bons0:GetCurrencyList" name="GetCurrencyListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCurrencyListResponseMsg">
+    <wsdl:part element="bons0:GetCurrencyListResponse" name="GetCurrencyListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCurrencyList_SimpleFaultReplyMsg">
+    <wsdl:part element="bons0:SimpleFault_element" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="CurrencyRetrievalCRP8X1">
+    <wsdl:operation name="GetCurrencyList">
+      <wsdl:input message="bons0:GetCurrencyListRequestMsg" name="GetCurrencyListRequest"/>
+      <wsdl:output message="bons0:GetCurrencyListResponseMsg" name="GetCurrencyListResponse"/>
+            <wsdl:fault message="bons0:GetCurrencyList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

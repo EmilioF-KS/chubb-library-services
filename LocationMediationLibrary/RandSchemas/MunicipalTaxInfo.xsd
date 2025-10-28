@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" elementFormDefault="qualified">
+
+    <complexType name="MunicipalTaxInfo">
+    	<sequence>
+    		<element name="changeEffectiveDate" type="date"></element>
+    		<element name="fireTaxRateA" type="decimal"></element>
+    		<element name="casualtyTaxRateA" type="decimal"></element>
+    		<element name="autoTaxRateA" type="decimal"></element>
+    		<element name="inlandMarineTaxRateA" type="decimal"></element>
+    		<element name="healthTaxRateA" type="decimal"></element>
+    		<element name="otherRiskTaxRateA" type="decimal"></element>
+    		<element name="fireTaxRate" type="decimal"></element>
+    		<element name="casualtyTaxRate" type="decimal"></element>
+    		<element name="autoTaxRate" type="decimal"></element>
+    		<element name="inlandMarineTaxRate" type="decimal"></element>
+    		<element name="healthTaxRate" type="decimal"></element>
+    		<element name="otherRiskTaxRate" type="decimal"></element>
+    		<element name="taxIdentityCode" type="string"></element>
+    	</sequence> 
+    </complexType>
+</schema>

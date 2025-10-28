@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/location/get_au_flood_information_request_loc805x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:complexType name="GetAUFloodInformationRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="Latitude"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="Longitude"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ISOCountryCode"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="GeoCodingStatusCode"
+				type="xsd:string">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

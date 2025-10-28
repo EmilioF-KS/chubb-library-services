@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_cancellation_reason_list_request_crp13x1">
+	<xsd:complexType name="GetCancellationReasonListRequest">
+		<xsd:annotation></xsd:annotation>
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="AsOfDate"
+				type="xsd:date"><xsd:annotation><xsd:documentation>This element contains the search start date.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="CancellationReasonFilterName" type="xsd:string"
+				maxOccurs="unbounded"><xsd:annotation><xsd:documentation>This element contains the name of a valid filter for the Cancellation Reason service.
+Valid options for this element are 'Decline', 'QuoteRejected', 'Cancel', 'NonRenewed', 'XProspect',  'ProposalDead', 'ContractRejected', 'Booking', and 'AutoBooking'</xsd:documentation></xsd:annotation>
+			</xsd:element>		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:Location="http://ei/location/locationx3" xmlns:LocationSubmap="http://LocationServices/LOC3X4" xmlns:Location_1="http://ei/location/locationx2" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>LocationSubmap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="Location_1:Location" name="Location"/>
+  <map:outputBusinessObjectVariable businessObjectRef="Location:Location" name="Location_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="Location" property="RatingTerritory"/>
+      <map:output businessObjectVariableRef="Location_1" property="RatingTerritory"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:submap submapName="LocationSubmap:LocationInformationSubmap">
+      <map:input businessObjectVariableRef="Location" property="LocationInformation" variableName="LocationInformation"/>
+      <map:output businessObjectVariableRef="Location_1" property="LocationInformation" variableName="LocationInformation_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:submap submapName="LocationSubmap:StandardizedAddressSubmap">
+      <map:input businessObjectVariableRef="Location" property="StandardizedAddress" variableName="StandardizedAddress"/>
+      <map:output businessObjectVariableRef="Location_1" property="StandardizedAddress" variableName="StandardizedAddress_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:submap submapName="LocationSubmap:TaxingJurisdictionSubmap">
+      <map:input businessObjectVariableRef="Location" property="TaxingJurisdiction" variableName="TaxingJurisdiction"/>
+      <map:output businessObjectVariableRef="Location_1" property="TaxingJurisdiction" variableName="TaxingJurisdiction_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="Location" property="HazardousArea"/>
+      <map:output businessObjectVariableRef="Location_1" property="HazardousArea"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="Location" property="ReferralZone"/>
+      <map:output businessObjectVariableRef="Location_1" property="ReferralZone"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

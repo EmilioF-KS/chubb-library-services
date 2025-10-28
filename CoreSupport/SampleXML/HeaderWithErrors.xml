@@ -1,0 +1,33 @@
+<commercialCustomerSearchV1:NameSearchByAllPrimaryNamesResponse xmlns:commercialCustomerSearchV1="http://www.chubb.com/ei/crm/commercial_customer_search_v1" xmlns:headerV1="http://www.chubb.com/ei/message/header_v1">
+  <headerV1:Header>
+    <headerV1:MessageStatus>
+      <headerV1:Errors>
+        <headerV1:Error>
+          <headerV1:ErrorCode>0000000001</headerV1:ErrorCode>
+          <headerV1:ErrorDescription>ESB communication error</headerV1:ErrorDescription>
+          <headerV1:ErrorSeverityLevel>E</headerV1:ErrorSeverityLevel>
+          <headerV1:ErrorSourceIdentifier>CommercialCustomerSearch.NameSearchByAllPrimaryNames</headerV1:ErrorSourceIdentifier>
+        </headerV1:Error>
+        <headerV1:Error>
+          <headerV1:ErrorCode>EI02</headerV1:ErrorCode>
+          <headerV1:ErrorDescription>Data error ABC</headerV1:ErrorDescription>
+          <headerV1:ErrorSeverityLevel>E</headerV1:ErrorSeverityLevel>
+          <headerV1:ErrorSourceIdentifier>CommercialCustomerSearch.NameSearchByAllPrimaryNames</headerV1:ErrorSourceIdentifier>
+        </headerV1:Error>
+        <headerV1:Error>
+          <headerV1:ErrorCode>EI03</headerV1:ErrorCode>
+          <headerV1:ErrorDescription>Appliation warning message</headerV1:ErrorDescription>
+          <headerV1:ErrorSeverityLevel>W</headerV1:ErrorSeverityLevel>
+          <headerV1:ErrorSourceIdentifier>CommercialCustomerSearch.NameSearchByAllPrimaryNames</headerV1:ErrorSourceIdentifier>
+        </headerV1:Error>
+      </headerV1:Errors>
+      <headerV1:StatusCode>E</headerV1:StatusCode>
+    </headerV1:MessageStatus>
+    <headerV1:MessageSecurity>
+      <headerV1:UserToken>
+        <headerV1:UserId>NPGM019</headerV1:UserId>
+        <headerV1:SystemId>04</headerV1:SystemId>
+      </headerV1:UserToken>
+    </headerV1:MessageSecurity>
+  </headerV1:Header>
+</commercialCustomerSearchV1:NameSearchByAllPrimaryNamesResponse>

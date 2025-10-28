@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?><schema xmlns="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ei/location/elgps020_reply" xmlns:td="http://www.ibm.com/cam/2005/typedescriptor" xmlns:xsd1="http://ei/location/elgps020_reply">
+  <complexType name="ELGPS020Reply">
+    <annotation>
+      <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+        <td:typeDescriptorCT>
+          <td:aggregateInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2271" offset="0" size="2271">
+            <td:platformInfo defaultAddressSize="mode32" defaultBigEndian="true" defaultCodepage="ISO-8859-1" defaultExternalDecimalSign="ascii" defaultFloatType="ieeeNonExtended" language="COBOL"/>
+          </td:aggregateInstanceTD>
+        </td:typeDescriptorCT>
+      </appinfo>
+    </annotation>
+    <sequence>
+      <element name="ELGPS020_TRANS">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="9" offset="0" size="9">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="9"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="9"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ELGPS020_ERR_IND">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="1" offset="9" size="1">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="1"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ELGPS020_MSG">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="80" offset="10" size="80">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="80"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="80"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ELGPS020_MATCH_TYPE">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="1" offset="90" size="1">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="1"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <choice>
+        <element name="ELGPS020_MATCH_TYPE_DATA">
+          <annotation>
+            <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+              <td:typeDescriptorElement>
+                <td:initialValue kind="SPACE"/>
+                <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2180" offset="91" size="2180">
+                  <td:sharedType>
+                    <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="2180"/>
+                  </td:sharedType>
+                </td:simpleInstanceTD>
+              </td:typeDescriptorElement>
+            </appinfo>
+          </annotation>
+          <simpleType>
+            <restriction base="string">
+              <maxLength value="2180"/>
+            </restriction>
+          </simpleType>
+        </element>
+        <sequence>
+          <element name="ELGPS020_PPC_CODE_A">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="8" offset="91" size="8">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="8"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="8"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_PPC_CODE_A_CONV">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="4" offset="99" size="4">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="4"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="4"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_PPC_CODE_A_FILLER">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="4" offset="103" size="4">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="4"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="4"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_FIRE_DISTRICT_NA">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="30" offset="107" size="30">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="30"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="30"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_SUBRBN_DIST_IND">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="1" offset="137" size="1">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="1"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="1"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_MS_SUBRBN_CLASS9_IND">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="1" offset="138" size="1">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="1"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="1"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_MS_CERT_FD_CREDIT_IND">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="1" offset="139" size="1">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="1"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="1"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_NC_FD_CERT_IND">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="1" offset="140" size="1">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="1"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="1"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_ND_FD_NUMBER">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="4" offset="141" size="4">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="4"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="4"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_NJ_FIRE_RELIEF_CODE">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="3" offset="145" size="3">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="3"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="3"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element name="ELGPS020_ADDRESS_REPLY_FILLER">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2123" offset="148" size="2123">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="2123"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="2123"/>
+              </restriction>
+            </simpleType>
+          </element>
+        </sequence>
+        <sequence>
+          <element name="ELGPS020_REC_COUNT">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2" offset="91" size="2">
+                    <td:sharedType>
+                      <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="2"/>
+                    </td:sharedType>
+                  </td:simpleInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+            <simpleType>
+              <restriction base="string">
+                <maxLength value="2"/>
+              </restriction>
+            </simpleType>
+          </element>
+          <element maxOccurs="99" minOccurs="99" name="ELGPS020_ZIP_REPLY_INFO" type="xsd1:ELGPS020_ZIP_REPLY_INFO">
+            <annotation>
+              <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+                <td:typeDescriptorElement>
+                  <td:aggregateInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2178" offset="93" size="2178">
+                    <td:arrayDescr alignmentKind="byte" lowerBound="99" stride="22" strideInBit="false" upperBound="99"/>
+                  </td:aggregateInstanceTD>
+                </td:typeDescriptorElement>
+              </appinfo>
+            </annotation>
+          </element>
+        </sequence>
+      </choice>
+    </sequence>
+  </complexType>
+  <complexType name="ELGPS020_ZIP_REPLY_INFO">
+    <sequence>
+      <element name="ELGPS020_PPC_CODE_Z">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="8" offset="93" size="8">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="8"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ELGPS020_PPC_CODE_Z_CONV">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="4" offset="101" size="4">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="4"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="4"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ELGPS020_PPC_CODE_Z_FILLER">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="4" offset="105" size="4">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="4"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="4"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ELGPS020_PERCENT">
+        <annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="6" offset="109" size="6">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" characterSize="1" lengthEncoding="fixedLength" paddingCharacter=" " prefixLength="0" width="6"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="6"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <annotation>
+    <appinfo source="commonj.connector.asi">
+      <asi:annotationSet xmlns:asi="commonj.connector.asi" asiNSURI="http://www.ibm.com/cam/2005/typedescriptor" asiSchemaLocation="TypeDescriptor.xsd"/>
+    </appinfo>
+  </annotation>
+</schema>

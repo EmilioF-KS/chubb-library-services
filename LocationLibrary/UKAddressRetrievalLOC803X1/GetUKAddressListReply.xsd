@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/location/get_uk_address_list_reply_loc803x1"
+	xmlns:bons0="http://ei/location/standardized_addressx2"
+	xmlns:bons1="http://ei/core/status_informationx1">
+	<xsd:import schemaLocation="../Schemas/StatusInformationX1.xsd"
+		namespace="http://ei/core/status_informationx1">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/StandardizedAddressX2.xsd"
+		namespace="http://ei/location/standardized_addressx2">
+	</xsd:import>
+	<xsd:complexType name="GetUKAddressListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="StandardizedAddress"
+				type="bons0:StandardizedAddress" maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons1:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

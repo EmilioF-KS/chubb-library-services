@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/get_role_list_reply_crp20x1m"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/core/get_access_role_information">
+	<xsd:import schemaLocation="../Schemas/GetAccessRoleInformation.xsd"
+		namespace="http://ei/core/get_access_role_information">
+	</xsd:import>
+	<xsd:complexType name="GetRoleListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="GetAccessRoleInformation"
+				type="bons0:GetAccessRoleInformation" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

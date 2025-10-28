@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="SourceSystemRetrievalCRP18X2" targetNamespace="http://ei/corporate/source_system_retrieval_crp18x2" xmlns:bons1="http://ei/corporate/get_source_system_list_request_crp18x1" xmlns:bons2="http://ei/corporate/get_source_system_list_reply_crp18x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_source_system_request_crp18x1" xmlns:bons5="http://ei/corporate/get_source_system_reply_crp18x1" xmlns:bons6="http://ei/corporate/get_source_system_list_request_crp18x2" xmlns:bons7="http://ei/corporate/get_source_system_list_reply_crp18x2" xmlns:bons8="http://ei/corporate/get_source_system_request_crp18x2" xmlns:bons9="http://ei/corporate/get_source_system_reply_crp18x2" xmlns:tns="http://ei/corporate/source_system_retrieval_crp18x2" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/source_system_retrieval_crp18x2" xmlns:bons12="http://ei/core/simplefault">
+      <xsd:import namespace="http://ei/corporate/get_source_system_reply_crp18x2" schemaLocation="GetSourceSystemReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_source_system_request_crp18x2" schemaLocation="GetSourceSystemRequest.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_source_system_list_reply_crp18x2" schemaLocation="GetSourceSystemListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_source_system_list_request_crp18x2" schemaLocation="GetSourceSystemListRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetSourceSystemList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSourceSystemListRequest" nillable="true" type="bons6:GetSourceSystemListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetSourceSystemListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSourceSystemListReply" nillable="true" type="bons7:GetSourceSystemListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetSourceSystem">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSourceSystemRequest" nillable="true" type="bons8:GetSourceSystemRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetSourceSystemResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSourceSystemReply" nillable="true" type="bons9:GetSourceSystemReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons12:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetSourceSystemListRequestMsg">
+    <wsdl:part element="tns:GetSourceSystemList" name="GetSourceSystemListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetSourceSystemListResponseMsg">
+    <wsdl:part element="tns:GetSourceSystemListResponse" name="GetSourceSystemListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetSourceSystemList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetSourceSystemRequestMsg">
+    <wsdl:part element="tns:GetSourceSystem" name="GetSourceSystemParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetSourceSystemResponseMsg">
+    <wsdl:part element="tns:GetSourceSystemResponse" name="GetSourceSystemResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetSourceSystem_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="SourceSystemRetrievalCRP18X2">
+    <wsdl:operation name="GetSourceSystemList">
+      <wsdl:input message="tns:GetSourceSystemListRequestMsg" name="GetSourceSystemListRequest"/>
+      <wsdl:output message="tns:GetSourceSystemListResponseMsg" name="GetSourceSystemListResponse"/>
+      <wsdl:fault message="tns:GetSourceSystemList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetSourceSystem">
+      <wsdl:input message="tns:GetSourceSystemRequestMsg" name="GetSourceSystemRequest"/>
+      <wsdl:output message="tns:GetSourceSystemResponseMsg" name="GetSourceSystemResponse"/>
+      <wsdl:fault message="tns:GetSourceSystem_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

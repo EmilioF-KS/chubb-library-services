@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:component xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mfc="http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0" xmlns:ns1="http://ei/location/location_retrieval_loc3x4m" xmlns:ns2="http://service016.eliasEUZ.chubb.com" xmlns:ns3="http://ei/core/endpoint_retrieval_sas809x1" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="HomeReferralMediation" name="HomeReferralMediation">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" portType="ns1:LocationRetrievalLOC3X4M">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="true"/>
+    </interface>
+  </interfaces>
+  <references>
+    <reference name="Elgps016WebPartner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns2:Elgps016Web"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability"/>
+      <wire target="ELGPS016WebPartner"/>
+    </reference>
+    <reference name="EndpointRetrievalSAS809X1Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns3:EndpointRetrievalSAS809X1"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability"/>
+      <wire target="EndpointRetrievalSAS809X1Partner"/>
+    </reference>
+  </references>
+  <implementation xsi:type="mfc:MediationFlowImplementation" mfcFile="LOC3X4/HomeReferralMediation.mfc">
+    <scdl:implementationQualifier xsi:type="scdl:Transaction" value="global"/>
+  </implementation>
+</scdl:component>

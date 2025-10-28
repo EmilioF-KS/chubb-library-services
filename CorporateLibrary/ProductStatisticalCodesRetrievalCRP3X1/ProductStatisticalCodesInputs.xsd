@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/product_statistical_codes_inputs_crp3x1">
+	<xsd:complexType name="ProductStatisticalCodesInputs">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="InsurerNumber"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element specifies the code for an indivdual company that issues policies within The Chubb Insurance Group (also known as Writing Company Code). 
+The E1T00011 Corporate Table contains valid values for this element in the &quot;WTE_CO_C&quot; column. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="InsurerProductCode"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element identifies a product that the Chubb offers to its Insureds/Customers.
+Values for this element are available in the Product Catalog.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="InceptionDate"
+				type="xsd:date">
+				<xsd:annotation><xsd:documentation>This element specifies the inception date of a policy term. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CoverageTypeCode"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element is a code for a type of coverage provided on the policy. 
+Generally used as an internal key and is the basis for generating &quot;coverage&quot; identification 
+data values required for downstream data feeds. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StateOrProvinceCode"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element is a code for a state, province or territory within a country or nation.
+The E1T00111 Corporate Table contains valid values for this element in the &quot;ST_PROV_C&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CountryCode"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is a code for a country, nation or political state.
+The E1T00101 Corporate Table contains valid values for this element in the &quot;CNTRY_C&quot; column. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="ParticipatingBusinessIndicator" type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element specifies if a policy includes coverages on which a policyholder dividend may be paid.
+The valid options for this element are 'Y' or 'N'.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="PremiumReportingCoverageSourceSystemId" type="xsd:string">
+				<xsd:annotation><xsd:documentation>This symbol uniquely identifies a coverage type within a product.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="ClaimsMadeStatisticalReportingCode" type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains a code identifying the claim basis for a coverage.
+Valid options for this element are:  
+GLCLMB – Claims made basic coverage without a tail
+GLCLMT – Claims made with tail coverage
+GLOCC – Occurrence based claims 
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="CSPGeneralLiabilityLimitIdCode" type="xsd:string">
+				<xsd:annotation><xsd:documentation>This symbol identifies the Bodily Injury/Physical Damage limit of liability combinations of a coml general liability policy following the ISO Commercial Statistical Plan coding. 
+Valid options for this element are: '1'-Single Lmt/Single Prem, '3'-Split Lmt/Separate Prem.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:component xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mfc="http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0" xmlns:ns1="http://ei/location/address_standardization_loc2x3m" xmlns:ns2="http://www.informatica.com/" xmlns:ns3="http://ei/core/endpoint_retrieval_sas809x1" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="AddressStandardizationLOC2X3MMediation" name="AddressStandardizationLOC2X3MMediation">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:AddressStandardizationLOC2X3M">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="true"/>
+    </interface>
+  </interfaces>
+  <references>
+    <reference name="wsAddressValidationPortPartner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns2:wsAddressValidationPort"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <wire target="wsAddressValidationPartner"/>
+    </reference>
+    <reference name="EndpointRetrievalSAS809X1Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns3:EndpointRetrievalSAS809X1"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <wire target="EndpointRetrievalSAS809X1Partner"/>
+    </reference>
+  </references>
+  <implementation xsi:type="mfc:MediationFlowImplementation" mfcFile="LOC2X3/AddressStandardizationLOC2X3MMediation.mfc">
+    <scdl:implementationQualifier xsi:type="scdl:Transaction" value="global"/>
+  </implementation>
+</scdl:component>

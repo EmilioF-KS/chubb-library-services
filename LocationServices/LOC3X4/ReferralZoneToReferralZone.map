@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:ReferralZone="http://ei/core/referral_zone" xmlns:ReferralZoneToReferralZone="http://LocationServices/LOC3X4" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>ReferralZoneToReferralZone</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="ReferralZone:ReferralZone" name="ReferralZone"/>
+  <map:outputBusinessObjectVariable businessObjectRef="ReferralZone:ReferralZone" name="ReferralZone_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="ReferralZone" property="ReferralZoneIndicator"/>
+      <map:output businessObjectVariableRef="ReferralZone_1" property="ReferralZoneIndicator"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="ReferralZone" property="ReferralZoneTypeAbbrevation"/>
+      <map:output businessObjectVariableRef="ReferralZone_1" property="ReferralZoneTypeAbbrevation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="ReferralZone" property="ReferralZoneTypeName"/>
+      <map:output businessObjectVariableRef="ReferralZone_1" property="ReferralZoneTypeName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="ReferralZone" property="ReferralZoneName"/>
+      <map:output businessObjectVariableRef="ReferralZone_1" property="ReferralZoneName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="ReferralZone" property="ReferralZoneCode"/>
+      <map:output businessObjectVariableRef="ReferralZone_1" property="ReferralZoneCode"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

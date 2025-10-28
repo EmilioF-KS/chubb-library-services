@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://service202.eliasEUZ.chubb.com" xmlns:impl="http://service202.eliasEUZ.chubb.com" xmlns:intf="http://service202.eliasEUZ.chubb.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsi="http://ws-i.org/profiles/basic/1.1/xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+ <wsdl:types>
+  <schema targetNamespace="http://service202.eliasEUZ.chubb.com" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <complexType name="Elgps202Request">
+    <sequence>
+     <element name="building_name" nillable="true" type="xsd:string"/>
+     <element name="house_num" nillable="true" type="xsd:string"/>
+     <element name="street_name" nillable="true" type="xsd:string"/>
+     <element name="city_name" nillable="true" type="xsd:string"/>
+     <element name="country_abbr" nillable="true" type="xsd:string"/>
+     <element name="postal_code" nillable="true" type="xsd:string"/>
+     <element name="match" nillable="true" type="xsd:string"/>
+     <element name="address_flag" nillable="true" type="xsd:string"/>
+     <element name="state_name" nillable="true" type="xsd:string"/>
+     <element name="state_code" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+   <element name="getGeocodeResponse">
+    <complexType>
+     <sequence>
+      <element name="getGeocodeReturn" nillable="true" type="impl:Elgps202Reply"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getGeocode">
+    <complexType>
+     <sequence>
+      <element name="req" nillable="true" type="impl:Elgps202Request"/>
+     </sequence>
+    </complexType>
+   </element>
+   <complexType name="Elgps202Reply">
+    <sequence>
+     <element name="tran_code" nillable="true" type="xsd:string"/>
+     <element name="error_flag" nillable="true" type="xsd:string"/>
+     <element name="msg" nillable="true" type="xsd:string"/>
+     <element name="city_code" nillable="true" type="xsd:string"/>
+     <element name="city_name" nillable="true" type="xsd:string"/>
+     <element name="alley" nillable="true" type="xsd:string"/>
+     <element name="block" nillable="true" type="xsd:string"/>
+     <element name="block_group" nillable="true" type="xsd:string"/>
+     <element name="user_geo" nillable="true" type="xsd:string"/>
+     <element name="building_id" nillable="true" type="xsd:string"/>
+     <element name="other_zone" nillable="true" type="xsd:string"/>
+     <element name="subCresta_code" nillable="true" type="xsd:string"/>
+     <element name="geo_buffer" nillable="true" type="xsd:string"/>
+     <element name="country_name" nillable="true" type="xsd:string"/>
+     <element name="country_desc" nillable="true" type="xsd:string"/>
+     <element name="county_code" nillable="true" type="xsd:string"/>
+     <element name="county_name" nillable="true" type="xsd:string"/>
+     <element name="cresta_code" nillable="true" type="xsd:string"/>
+     <element name="data_source" nillable="true" type="xsd:string"/>
+     <element name="district_code" nillable="true" type="xsd:string"/>
+     <element name="district_name" nillable="true" type="xsd:string"/>
+     <element name="geolocation_code" nillable="true" type="xsd:string"/>
+     <element name="latitude" nillable="true" type="xsd:string"/>
+     <element name="longitude" nillable="true" type="xsd:string"/>
+     <element name="location_code" nillable="true" type="xsd:string"/>
+     <element name="match_level" nillable="true" type="xsd:string"/>
+     <element name="postal_code" nillable="true" type="xsd:string"/>
+     <element name="state_code" nillable="true" type="xsd:string"/>
+     <element name="state_name" nillable="true" type="xsd:string"/>
+     <element name="street_name" nillable="true" type="xsd:string"/>
+     <element name="street_num" nillable="true" type="xsd:string"/>
+     <element name="street_address" nillable="true" type="xsd:string"/>
+     <element name="buffer_distance" nillable="true" type="xsd:string"/>
+     <element name="geomatch_code" nillable="true" type="xsd:string"/>
+     <element name="data_available" nillable="true" type="xsd:string"/>
+     <element name="geo_total" nillable="true" type="xsd:string"/>
+     <element name="building_name" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+  </schema>
+ </wsdl:types>
+
+   <wsdl:message name="getGeocodeRequest">
+     <wsdl:part element="intf:getGeocode" name="parameters"/>
+
+  </wsdl:message>
+
+   <wsdl:message name="getGeocodeResponse">
+     <wsdl:part element="intf:getGeocodeResponse" name="parameters"/>
+
+  </wsdl:message>
+
+   <wsdl:portType name="Elgps202Web">
+     <wsdl:operation name="getGeocode">
+       <wsdl:input message="intf:getGeocodeRequest" name="getGeocodeRequest"/>
+
+       <wsdl:output message="intf:getGeocodeResponse" name="getGeocodeResponse"/>
+
+    </wsdl:operation>
+
+  </wsdl:portType>
+
+   <wsdl:binding name="Elgps202WebSoapBinding" type="intf:Elgps202Web">
+     <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+     <wsdl:operation name="getGeocode">
+       <wsdlsoap:operation soapAction="getGeocode"/>
+
+       <wsdl:input name="getGeocodeRequest">
+         <wsdlsoap:body use="literal"/>
+
+      </wsdl:input>
+
+       <wsdl:output name="getGeocodeResponse">
+         <wsdlsoap:body use="literal"/>
+
+      </wsdl:output>
+
+    </wsdl:operation>
+
+  </wsdl:binding>
+
+   <wsdl:service name="Elgps202WebService">
+     <wsdl:port binding="intf:Elgps202WebSoapBinding" name="Elgps202Web">
+       <wsdlsoap:address location="http://localhost:9080/EliasEUZ/services/Elgps202Web"/>
+
+    </wsdl:port>
+
+  </wsdl:service>
+
+</wsdl:definitions>

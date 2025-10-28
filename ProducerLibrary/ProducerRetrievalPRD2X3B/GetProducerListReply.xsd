@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/get_producer_list_reply_prd2x3b"
+	xmlns:bons0="http://ei/producer/get_producer_list_outputs_prd2x3b">
+	<xsd:import schemaLocation="GetProducerListOutputs.xsd"
+		namespace="http://ei/producer/get_producer_list_outputs_prd2x3b">
+	</xsd:import>
+	<xsd:complexType name="GetProducerListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="GetProducerListOutputs"
+				type="bons0:GetProducerListOutputs" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

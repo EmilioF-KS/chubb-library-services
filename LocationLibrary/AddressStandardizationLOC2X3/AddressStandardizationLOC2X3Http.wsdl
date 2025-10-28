@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="AddressStandardizationLOC2X3Http" targetNamespace="http://ei/location/address_standardization_loc2x3_http" xmlns:Port_0="http://ei/location/address_standardization_loc2x3" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/location/address_standardization_loc2x3_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="AddressStandardizationLOC2X3.wsdl" namespace="http://ei/location/address_standardization_loc2x3"/>
+  <wsdl:binding name="AddressStandardizationLOC2X3HttpBinding" type="Port_0:AddressStandardizationLOC2X3">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="StandardizeAddressList">
+      <soap:operation soapAction="StandardizeAddressList"/>
+      <wsdl:input name="StandardizeAddressListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="StandardizeAddressListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AddressStandardizationLOC2X3HttpService">
+    <wsdl:port binding="this:AddressStandardizationLOC2X3HttpBinding" name="AddressStandardizationLOC2X3HTTP_AddressStandardizationLOC2X3HttpPort">
+      <soap:address location="http://EIADDRESSSTDLOC2X3-ut/LocationServicesWeb/sca/AddressStandardizationLOC2X3Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

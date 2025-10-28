@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1_http" name="CurrencyExchangeRateRetrievalCRP12X1Http" targetNamespace="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1_http">
+  <wsdl:import location="CurrencyExchangeRateRetrievalCRP12X1.wsdl" namespace="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1"/>
+  <wsdl:binding name="CurrencyExchangeRateRetrievalCRP12X1HttpBinding" type="Port_0:CurrencyExchangeRateRetrievalCRP12X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetMostRecentCurrencyExchangeRate">
+      <soap:operation soapAction="GetMostRecentCurrencyExchangeRate"/>
+      <wsdl:input name="GetMostRecentCurrencyExchangeRateRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetMostRecentCurrencyExchangeRateResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrencyExchangeRate">
+      <soap:operation soapAction="GetCurrencyExchangeRate"/>
+      <wsdl:input name="GetCurrencyExchangeRateRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetCurrencyExchangeRateResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    </wsdl:binding>
+  <wsdl:service name="CurrencyExchangeRateRetrievalCRP12X1HttpService">
+    <wsdl:port binding="this:CurrencyExchangeRateRetrievalCRP12X1HttpBinding" name="CurrencyExchangeRateRetrievalCRP12X1Http_CurrencyExchangeRateRetrievalCRP12X1HttpPort">
+      <soap:address location="http://localhost:9083/Corporate3ServicesWeb/sca/CurrencyExchangeRateRetrievalCRP12X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

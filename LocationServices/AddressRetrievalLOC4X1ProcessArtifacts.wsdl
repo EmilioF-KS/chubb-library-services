@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="AddressRetrievalLOC4X1B" targetNamespace="http://Location3Module/AddressRetrievalLOC4X1BArtifacts" xmlns:plnk="http://schemas.xmlsoap.org/ws/2004/03/partner-link/" xmlns:tns="http://Location3Module/AddressRetrievalLOC4X1BArtifacts" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdl0="http://ei/location/address_retrieval_loc4x1b" xmlns:wsdl1="http://ei/location/uk_address_retrieval_loc803x1">
+  <plnk:partnerLinkType name="AddressRetrievalLOC4X1BPLT">
+    <plnk:role name="Interface">
+      <plnk:portType name="wsdl0:AddressRetrievalLOC4X1B"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+  <plnk:partnerLinkType name="UKAddressRetrievalLOC803X1PLT">
+    <plnk:role name="Interface">
+      <plnk:portType name="wsdl1:UKAddressRetrievalLOC803X1"/>
+    </plnk:role>
+  </plnk:partnerLinkType>
+    <wsdl:import location="AddressRetrievalLOC4X1B/AddressRetrievalLOC4X1B.wsdl" namespace="http://ei/location/address_retrieval_loc4x1b"/>
+    <wsdl:import location="UKAddressRetrievalLOC803X1/UKAddressRetrievalLOC803X1.wsdl" namespace="http://ei/location/uk_address_retrieval_loc803x1"/>
+</wsdl:definitions>

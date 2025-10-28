@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:bons1="http://ei/core/store_label_info_sas803x1" targetNamespace="http://ei/core/store_message_request_sas803x1">
+    <xsd:import namespace="http://ei/core/store_label_info_sas803x1" schemaLocation="StorageLabelInfo.xsd"/>
+	<xsd:complexType name="StoreMessageRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="StorageLabelInfo" type="bons1:StorageLabelInfo">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BusinessObject" type="xsd:anyType">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

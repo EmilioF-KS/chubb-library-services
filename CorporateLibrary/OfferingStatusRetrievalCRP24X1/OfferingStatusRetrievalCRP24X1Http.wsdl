@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="OfferingStatusRetrievalCRP24X1Http" targetNamespace="http://ei/corporate/offering_status_retrieval_crp24x1_http" xmlns:bons0="http://ei/corporate/offering_status_retrieval_crp24x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:this="http://ei/corporate/offering_status_retrieval_crp24x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="OfferingStatusRetrievalCRP24X1.wsdl" namespace="http://ei/corporate/offering_status_retrieval_crp24x1"/>
+    <wsdl:binding name="OfferingStatusRetrievalCRP24X1HttpBinding" type="bons0:OfferingStatusRetrievalCRP24X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetOfferingStatus">
+      <soap:operation soapAction="GetOfferingStatus"/>
+      <wsdl:input name="GetOfferingStatusRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetOfferingStatusResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetOfferingStatusList">
+      <soap:operation soapAction="GetOfferingStatusList"/>
+      <wsdl:input name="GetOfferingStatusListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetOfferingStatusListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="OfferingStatusRetrievalCRP24X1HttpService">
+    <wsdl:port binding="this:OfferingStatusRetrievalCRP24X1HttpBinding" name="OfferingStatusRetrievalCRP24X1HTTP_OfferingStatusRetrievalCRP24X1HttpPort">
+      <soap:address location="http://EIOFFRGSTATRETVLCRP24X1-ut/Corporate2ServicesWeb/sca/OfferingStatusRetrievalCRP24X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/producer_group_membership_information"
+	version="1.1">
+
+	<!--
+		Version 1.1-LD-7/26/2011 
+		Added elements ProducerAgreementRoleCode,CommercialAgreementNumber and PersonalAgreementNumber
+	-->
+
+	<xsd:complexType name="ProducerGroupMembershipInformation">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerName"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is the name of an agent or broker.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is a Chubb ID number for an agent or broker
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;AGT_N&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerSubNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies a subdivision of business within an agent or broker.
+This also known as Sub Agent Number or Sub Producer Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;SUB_AGT_N&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CombineProducerGroupCode"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains a unique code for a producer group which is inherited by all of the producers who are members.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="ProducerGroupMemberEffectiveDate" type="xsd:date">
+				<xsd:annotation><xsd:documentation>This element contains the date when member in a group is legitmate from a Producer Grouping viewpoint.  Prior to this date, the member group in not considered to be ACTIVE.
+This element is also known as MemberGroupEffectiveDate.
+
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="ProducerGroupMemberExpirationDate" type="xsd:date">
+				<xsd:annotation><xsd:documentation>This element contains the date when a member of a group expires from Producer Grouping viewpoint.   After this date, the member is no longer ACTIVE.
+This element is also known as MemberGroupExpirationDate.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="RowEffectiveDate"
+				type="xsd:date"><xsd:annotation><xsd:documentation>This element contains the date the row is effective.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="RowExpirationDate"
+				type="xsd:date"><xsd:annotation><xsd:documentation>This element contains the date the row expires.
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerTagDescription"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains a tag assigned to a producer.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="ProducerGroupMemberValidIndicator" type="xsd:boolean">
+				<xsd:annotation><xsd:documentation>This element indicates if the producer is a valid member in the group.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducingBranchNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element specifies the number of the Chubb office that receives premium credit for a policy.
+The E1T00031 Corporate Table contains valid values for this element in the &quot;BR_LOC_N&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ZoneNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element contains a numeric value that identifies a Chubb defined territory.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="ProducerAppointmentStatusCode" type="xsd:string"><xsd:annotation><xsd:documentation>This element contains a code used to identify the status of the producer appointment.
+Valid options for the element are 'C'-Cancelled and 'A'-Active.
+
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerAgreementRoleCode"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies the role the producer plays in regard to the agreement.
+Valid values for this element are: 
+'MAINP'- Main Producer
+'SUBPR'- Sub-Producer</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CommercialAgreementNumber"
+				type="xsd:integer"><xsd:annotation><xsd:documentation>This element contains the value used to identify a commercial agreement.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PersonalAgreementNumber"
+				type="xsd:integer"><xsd:annotation><xsd:documentation>This element contains a value used to uniquely identify a personal agreement.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

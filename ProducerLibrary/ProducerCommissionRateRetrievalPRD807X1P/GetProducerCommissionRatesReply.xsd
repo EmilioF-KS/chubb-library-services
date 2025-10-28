@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/get_producer_commission_rates_reply_prd807x1p"
+	xmlns:bons0="http://ei/core/commission_rates_by_policy_category">
+	<xsd:import
+		schemaLocation="../Schemas/CommissionRatesByPolicyCategory.xsd"
+		namespace="http://ei/core/commission_rates_by_policy_category">
+	</xsd:import>
+	<xsd:complexType name="GetProducerCommissionRatesReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0"
+				name="CommissionRatesByPolicyCategory"
+				type="bons0:CommissionRatesByPolicyCategory"
+				maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

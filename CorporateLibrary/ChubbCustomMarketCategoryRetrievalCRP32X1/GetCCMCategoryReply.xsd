@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/crp/chubb_custom_market_category_retrieval_crp32x1" xmlns:bons0="http://ei/core/ccm_category">
+	<xsd:import namespace="http://ei/core/ccm_category" schemaLocation="../Schemas/CCMCategory.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetCCMCategoryReply">
+		<xsd:sequence>
+
+
+
+			<xsd:element minOccurs="0" name="CCMCategory" type="bons0:CCMCategory">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

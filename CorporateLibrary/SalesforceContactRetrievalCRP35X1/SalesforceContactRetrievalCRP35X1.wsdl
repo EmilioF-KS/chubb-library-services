@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="SalesforceContactRetrievalCRP35X1" targetNamespace="http://ei/corporate/salesforce_contact_retrieval_crp35x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_salesforce_contact_list_request_crp35x1" xmlns:bons3="http://ei/corporate/get_salesforce_contact_list_reply_crp35x1" xmlns:tns="http://ei/corporate/salesforce_contact_retrieval_crp35x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/salesforce_contact_retrieval_crp35x1">
+            <xsd:import namespace="http://ei/corporate/get_salesforce_contact_list_reply_crp35x1" schemaLocation="GetSalesforceContactListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_salesforce_contact_list_request_crp35x1" schemaLocation="GetSalesforceContactListRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetSalesforceContactList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSalesforceContactListRequest" nillable="true" type="bons2:GetSalesforceContactListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetSalesforceContactListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSalesforceContactListReply" nillable="true" type="bons3:GetSalesforceContactListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetSalesforceContactListRequestMsg">
+    <wsdl:part element="tns:GetSalesforceContactList" name="GetSalesforceContactListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetSalesforceContactListResponseMsg">
+    <wsdl:part element="tns:GetSalesforceContactListResponse" name="GetSalesforceContactListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetSalesforceContactList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="SalesforceContactRetrievalCRP35X1">
+    <wsdl:operation name="GetSalesforceContactList">
+      <wsdl:input message="tns:GetSalesforceContactListRequestMsg" name="GetSalesforceContactListRequest"/>
+      <wsdl:output message="tns:GetSalesforceContactListResponseMsg" name="GetSalesforceContactListResponse"/>
+      <wsdl:fault message="tns:GetSalesforceContactList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

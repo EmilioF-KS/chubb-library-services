@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_chubb_user_id_request_crp20x1">
+	<xsd:complexType name="GetChubbUserIdRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ExternalUserId"
+				type="xsd:string">
+				<xsd:annotation>
+          
+        <xsd:documentation>This element contains the the user id assigned to  a users who needs to access systems from outside Chubb's network.
+
+
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UserId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is used to sign on to an application. This is also known as RACFId.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies internal/external sources of information. This is also known as
+the System Source Code. The Corporate table E1T00871 contains the valid values for this
+element in the &quot;SYS_SRC_C&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ServiceConsumerSystemId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies internal/external sources of information, from the system that directly invokes an ICC service.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the &quot;SYS_SRC_C&quot;  column. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

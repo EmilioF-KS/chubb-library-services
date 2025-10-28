@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/location/get_us_ppc_information_request_loc809x1"
+	xmlns:bons0="http://ei/core/standardized_addressx5">
+	<xsd:import schemaLocation="../Schemas/StandardizedAddressX5.xsd"
+		namespace="http://ei/core/standardized_addressx5">
+	</xsd:import>
+	<xsd:complexType name="GetUSPPCInformationRequest">
+		<xsd:sequence>
+
+
+			<xsd:element minOccurs="0" name="StandardizedAddress"
+				type="bons0:StandardizedAddress">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

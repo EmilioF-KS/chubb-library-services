@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/get_user_profile_reply_crp20x1b"
+	xmlns:bons0="http://ei/core/get_access_user_information"
+	xmlns:bons1="http://ei/core/get_access_role_information"
+	xmlns:bons2="http://ei/core/get_access_source_information"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import
+		schemaLocation="../Schemas/GetAccessSourceInformation.xsd"
+		namespace="http://ei/core/get_access_source_information">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/GetAccessRoleInformation.xsd"
+		namespace="http://ei/core/get_access_role_information">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/GetAccessUserInformation.xsd"
+		namespace="http://ei/core/get_access_user_information">
+	</xsd:import>
+
+
+	<xsd:complexType name="GetUserProfileReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="GetAccessUserInformation"
+				type="bons0:GetAccessUserInformation">
+			</xsd:element>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="GetAccessRoleInformation"
+				type="bons1:GetAccessRoleInformation">
+			</xsd:element>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="GetAccessSourceInformation"
+				type="bons2:GetAccessSourceInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

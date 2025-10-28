@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jaxws="http://www.ibm.com/xmlns/prod/websphere/scdl/jaxws/6.0.0" xmlns:location_retrieval_loc3x4_http="http://ei/location/location_retrieval_loc3x4_http" xmlns:ns1="http://ei/location/location_retrieval_loc3x4" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="LocationRetrievalLOC3X4Http" name="LocationRetrievalLOC3X4Http" target="LocationRetrievalLOC3X4Mediation">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:LocationRetrievalLOC3X4"/>
+  </interfaces>
+  <esbBinding xsi:type="jaxws:JaxWsExportBinding" port="location_retrieval_loc3x4_http:LocationRetrievalLOC3X4Export1_LocationRetrievalLOC3X4HttpPort" service="location_retrieval_loc3x4_http:LocationRetrievalLOC3X4HttpService"/>
+</scdl:export>

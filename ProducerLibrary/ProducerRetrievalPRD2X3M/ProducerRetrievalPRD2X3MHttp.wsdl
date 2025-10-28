@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/producer/producer_retrieval_prd2x3m" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/producer/producer_retrieval_prd2x3m_http" name="ProducerRetrievalPRD2X3MHttp" targetNamespace="http://ei/producer/producer_retrieval_prd2x3m_http">
+  <wsdl:import location="ProducerRetrievalPRD2X3M.wsdl" namespace="http://ei/producer/producer_retrieval_prd2x3m"/>
+  <wsdl:binding name="ProducerRetrievalPRD2X3MHttpBinding" type="Port_0:ProducerRetrievalPRD2X3M">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetProducer2X3M">
+      <soap:operation soapAction="GetProducer2X3M"/>
+      <wsdl:input name="GetProducer2X3MRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetProducer2X3MResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetProducerWithCommissionRates2X3M">
+      <soap:operation soapAction="GetProducerWithCommissionRates2X3M"/>
+      <wsdl:input name="GetProducerWithCommissionRates2X3MRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetProducerWithCommissionRates2X3MResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ProducerRetrievalPRD2X3MHttpService">
+    <wsdl:port binding="this:ProducerRetrievalPRD2X3MHttpBinding" name="ProducerRetrievalPRD2X3MHTTP_ProducerRetrievalPRD2X3MHttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

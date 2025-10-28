@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:LOC804X1GetUSMMIContextRequestMap="http://LocationServices" xmlns:ServiceMessageObject="smo://smo/name%3Dwsdl-primary/correlationContext%3D%257Bhttp%253A%252F%252FLocationServices%252FLOC804X1%257DLOC804X1CorrelationContext/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fus_mmi_retrieval_loc804x1%257DGetUSMMIRequestMsg/xpath%3D%252F/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices">
+  <map:name>LOC804X1GetUSMMIContextRequestMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="ServiceMessageObject:ServiceMessageObject" name="ServiceMessageObject"/>
+  <map:outputBusinessObjectVariable businessObjectRef="ServiceMessageObject:ServiceMessageObject" name="ServiceMessageObject_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="ServiceMessageObject" property="body/GetUSMMI/GetUSMMIRequest/StandardizedAddress/FIPSCountyCode"/>
+      <map:output businessObjectVariableRef="ServiceMessageObject_1" property="context/correlation/FIPSCountyCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="ServiceMessageObject" property="body/GetUSMMI/GetUSMMIRequest/StandardizedAddress/FIPSStateCode"/>
+      <map:output businessObjectVariableRef="ServiceMessageObject_1" property="context/correlation/FIPSStateCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="ServiceMessageObject" property="body"/>
+      <map:output businessObjectVariableRef="ServiceMessageObject_1" property="body"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

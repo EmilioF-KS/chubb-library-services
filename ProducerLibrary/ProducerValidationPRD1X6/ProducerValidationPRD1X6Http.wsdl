@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ProducerValidationPRD1X6Http" targetNamespace="http://ei/producer/producer_validation_prd1x6_http" xmlns:Port_0="http://ei/producer/producer_validation_prd1x6" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/producer/producer_validation_prd1x6_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="ProducerValidationPRD1X6.wsdl" namespace="http://ei/producer/producer_validation_prd1x6"/>
+  <wsdl:binding name="ProducerValidationPRD1X6HttpBinding" type="Port_0:ProducerValidationPRD1X6">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ValidateProducerByTransaction1X6">
+      <soap:operation soapAction="ValidateProducerByTransaction1X6"/>
+      <wsdl:input name="ValidateProducerByTransaction1X6Request">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ValidateProducerByTransaction1X6Response">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+   <wsdl:operation name="GetLicenseForRiskLocation">
+    <soap:operation soapAction="GetLicenseForRiskLocation"/>
+      <wsdl:input name="GetLicenseForRiskLocationRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetLicenseForRiskLocationResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ProducerValidationPRD1X6HttpService">
+    <wsdl:port binding="this:ProducerValidationPRD1X6HttpBinding" name="ProducerValidationPRD1X6HTTP_ProducerValidationPRD1X6HttpPort">
+     	<soap:address location="http://EIPRODVALPRD1X6-ut/Producer2ServicesWeb/sca/ProducerValidationPRD1X6Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

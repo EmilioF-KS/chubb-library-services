@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:LOC2X3ToLOC2X3MRequestMap="http://LocationServices/LOC2X3" xmlns:StandardizeAddressListRequest="http://ei/location/standardize_address_list_request_loc2x3m" xmlns:StandardizeAddressListRequest_1="http://ei/location/standardize_address_list_request_loc2x3b" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC2X3">
+  <map:name>LOC2X3ToLOC2X3MRequestMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="StandardizeAddressListRequest_1:StandardizeAddressListRequest" name="StandardizeAddressListRequest"/>
+  <map:outputBusinessObjectVariable businessObjectRef="StandardizeAddressListRequest:StandardizeAddressListRequest" name="StandardizeAddressListRequest_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:submap submapName="LOC2X3ToLOC2X3MRequestMap:StandardizeAddressListInputsSubMap">
+      <map:input businessObjectVariableRef="StandardizeAddressListRequest" property="StandardizeAddressListInputs" variableName="StandardizeAddressListInputs"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListRequest_1" property="StandardizeAddressListInputs" variableName="StandardizeAddressListInputs_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListRequest" property="ProcessClassificationName"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListRequest_1" property="ProcessClassificationName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListRequest" property="ProcessClassificationCode"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListRequest_1" property="ProcessClassificationCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListRequest" property="UserId"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListRequest_1" property="UserId"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListRequest" property="SystemId"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListRequest_1" property="SystemId"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListRequest" property="ServiceConsumerSystemId"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListRequest_1" property="ServiceConsumerSystemId"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListRequest" property="DataSourceOptionsText"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListRequest_1" property="DataSourceOptionsText"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

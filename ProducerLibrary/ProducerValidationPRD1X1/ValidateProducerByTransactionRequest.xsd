@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns="http://ei/producer/producer_validation_request_prd1x1"
+	targetNamespace="http://ei/producer/producer_validation_request_prd1x1">
+	<!-- ValidateProducerByTransactionRequest -->
+
+	<xsd:complexType name="ValidateProducerByTransactionRequest">
+		<xsd:sequence>
+			<xsd:element name="ProducerNumber" type="xsd:string">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element is a Chubb ID number for an agent or broker
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;AGT_N&quot; column.
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="SubProducerNumber" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+						This numeric value indetifies a subdivision
+						within a producers business, or may be used by
+						Chubb to desginate categories of business for
+						particular producers. This is also referred to
+						as AgentSubCode.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="InsurerId" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+						This is the symbol that identifies the company,
+						within the Chubb Group, in which the policy is
+						underwritten. This is also referred to as
+						WritingCompanyCode.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="EntryTypeCode" type="xsd:string"
+				minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>
+						Code for the Business Transaction (ie NewLine,
+						Renewal). Obtained from the xxx corporate table.
+
+						This input or TransactionName is REQUIRED.
+
+						Note: Need instructions on how to lookup.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="CommercialPersonalIndicator"
+				type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+						This identifier indicates if this is transaction
+						is on behalf a Commercial or Personal Policy.
+						Valid values are: "C" or "P".
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="StateOrProvinceCode" type="xsd:string"
+				minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>
+						This is the symbol for the geographical
+						subdivision such as a state, province or
+						territory within a country or nation.
+
+						This code is from the xxxxx corporate table.
+						Notes: Need to provide instructions on how to
+						look it up.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="StartDate" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation>
+						The Effective Date of a transaction.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+	<xsd:element name="ValidateProducerByTransactionRequest"
+		type="ValidateProducerByTransactionRequest" />
+
+</xsd:schema>

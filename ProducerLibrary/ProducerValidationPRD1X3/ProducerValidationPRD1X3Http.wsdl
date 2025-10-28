@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/producer/producer_validation_prd1x3" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/producer/producer_validation_prd1x3_http" name="ProducerValidationPRD1X3Http" targetNamespace="http://ei/producer/producer_validation_prd1x3_http">
+  <wsdl:import location="ProducerValidationPRD1X3.wsdl" namespace="http://ei/producer/producer_validation_prd1x3"/>
+  <wsdl:binding name="ProducerValidationPRD1X3HttpBinding" type="Port_0:ProducerValidationPRD1X3">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ValidateProducerByTransaction1X3">
+      <soap:operation soapAction="ValidateProducerByTransaction1X3Request"/>
+      <wsdl:input name="ValidateProducerByTransaction1X3Request">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ValidateProducerByTransaction1X3Response">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ProducerValidationPRD1X3HttpService">
+    <wsdl:port binding="this:ProducerValidationPRD1X3HttpBinding" name="ProducerValidationPRD1X3HTTP_ProducerValidationPRD1X3HttpPort">
+      <soap:address location="http://localhost:9084/Producer2ServicesWeb/sca/ProducerValidationPRD1X3Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

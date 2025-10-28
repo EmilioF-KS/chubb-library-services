@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons2="http://ei/core/simplefault" xmlns:bons3="http://ei/corporate/get_montly_accounting_period_reply_list_crp19x1" xmlns:tns="http://ei/corporate/accounting_period_retrieval_crp19x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AccountingPeriodRetrievalCRP19X1" targetNamespace="http://ei/corporate/accounting_period_retrieval_crp19x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/accounting_period_retrieval_crp19x1" xmlns:bons2="http://ei/core/simplefault" xmlns:bons3="http://ei/corporate/get_montly_accounting_period_reply_list_crp19x1" xmlns:tns="http://ei/corporate/accounting_period_retrieval_crp19x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/corporate/get_montly_accounting_period_reply_list_crp19x1" schemaLocation="GetMonthlyAccountingPeriodReplyList.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetMonthlyAccountingPeriodList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AsOfDate" nillable="true" type="xsd:date" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetMonthlyAccountingPeriodListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetMonthlyAccountingPeriodReplyList" nillable="true" type="bons3:GetMonthlyAccountingPeriodReplyList"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons2:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetMonthlyAccountingPeriodListRequestMsg">
+    <wsdl:part element="tns:GetMonthlyAccountingPeriodList" name="GetMonthlyAccountingPeriodListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetMonthlyAccountingPeriodListResponseMsg">
+    <wsdl:part element="tns:GetMonthlyAccountingPeriodListResponse" name="GetMonthlyAccountingPeriodListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetMonthlyAccountingPeriodList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="AccountingPeriodRetrievalCRP19X1">
+    <wsdl:operation name="GetMonthlyAccountingPeriodList">
+            <wsdl:input message="tns:GetMonthlyAccountingPeriodListRequestMsg" name="GetMonthlyAccountingPeriodListRequest"/>
+            <wsdl:output message="tns:GetMonthlyAccountingPeriodListResponseMsg" name="GetMonthlyAccountingPeriodListResponse"/>
+      <wsdl:fault message="tns:GetMonthlyAccountingPeriodList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/get_dfi_account_request_crp27x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:complexType name="GetDFIAccountRequest">
+		<xsd:sequence>
+
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element identifies internal/external sources of information. This is also known as
+the System Source Code. The Corporate table E1T00871 contains the valid values for this
+element in the &quot;SYS_SRC_C&quot; column.
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UserId"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element is used to sign on to an application. This is also known as RACFId.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="DFIAccountCode"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation> This element is used to identify specific types of business underwritten by DFI. 
+This element is also known as Policy Account Identification Code.
+The E1T00071 Corporate Table contains valid values for this element in the &quot;DFI_ACCT_C&quot; column.
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AsOfDate"
+				type="xsd:date">
+				<xsd:annotation><xsd:documentation>This element contains the search start date.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

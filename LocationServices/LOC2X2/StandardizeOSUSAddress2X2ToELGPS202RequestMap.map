@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:StandardizeOSUSAddress2X2RequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Faddress_standardization_loc2x2%257DStandardizeOSUSAddress2X2RequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:StandardizeOSUSAddress2X2ToELGPS202RequestMap="http://Location4MediationModule" xmlns:getGeocodeRequest="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice202.eliasEUZ.chubb.com%257DgetGeocodeRequest/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://Location4MediationModule">
+  <map:name>StandardizeOSUSAddress2X2ToELGPS202RequestMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="StandardizeOSUSAddress2X2RequestMsg:StandardizeOSUSAddress2X2RequestMsg" name="StandardizeOSUSAddress2X2RequestMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="getGeocodeRequest:getGeocodeRequest" name="getGeocodeRequest"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeOSUSAddress2X2RequestMsg" property="StandardizeOSUSAddress2X2/StandardizeOSUSAddressRequest/StandardizedAddress/StreetNumber"/>
+      <map:output businessObjectVariableRef="getGeocodeRequest" property="getGeocode/req/house_num"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeOSUSAddress2X2RequestMsg" property="StandardizeOSUSAddress2X2/StandardizeOSUSAddressRequest/StandardizedAddress/StreetName"/>
+      <map:output businessObjectVariableRef="getGeocodeRequest" property="getGeocode/req/street_name"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeOSUSAddress2X2RequestMsg" property="StandardizeOSUSAddress2X2/StandardizeOSUSAddressRequest/StandardizedAddress/CityName"/>
+      <map:output businessObjectVariableRef="getGeocodeRequest" property="getGeocode/req/city_name"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeOSUSAddress2X2RequestMsg" property="StandardizeOSUSAddress2X2/StandardizeOSUSAddressRequest/StandardizedAddress/ISOCountryCode"/>
+      <map:output businessObjectVariableRef="getGeocodeRequest" property="getGeocode/req/country_abbr"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeOSUSAddress2X2RequestMsg" property="StandardizeOSUSAddress2X2/StandardizeOSUSAddressRequest/StandardizedAddress/PostalCode"/>
+      <map:output businessObjectVariableRef="getGeocodeRequest" property="getGeocode/req/postal_code"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeOSUSAddress2X2RequestMsg" property="StandardizeOSUSAddress2X2/StandardizeOSUSAddressRequest/StandardizedAddress/StateOrProvinceName"/>
+      <map:output businessObjectVariableRef="getGeocodeRequest" property="getGeocode/req/state_name"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeOSUSAddress2X2RequestMsg" property="StandardizeOSUSAddress2X2/StandardizeOSUSAddressRequest/StandardizedAddress/PostalStateAbbreviation"/>
+      <map:output businessObjectVariableRef="getGeocodeRequest" property="getGeocode/req/state_code"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

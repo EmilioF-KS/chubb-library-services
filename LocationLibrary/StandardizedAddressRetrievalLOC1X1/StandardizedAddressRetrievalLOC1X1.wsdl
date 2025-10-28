@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/location/get_standardized_uk_address_list_request_loc1x1" xmlns:bons2="http://ei/location/get_standardized_uk_address_list_reply_loc1x1" xmlns:tns="http://ei/location/standardized_address_retrieval_loc1x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="StandardizedAddressRetrievalLOC1X1" targetNamespace="http://ei/location/standardized_address_retrieval_loc1x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/standardized_address_retrieval_loc1x1" xmlns:bons1="http://ei/location/get_standardized_uk_address_list_request_loc1x1" xmlns:bons2="http://ei/location/get_standardized_uk_address_list_reply_loc1x1" xmlns:tns="http://ei/location/standardized_address_retrieval_loc1x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/location/get_standardized_uk_address_list_reply_loc1x1" schemaLocation="GetStandardizedAddressListReply.xsd"/>
+      <xsd:import namespace="http://ei/location/get_standardized_uk_address_list_request_loc1x1" schemaLocation="GetStandardizedAddressListRequest.xsd"/>
+      <xsd:element name="GetStandardizedAddressList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetStandardizedAddressListRequest" nillable="true" type="bons1:GetStandardizedAddressListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetStandardizedAddressListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetStandardizedAddressListReply" nillable="true" type="bons2:GetStandardizedAddressListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetStandardizedAddressListRequestMsg">
+    <wsdl:part element="tns:GetStandardizedAddressList" name="GetStandardizedAddressListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetStandardizedAddressListResponseMsg">
+    <wsdl:part element="tns:GetStandardizedAddressListResponse" name="GetStandardizedAddressListResult"/>
+  </wsdl:message>
+    <wsdl:portType name="StandardizedAddressRetrievalLOC1X1">
+    <wsdl:operation name="GetStandardizedAddressList">
+      <wsdl:input message="tns:GetStandardizedAddressListRequestMsg" name="GetStandardizedAddressListRequest"/>
+      <wsdl:output message="tns:GetStandardizedAddressListResponseMsg" name="GetStandardizedAddressListResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

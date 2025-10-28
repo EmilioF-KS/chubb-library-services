@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/message_logging_information" xmlns:tns="http://ei/core/message_logging_sas1x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="MessageLoggingSAS1X2" targetNamespace="http://ei/core/message_logging_sas1x2">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/message_logging_sas1x2" xmlns:bons1="http://ei/core/message_logging_information" xmlns:tns="http://ei/core/message_logging_sas1x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/message_logging_information" schemaLocation="../Schemas/MessageLoggingInformation.xsd"/>
+      <xsd:element name="LogMessage">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="MessageLoggingInformation" nillable="true" type="bons1:MessageLoggingInformation"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="LogMessageRequestMsg">
+    <wsdl:part element="tns:LogMessage" name="LogMessageParameters"/>
+  </wsdl:message>
+    <wsdl:portType name="MessageLoggingSAS1X2">
+    <wsdl:operation name="LogMessage">
+      <wsdl:input message="tns:LogMessageRequestMsg" name="LogMessageRequest"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

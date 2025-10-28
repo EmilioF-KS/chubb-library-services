@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://ei/core/access_manager_sas805x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AccessManagerSAS805X1" targetNamespace="http://ei/core/access_manager_sas805x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/core/get_credentials_reply" targetNamespace="http://ei/core/access_manager_sas805x1" xmlns:tns="http://ei/core/access_manager_sas805x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/get_credentials_reply" schemaLocation="GetCredentialsReply.xsd"/>
+            <xsd:element name="GetCredentials">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="EnvironmentName" nillable="true" type="xsd:string"/>
+            <xsd:element name="SystemId" nillable="true" type="xsd:string"/>
+            <xsd:element name="ApplicationId" nillable="true" type="xsd:string"/>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCredentialsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCredentialsReply" nillable="true" type="bons0:GetCredentialsReply"/>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetCredentialsRequestMsg">
+    <wsdl:part element="tns:GetCredentials" name="GetCredentialsParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCredentialsResponseMsg">
+    <wsdl:part element="tns:GetCredentialsResponse" name="GetCredentialsResult"/>
+  </wsdl:message>
+    <wsdl:portType name="AccessManagerSAS805X1">
+    <wsdl:operation name="GetCredentials">
+            <wsdl:input message="tns:GetCredentialsRequestMsg" name="GetCredentialsRequest"/>
+            <wsdl:output message="tns:GetCredentialsResponseMsg" name="GetCredentialsResponse"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

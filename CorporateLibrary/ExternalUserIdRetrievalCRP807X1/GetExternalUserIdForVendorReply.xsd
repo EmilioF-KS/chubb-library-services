@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/corporate/get_external_user_id_for_vendor_reply_crp807x1" xmlns:bons0="http://ei/core/status_informationx1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import namespace="http://ei/core/status_informationx1" schemaLocation="../Schemas/StatusInformationX1.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetExternalUserIdForVendorReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="StatusInformation" type="bons0:StatusInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExternalUserId" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element contains the the user id assigned to a user who needs to access systems from outside Chubb's network.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

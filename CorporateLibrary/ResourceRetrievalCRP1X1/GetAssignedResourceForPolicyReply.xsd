@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/corporate/assigned_resource"
+	targetNamespace="http://ei/corporate/get_assigned_resource_for_policy_reply_crp1x1">
+	<xsd:import namespace="http://ei/corporate/assigned_resource"
+		schemaLocation="../Schemas/AssignedResource.xsd" />
+	<xsd:complexType name="GetAssignedResourceForPolicyReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="AssignedResource" type="bons0:AssignedResource">
+			</xsd:element>		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

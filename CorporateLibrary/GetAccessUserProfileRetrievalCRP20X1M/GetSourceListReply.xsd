@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/get_source_list_reply_crp20x1m"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/core/get_access_source_information">
+	<xsd:import
+		schemaLocation="../Schemas/GetAccessSourceInformation.xsd"
+		namespace="http://ei/core/get_access_source_information">
+	</xsd:import>
+	<xsd:complexType name="GetSourceListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="GetAccessSourceInformation"
+				type="bons0:GetAccessSourceInformation" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

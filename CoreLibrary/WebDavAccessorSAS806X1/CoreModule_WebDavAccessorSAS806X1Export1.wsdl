@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/core/webdav_accessor_sas806x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/core/webdav_accessor_sas806x1/Binding" name="WebDavAccessorSAS806X1Export1_WebDavAccessorSAS806X1Http_Service" targetNamespace="http://ei/core/webdav_accessor_sas806x1/Binding">
+  <wsdl:import location="WebDavAccessorSAS806X1.wsdl" namespace="http://ei/core/webdav_accessor_sas806x1"/>
+  <wsdl:binding name="WebDavAccessorSAS806X1Export1_WebDavAccessorSAS806X1HttpBinding" type="Port_0:WebDavAccessorSAS806X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetBytes">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetBytesRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetBytesResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetString">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetStringRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetStringResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PutBytes">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="PutBytesRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="PutBytesResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PutString">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="PutStringRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="PutStringResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WebDavAccessorSAS806X1Export1_WebDavAccessorSAS806X1HttpService">
+    <wsdl:port binding="this:WebDavAccessorSAS806X1Export1_WebDavAccessorSAS806X1HttpBinding" name="WebDavAccessorSAS806X1Export1_WebDavAccessorSAS806X1HttpPort">
+      <soap:address location="http://localhost:9083/CoreServicesWeb/sca/WebDavAccessorSAS806X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

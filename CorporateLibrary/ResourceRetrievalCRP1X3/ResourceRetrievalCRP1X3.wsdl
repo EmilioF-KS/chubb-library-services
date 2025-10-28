@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ResourceRetrievalCRP1X3" targetNamespace="http://ei/corporate/resource_retrieval_crp1x3" xmlns:bons1="http://ei/corporate/get_resource_list_request_crp1x3" xmlns:bons2="http://ei/corporate/get_resource_list_reply_crp1x3" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/resource_retrieval_crp1x3" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/resource_retrieval_crp1x3">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_resource_list_reply_crp1x3" schemaLocation="GetResourceListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_resource_list_request_crp1x3" schemaLocation="GetResourceListRequest.xsd"/>
+      <xsd:element name="GetResourceList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetResourceListRequest" nillable="true" type="bons1:GetResourceListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetResourceListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetResourceListReply" nillable="true" type="bons2:GetResourceListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetResourceListRequestMsg">
+    <wsdl:part element="tns:GetResourceList" name="GetResourceListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetResourceListResponseMsg">
+    <wsdl:part element="tns:GetResourceListResponse" name="GetResourceListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetResourceList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ResourceRetrievalCRP1X3">
+    <wsdl:operation name="GetResourceList">
+      <wsdl:input message="tns:GetResourceListRequestMsg" name="GetResourceListRequest"/>
+      <wsdl:output message="tns:GetResourceListResponseMsg" name="GetResourceListResponse"/>
+      <wsdl:fault message="tns:GetResourceList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

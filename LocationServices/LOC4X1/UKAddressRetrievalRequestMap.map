@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetAddressListRequest="http://ei/location/get_address_list_request_loc4x1b" xmlns:GetUKAddressListRequest="http://ei/location/get_uk_address_list_request_loc803x1" xmlns:UKAddressRetrievalRequestMap="http://Location3Module" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://Location3Module">
+  <map:name>UKAddressRetrievalRequestMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetAddressListRequest:GetAddressListRequest" name="GetAddressListRequest"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetUKAddressListRequest:GetUKAddressListRequest" name="GetUKAddressListRequest"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="GetAddressListRequest" property="StandardizedAddress/PostalCode"/>
+      <map:output businessObjectVariableRef="GetUKAddressListRequest" property="StandardizedAddress/PostalCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="GetAddressListRequest" property="StandardizedAddress/ISOCountryCode"/>
+      <map:output businessObjectVariableRef="GetUKAddressListRequest" property="StandardizedAddress/ISOCountryCode"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

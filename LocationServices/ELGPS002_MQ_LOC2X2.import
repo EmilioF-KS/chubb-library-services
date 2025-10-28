@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:import xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:MQ="http://www.ibm.com/xmlns/prod/websphere/scdl/mq/6.0.0" xmlns:ns1="http://JMSBindingLibrary/JMSBindingInterface/" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="ELGPS002_MQ_LOC2X2" name="ELGPS002_MQ_LOC2X2">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="async" portType="ns1:JMSBindingInterface">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="false"/>
+    </interface>
+  </interfaces>
+  <esbBinding xsi:type="MQ:MQImportBinding">
+    <connection target="jms/CORPORATE_MEDIATION_CF" targetAS="jms/replyQ_LOC2X2_ELGPS002_AS">
+      <mqConfiguration/>
+    </connection>
+    <request>
+      <destination target="jms/requestQ_LOC2X2_ELGPS002">
+        <queue></queue>
+      </destination>
+      <msgId>New</msgId>
+      <replyTo>Override</replyTo>
+      <msgType>Override</msgType>
+      <bodyDataBinding>com.ibm.websphere.sca.mq.data.impl.MQDataBindingImplText</bodyDataBinding>
+    </request>
+    <response>
+      <destination target="jms/replyQ_LOC2X2_ELGPS002">
+        <queue></queue>
+      </destination>
+      <bodyDataBinding>com.ibm.websphere.sca.mq.data.impl.MQDataBindingImplText</bodyDataBinding>
+    </response>
+    <methodBinding inputDataBindingType="com.ibm.websphere.sca.mq.data.impl.MQDataBindingImplText" method="handleText" outputDataBindingType="com.ibm.websphere.sca.mq.data.impl.MQDataBindingImplText"/>
+    <responseCorrelationScheme>CorrelIdCopiedFromCorrelId</responseCorrelationScheme>
+  </esbBinding>
+</scdl:import>

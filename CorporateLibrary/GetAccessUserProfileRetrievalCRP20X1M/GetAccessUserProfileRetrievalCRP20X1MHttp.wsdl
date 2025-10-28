@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="GetAccessUserProfileRetrievalCRP20X1MHttp" targetNamespace="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m_http" xmlns:Port_0="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m" xmlns:bons0="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:this="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="GetAccessUserProfileRetrievalCRP20X1M.wsdl" namespace="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m"/>
+    <wsdl:binding name="GetAccessUserProfileRetrievalCRP20X1MHttpBinding" type="Port_0:GetAccessUserProfileRetrievalCRP20X1M">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetUserInformation">
+      <soap:operation soapAction="GetUserInformation"/>
+      <wsdl:input name="GetUserInformationRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetUserInformationResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetRoleList">
+      <soap:operation soapAction="GetRoleList"/>
+      <wsdl:input name="GetRoleListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetRoleListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSourceList">
+      <soap:operation soapAction="GetSourceList"/>
+      <wsdl:input name="GetSourceListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetSourceListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GetAccessUserProfileRetrievalCRP20X1MHttpService">
+    <wsdl:port binding="this:GetAccessUserProfileRetrievalCRP20X1MHttpBinding" name="GetAccessUserProfileRetrievalCRP20X1MHTTP_GetAccessUserProfileRetrievalCRP20X1MHttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

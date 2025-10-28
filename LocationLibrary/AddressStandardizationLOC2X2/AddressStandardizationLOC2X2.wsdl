@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/location/standardize_us_address_request_loc2x2" xmlns:bons2="http://ei/location/standardize_us_address_reply_loc2x2" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/location/standardize_osus_address_request_loc2x2" xmlns:bons5="http://ei/location/standardize_osus_address_reply_loc2x2" xmlns:tns="http://ei/location/address_standardization_loc2x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AddressStandardizationLOC2X2" targetNamespace="http://ei/location/address_standardization_loc2x2">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/address_standardization_loc2x2" xmlns:bons1="http://ei/location/standardize_us_address_request_loc2x2" xmlns:bons2="http://ei/location/standardize_us_address_reply_loc2x2" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/location/standardize_osus_address_request_loc2x2" xmlns:bons5="http://ei/location/standardize_osus_address_reply_loc2x2" xmlns:tns="http://ei/location/address_standardization_loc2x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/location/standardize_osus_address_reply_loc2x2" schemaLocation="StandardizeOSUSAddressReply.xsd"/>
+      <xsd:import namespace="http://ei/location/standardize_osus_address_request_loc2x2" schemaLocation="StandardizeOSUSAddressRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/location/standardize_us_address_reply_loc2x2" schemaLocation="StandardizeUSAddressReply.xsd"/>
+      <xsd:import namespace="http://ei/location/standardize_us_address_request_loc2x2" schemaLocation="StandardizeUSAddressRequest.xsd"/>
+      <xsd:element name="StandardizeUSAddress2X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StandardizeUSAddressRequest" nillable="true" type="bons1:StandardizeUSAddressRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="StandardizeUSAddress2X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StandardizeUSAddressReply" nillable="true" type="bons2:StandardizeUSAddressReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+      <xsd:element name="StandardizeOSUSAddress2X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StandardizeOSUSAddressRequest" nillable="true" type="bons4:StandardizeOSUSAddressRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="StandardizeOSUSAddress2X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StandardizeOSUSAddressReply" nillable="true" type="bons5:StandardizeOSUSAddressReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+          </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="StandardizeUSAddress2X2RequestMsg">
+    <wsdl:part element="tns:StandardizeUSAddress2X2" name="StandardizeUSAddress2X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeUSAddress2X2ResponseMsg">
+    <wsdl:part element="tns:StandardizeUSAddress2X2Response" name="StandardizeUSAddress2X2Result"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeUSAddress2X2_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeOSUSAddress2X2RequestMsg">
+    <wsdl:part element="tns:StandardizeOSUSAddress2X2" name="StandardizeOSUSAddress2X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeOSUSAddress2X2ResponseMsg">
+    <wsdl:part element="tns:StandardizeOSUSAddress2X2Response" name="StandardizeOSUSAddress2X2Result"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeOSUSAddress2X2_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="AddressStandardizationLOC2X2">
+    <wsdl:operation name="StandardizeUSAddress2X2">
+      <wsdl:input message="tns:StandardizeUSAddress2X2RequestMsg" name="StandardizeUSAddress2X2Request"/>
+      <wsdl:output message="tns:StandardizeUSAddress2X2ResponseMsg" name="StandardizeUSAddress2X2Response"/>
+      <wsdl:fault message="tns:StandardizeUSAddress2X2_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="StandardizeOSUSAddress2X2">
+      <wsdl:input message="tns:StandardizeOSUSAddress2X2RequestMsg" name="StandardizeOSUSAddress2X2Request"/>
+      <wsdl:output message="tns:StandardizeOSUSAddress2X2ResponseMsg" name="StandardizeOSUSAddress2X2Response"/>
+      <wsdl:fault message="tns:StandardizeOSUSAddress2X2_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

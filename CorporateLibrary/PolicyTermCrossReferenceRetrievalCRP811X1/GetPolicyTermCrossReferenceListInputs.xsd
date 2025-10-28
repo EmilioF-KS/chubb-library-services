@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_policy_term_cross_reference_list_inputs_crp811x1"
+	xmlns:bons0="http://ei/core/product_policy_type_cross_reference">
+	<xsd:import
+		schemaLocation="../Schemas/ProductPolicyTypeCrossReference.xsd"
+		namespace="http://ei/core/product_policy_type_cross_reference">
+	</xsd:import>
+	<xsd:complexType name="GetPolicyTermCrossReferenceListInputs">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="ProductPolicyTypeCrossReference"
+				type="bons0:ProductPolicyTypeCrossReference">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="MasterReferenceNumber"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PolicyNumber"
+				type="xsd:string">
+			</xsd:element>
+
+
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

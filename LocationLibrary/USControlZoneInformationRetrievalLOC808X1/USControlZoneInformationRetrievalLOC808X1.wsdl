@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="USControlZoneInformationRetrievalLOC808X1" targetNamespace="http://ei/location/us_control_zone_information_retrieval_loc808x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/location/get_us_control_zone_information_request_loc808x1" xmlns:bons3="http://ei/location/get_us_control_zone_information_reply_loc808x1" xmlns:tns="http://ei/location/us_control_zone_information_retrieval_loc808x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/us_control_zone_information_retrieval_loc808x1">
+      <xsd:import namespace="http://ei/location/get_us_control_zone_information_reply_loc808x1" schemaLocation="GetUSControlZoneInformationReply.xsd"/>
+      <xsd:import namespace="http://ei/location/get_us_control_zone_information_request_loc808x1" schemaLocation="GetUSControlZoneInformationRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetUSControlZoneInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSControlZoneInformationRequest" nillable="true" type="bons2:GetUSControlZoneInformationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUSControlZoneInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSControlZoneInformationReply" nillable="true" type="bons3:GetUSControlZoneInformationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUSControlZoneInformationRequestMsg">
+    <wsdl:part element="tns:GetUSControlZoneInformation" name="GetUSControlZoneInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSControlZoneInformationResponseMsg">
+    <wsdl:part element="tns:GetUSControlZoneInformationResponse" name="GetUSControlZoneInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSControlZoneInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="USControlZoneInformationRetrievalLOC808X1">
+    <wsdl:operation name="GetUSControlZoneInformation">
+      <wsdl:input message="tns:GetUSControlZoneInformationRequestMsg" name="GetUSControlZoneInformationRequest"/>
+      <wsdl:output message="tns:GetUSControlZoneInformationResponseMsg" name="GetUSControlZoneInformationResponse"/>
+      <wsdl:fault message="tns:GetUSControlZoneInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

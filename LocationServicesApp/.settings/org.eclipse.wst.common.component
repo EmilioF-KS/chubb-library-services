@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="LocationServicesApp">
+        <wb-resource deploy-path="/" source-path="/EarContent"/>
+        <dependent-module archiveName="LocationServices.jar" deploy-path="/" handle="module:/resource/LocationServices/LocationServices">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="LocationServicesWeb.war" deploy-path="/" handle="module:/resource/LocationServicesWeb/LocationServicesWeb">
+            <dependent-object>WebModule_1169158408425</dependent-object>
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="LocationMediationLibrary.jar" deploy-path="/" handle="module:/resource/LocationMediationLibrary/LocationMediationLibrary">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="ProducerLibrary.jar" deploy-path="/" handle="module:/resource/ProducerLibrary/ProducerLibrary">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="CoreLibrary.jar" deploy-path="/" handle="module:/resource/CoreLibrary/CoreLibrary">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="LocationLibrary.jar" deploy-path="/" handle="module:/resource/LocationLibrary/LocationLibrary">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="CoreSupport.jar" deploy-path="/" handle="module:/resource/CoreSupport/CoreSupport">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="JDBC_ORACLE.rar" deploy-path="/" handle="module:/resource/JDBC_ORACLE/JDBC_ORACLE">
+            <dependent-object>ConnectorModule_1652925727090</dependent-object>
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="LocationServicesSupport.jar" deploy-path="/" handle="module:/resource/LocationServicesSupport/LocationServicesSupport">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="CorporateLibrary.jar" deploy-path="/" handle="module:/resource/CorporateLibrary/CorporateLibrary">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="JMSBindingLibrary.jar" deploy-path="/" handle="module:/resource/JMSBindingLibrary/JMSBindingLibrary">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+    </wb-module>
+</project-modules>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" elementFormDefault="qualified">
+    <include schemaLocation="StatusInformation.xsd"></include>
+    <include schemaLocation="ExtendedLocation.xsd"></include>
+ 
+    <complexType name="LocationOutput">  
+        <sequence>
+     	<element name="Location" type="tns:ExtendedLocation" minOccurs="0" maxOccurs="1">  
+        </element>
+        <element minOccurs="0" name="StatusInformation" type="tns:StatusInformation">
+		</element>
+        </sequence>
+    </complexType>
+</schema>  

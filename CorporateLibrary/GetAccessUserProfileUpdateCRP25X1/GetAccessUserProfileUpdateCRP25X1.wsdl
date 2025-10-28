@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="GetAccessUserProfileUpdateCRP25X1" targetNamespace="http://ei/corporate/get_access_user_profile_update_crp25x1" xmlns:bons1="http://ei/corporate/update_user_profile_request_crp25x1" xmlns:bons2="http://ei/corporate/update_user_profile_reply_crp25x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/update_user_password_request_crp25x1" xmlns:bons5="http://ei/corporate/update_user_password_reply_crp25x1" xmlns:tns="http://ei/corporate/get_access_user_profile_update_crp25x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/get_access_user_profile_update_crp25x1">
+            <xsd:import namespace="http://ei/corporate/update_user_password_request_crp25x1" schemaLocation="UpdateUserPasswordRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/update_user_password_reply_crp25x1" schemaLocation="UpdateUserPasswordReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/update_user_profile_request_crp25x1" schemaLocation="UpdateUserProfileRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/update_user_profile_reply_crp25x1" schemaLocation="UpdateUserProfileReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="UpdateUserProfile">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateUserProfileRequest" nillable="true" type="bons1:UpdateUserProfileRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateUserProfileResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateUserProfileReply" nillable="true" type="bons2:UpdateUserProfileReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+            <xsd:element name="UpdateUserPassword">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateUserPasswordRequest" nillable="true" type="bons4:UpdateUserPasswordRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="UpdateUserPasswordResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateUserPasswordReply" nillable="true" type="bons5:UpdateUserPasswordReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="UpdateUserProfileRequestMsg">
+    <wsdl:part element="tns:UpdateUserProfile" name="UpdateUserProfileParameters"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserProfileResponseMsg">
+    <wsdl:part element="tns:UpdateUserProfileResponse" name="UpdateUserProfileResult"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserProfile_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserPasswordRequestMsg">
+    <wsdl:part element="tns:UpdateUserPassword" name="UpdateUserPasswordParameters"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserPasswordResponseMsg">
+    <wsdl:part element="tns:UpdateUserPasswordResponse" name="UpdateUserPasswordResult"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateUserPassword_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="GetAccessUserProfileUpdateCRP25X1">
+    <wsdl:operation name="UpdateUserProfile">
+      <wsdl:input message="tns:UpdateUserProfileRequestMsg" name="UpdateUserProfileRequest"/>
+      <wsdl:output message="tns:UpdateUserProfileResponseMsg" name="UpdateUserProfileResponse"/>
+      <wsdl:fault message="tns:UpdateUserProfile_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="UpdateUserPassword">
+      <wsdl:input message="tns:UpdateUserPasswordRequestMsg" name="UpdateUserPasswordRequest"/>
+      <wsdl:output message="tns:UpdateUserPasswordResponseMsg" name="UpdateUserPasswordResponse"/>
+      <wsdl:fault message="tns:UpdateUserPassword_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

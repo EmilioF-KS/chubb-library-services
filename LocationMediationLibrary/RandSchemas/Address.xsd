@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://dto.rand.chubb.com" targetNamespace="http://dto.rand.chubb.com" elementFormDefault="qualified">
+	<complexType name="Address">
+		<sequence>
+			<element name="addressLine1" type="string"/>
+			<element name="cityName" type="string"/>
+			<element name="stateOrProvinceCode" type="string"/>
+			<element name="countryCode" type="string"/>
+			<element name="postalCode" type="string"/>
+			<element name="locationPlaceCode" type="string"/>
+			<element name="countyName" type="string"/>
+		</sequence>
+	</complexType>
+</schema>

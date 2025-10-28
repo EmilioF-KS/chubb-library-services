@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/corporate/get_resource_list_request_crp1x1"
+	targetNamespace="http://ei/corporate/get_resource_list_request_crp1x1">
+	<xsd:complexType name="GetResourceListRequest">
+		<xsd:sequence>
+			<xsd:element name="ResourceSearchInputs"
+				maxOccurs="unbounded">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="CPNumber" type="xsd:string"
+							minOccurs="0">
+							<xsd:annotation>
+								
+							<xsd:documentation>This element is the number assigned to the contract partcipant.   A contract partcipant may be, but is not limited to, an insured, a prospective insured, a risk manager, an additional insured, or a Chubb resource.
+</xsd:documentation></xsd:annotation>
+						</xsd:element>						<xsd:element name="RACFId" type="xsd:string"
+							minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>
+This element specifies the UserId of the Resource you want to search for.
+								</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>						<xsd:element name="EmailAddress"
+							type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>
+This element is a person's e-mail address.
+								</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>						<xsd:element minOccurs="0" name="AsOfDate"
+							type="xsd:date">
+							<xsd:annotation><xsd:documentation>This element  is used to retrieve historical resource information as of a specific date.</xsd:documentation></xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="UserId" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+This element is used to sign on to an application.  
+This is also known as RACFId.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="SystemId" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>
+This element identifies internal/external sources of information.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the "SYS_SRC_C"  column.
+						</xsd:documentation>
+					</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:TaxingJurisdiction="http://ei/core/taxing_jurisdictionx1" xmlns:TaxingJurisdictionSubmap="http://LocationServices/LOC3X4" xmlns:TaxingJurisdiction_1="http://ei/core/taxing_jurisdiction" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>TaxingJurisdictionSubmap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="TaxingJurisdiction_1:TaxingJurisdiction" name="TaxingJurisdiction"/>
+  <map:outputBusinessObjectVariable businessObjectRef="TaxingJurisdiction:TaxingJurisdiction" name="TaxingJurisdiction_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="TaxingJurisdiction" property="LineOfBusinessTaxRate"/>
+      <map:output businessObjectVariableRef="TaxingJurisdiction_1" property="LineOfBusinessTaxRate"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="TaxingJurisdiction" property="TaxingJurisdictionTypeName"/>
+      <map:output businessObjectVariableRef="TaxingJurisdiction_1" property="TaxingJurisdictionTypeName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="TaxingJurisdiction" property="TaxingJurisdictionCode"/>
+      <map:output businessObjectVariableRef="TaxingJurisdiction_1" property="TaxingJurisdictionCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="TaxingJurisdiction" property="TaxingJurisdictionName"/>
+      <map:output businessObjectVariableRef="TaxingJurisdiction_1" property="TaxingJurisdictionName"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

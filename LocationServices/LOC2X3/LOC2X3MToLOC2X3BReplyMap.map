@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:LOC2X3MToLOC2X3BReplyMap="http://LocationServices/LOC2X3" xmlns:StandardizeAddressListReply="http://ei/location/standardize_address_list_reply_loc2x3b" xmlns:StandardizeAddressListReply_1="http://ei/location/standardize_address_list_reply_loc2x3m" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC2X3">
+  <map:name>LOC2X3MToLOC2X3BReplyMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="StandardizeAddressListReply_1:StandardizeAddressListReply" name="StandardizeAddressListReply"/>
+  <map:outputBusinessObjectVariable businessObjectRef="StandardizeAddressListReply:StandardizeAddressListReply" name="StandardizeAddressListReply_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:submap submapName="LOC2X3MToLOC2X3BReplyMap:StandardizedAddressListOutputsSubmap">
+      <map:input businessObjectVariableRef="StandardizeAddressListReply" property="StandardizedAddressListOutputs" variableName="StandardizeAddressListOutputs"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListReply_1" property="StandardizedAddressListOutputs" variableName="StandardizeAddressListOutputs_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListReply" property="StatusInformation"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListReply_1" property="StatusInformation"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/get_cancel_use_producer_reply_prd806x1">
+	<xsd:complexType name="GetCancelUseProducerReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerNumber"
+				type="xsd:string"><xsd:annotation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerSubNumber"
+				type="xsd:string"><xsd:annotation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

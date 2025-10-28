@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="DigitalElectronicNotificationCRP36X1" targetNamespace="http://ei/corporate/digital_electronic_notification_crp36x1m" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/send_electronic_notification_request_crp36x1m" xmlns:bons3="http://ei/corporate/send_electronic_notification_reply_crp36x1m" xmlns:tns="http://ei/corporate/digital_electronic_notification_crp36x1m" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/digital_electronic_notification_crp36x1m">
+      <xsd:import namespace="http://ei/corporate/send_electronic_notification_reply_crp36x1m" schemaLocation="SendElectronicNotificationReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/send_electronic_notification_request_crp36x1m" schemaLocation="SendElectronicNotificationRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="SendElectronicNotification">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="SendElectronicNotificationRequest" nillable="true" type="bons2:SendElectronicNotificationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SendElectronicNotificationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="SendElectronicNotificationReply" nillable="true" type="bons3:SendElectronicNotificationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SendElectronicNotificationFault1_SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="SendElectronicNotificationRequestMsg">
+    <wsdl:part element="tns:SendElectronicNotification" name="SendElectronicNotificationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="SendElectronicNotificationResponseMsg">
+    <wsdl:part element="tns:SendElectronicNotificationResponse" name="SendElectronicNotificationResult"/>
+  </wsdl:message>
+    <wsdl:message name="SendElectronicNotification_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SendElectronicNotificationFault1_SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="DigitalElectronicNotificationCRP36X1M">
+    <wsdl:operation name="SendElectronicNotification">
+      <wsdl:input message="tns:SendElectronicNotificationRequestMsg" name="SendElectronicNotificationRequest"/>
+      <wsdl:output message="tns:SendElectronicNotificationResponseMsg" name="SendElectronicNotificationResponse"/>
+      <wsdl:fault message="tns:SendElectronicNotification_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

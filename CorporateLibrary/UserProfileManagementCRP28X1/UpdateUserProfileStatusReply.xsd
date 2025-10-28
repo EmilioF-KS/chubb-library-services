@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/update_user_profile_status_reply_crp28x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/core/status_informationx2">
+	<xsd:import schemaLocation="../Schemas/StatusInformationX2.xsd"
+		namespace="http://ei/core/status_informationx2">
+	</xsd:import>
+	<xsd:complexType name="UpdateUserProfileStatusReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

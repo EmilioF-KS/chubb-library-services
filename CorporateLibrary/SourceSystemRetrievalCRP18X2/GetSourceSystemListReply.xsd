@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/corporate/get_source_system_list_reply_crp18x2" xmlns:bons1="http://ei/corporate/source_systemx1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <xsd:import namespace="http://ei/corporate/source_systemx1" schemaLocation="../Schemas/SourceSystemX1.xsd"/>
+	<xsd:complexType name="GetSourceSystemListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="SourceSystem" type="bons1:SourceSystem">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

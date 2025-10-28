@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema	targetNamespace="http://ei/corporate/get_dfi_account_reply_crp27x1"	xmlns:xsd="http://www.w3.org/2001/XMLSchema"	xmlns:bons0="http://ei/core/dfi_account">	<xsd:import schemaLocation="../Schemas/DFIAccount.xsd"		namespace="http://ei/core/dfi_account">	</xsd:import>	<xsd:complexType name="GetDFIAccountReply">		<xsd:sequence>			<xsd:element minOccurs="0" name="DFIAccount"				type="bons0:DFIAccount">				<xsd:annotation><xsd:documentation>This element is used to identify specific types of business underwritten by DFI. 
+This element is also known as Policy Account Identification Code.
+The E1T00071 Corporate Table contains valid values for this element in the &quot;DFI_ACCT_C&quot; column.
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

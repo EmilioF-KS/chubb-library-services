@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/producer/eipd02p1" xmlns:bons2="http://ei/producer/eipd02q1" xmlns:tns="http://ei/producer/producer_retrieval_prd2x4" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProducerRetrievalPRD2X4" targetNamespace="http://ei/producer/producer_retrieval_prd2x4">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_retrieval_prd2x4" xmlns:bons1="http://ei/producer/eipd02p1" xmlns:bons2="http://ei/producer/eipd02q1" xmlns:tns="http://ei/producer/producer_retrieval_prd2x4" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/producer/eipd02q1" schemaLocation="PD02Q1MSGREQUEST.xsd"/>
+      <xsd:import namespace="http://ei/producer/eipd02p1" schemaLocation="PD02P1MSGREPLY.xsd"/>
+      <xsd:element name="GetProducerWithCommissionRates2X4">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerWithCommissionRatesRequest" nillable="true" type="bons2:PD02Q1MSGREQUEST"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerWithCommissionRates2X4Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerWithCommissionRatesReply" nillable="true" type="bons1:PD02P1MSGREPLY"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerWithCommissionRates2X4RequestMsg">
+    <wsdl:part element="tns:GetProducerWithCommissionRates2X4" name="GetProducerWithCommissionRates2X4Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerWithCommissionRates2X4ResponseMsg">
+    <wsdl:part element="tns:GetProducerWithCommissionRates2X4Response" name="GetProducerWithCommissionRates2X4Result"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerRetrievalPRD2X4">
+    <wsdl:operation name="GetProducerWithCommissionRates2X4">
+      <wsdl:input message="tns:GetProducerWithCommissionRates2X4RequestMsg" name="GetProducerWithCommissionRates2X4Request"/>
+      <wsdl:output message="tns:GetProducerWithCommissionRates2X4ResponseMsg" name="GetProducerWithCommissionRates2X4Response"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

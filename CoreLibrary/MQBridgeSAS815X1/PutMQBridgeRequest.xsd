@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/core/put_mq_bridge_request_sas815x1"
+	xmlns:bons1="http://ei/core/mq_manager_property">
+	<xsd:import namespace="http://ei/core/mq_manager_property"
+		schemaLocation="MQManagerProperty.xsd" />
+	<xsd:complexType name="PutMQBridgeRequest">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="MQManagerProperty" type="bons1:MQManagerProperty">
+			</xsd:element>
+
+			<xsd:element minOccurs="0" name="MQMessageXML">
+				<xsd:annotation>
+        </xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:any minOccurs="0" namespace="##other"
+							processContents="lax" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="MQMessageString"
+				type="xsd:string">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:address_standardization_loc2x2_http="http://ei/location/address_standardization_loc2x2_http" xmlns:jaxws="http://www.ibm.com/xmlns/prod/websphere/scdl/jaxws/6.0.0" xmlns:ns1="http://ei/location/address_standardization_loc2x2" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:webservice="http://www.ibm.com/xmlns/prod/websphere/scdl/webservice/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="AddressStandardizationLOC2X2Http" name="AddressStandardizationLOC2X2Http" target="AddressStandardizationLOC2X2Mediation">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:AddressStandardizationLOC2X2"/>
+  </interfaces>
+  <esbBinding xsi:type="jaxws:JaxWsExportBinding" port="address_standardization_loc2x2_http:AddressStandardizationLOC2X2HTTP_AddressStandardizationLOC2X2HttpPort" service="address_standardization_loc2x2_http:AddressStandardizationLOC2X2HttpService"/>
+</scdl:export>

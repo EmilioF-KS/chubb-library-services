@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="PolicyContractAssociationCRP37X2" targetNamespace="http://ei/corporate/policy_contract_association_crp37x2" xmlns:bons1="http://ei/corporate/cp37q1_msgrequest" xmlns:bons2="http://ei/corporate/cp37p1_msgreply" xmlns:tns="http://ei/corporate/policy_contract_association_crp37x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/policy_contract_association_crp37x2">
+      <xsd:import namespace="http://ei/corporate/cp37p1_msgreply" schemaLocation="CP37P1MSGREPLY.xsd"/>
+      <xsd:import namespace="http://ei/corporate/cp37q1_msgrequest" schemaLocation="CP37Q1MSGREQUEST.xsd"/>
+      <xsd:element name="AssociateContractNumber37X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CP37Q1MSGREQUEST" nillable="true" type="bons1:CP37Q1MSGREQUEST"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="AssociateContractNumber37X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CP37P1MSGREPLY" nillable="true" type="bons2:CP37P1MSGREPLY"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="AssociateContractNumber37X2RequestMsg">
+    <wsdl:part element="tns:AssociateContractNumber37X2" name="AssociateContractNumber37X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="AssociateContractNumber37X2ResponseMsg">
+    <wsdl:part element="tns:AssociateContractNumber37X2Response" name="AssociateContractNumber37X2Result"/>
+  </wsdl:message>
+    <wsdl:portType name="PolicyContractAssociationCRP37X2">
+    <wsdl:operation name="AssociateContractNumber37X2">
+      <wsdl:input message="tns:AssociateContractNumber37X2RequestMsg" name="AssociateContractNumber37X2Request"/>
+      <wsdl:output message="tns:AssociateContractNumber37X2ResponseMsg" name="AssociateContractNumber37X2Response"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><mappingRoot xmlns="http://www.ibm.com/2008/ccl/Mapping" domainID="com.ibm.msl.mapping.xml" targetNamespace="http://LocationServices/LOC2X3/LOC2x3TowsAddressValidationMap" version="8.0.4.0" xmlns:map="http://LocationServices/LOC2X3/LOC2x3TowsAddressValidationMap">
+    <input correlationContext="" message="{http://ei/location/address_standardization_loc2x3m}StandardizeAddressList2X3MRequestMsg" sharedContext="" smoName="wsdl-primary" transientContext="" type="smo" types="" xpath="/body"/>
+    <output correlationContext="" message="{http://www.informatica.com/}ws_Address_ValidationIn" sharedContext="" smoName="wsdl-primary" transientContext="" type="smo" types="" xpath="/body"/>
+    <imports>
+        <import kind="java" location="ei.core.map.MapUtility" namespace="xalan://ei.core.map.MapUtility"/>
+        <import kind="xml" location="LOC2x3TowsAddressValidationMap.xml"/>
+    </imports>
+    <namespaces>
+        <namespace kind="supplement" prefix="io5" uri="http://www.ibm.com/xmlns/prod/websphere/http/sca/6.1.0"/>
+        <namespace kind="supplement" prefix="io4" uri="http://www.w3.org/2003/05/soap-envelope"/>
+        <namespace kind="supplement" prefix="io3" uri="http://www.ibm.com/xmlns/prod/websphere/mq/sca/6.0.0"/>
+        <namespace kind="supplement" prefix="io2" uri="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+        <namespace kind="supplement" prefix="io6" uri="http://www.w3.org/2005/08/addressing"/>
+        <namespace kind="supplement" prefix="io" uri="http://schemas.xmlsoap.org/ws/2004/08/addressing"/>
+        <namespace kind="extension" uri="http://www.w3.org/1999/XSL/Transform"/>
+        <namespace kind="extension" prefix="MapUtility" uri="xalan://ei.core.map.MapUtility"/>
+    </namespaces>
+    <generation>
+        <options strip-space="*"/>
+    </generation>
+    <mappingDeclaration name="LOC2x3TowsAddressValidationMap">
+        <input path="body"/>
+        <output path="body"/>
+        <foreach>
+            <input path="StandardizeAddressList2X3M/StandardizeAddressListRequest/StandardizeAddressListInputs"/>
+            <output path="ws_Address_ValidationRequest/ws_Address_ValidationRequestElement"/>
+            <function lang="xpath" ref="string">
+                <input path="AddressSequenceNumber" var="AddressSequenceNumber"/>
+                <output path="addressKey"/>
+                <param name="object" value="$AddressSequenceNumber"/>
+            </function>
+            <move>
+                <input path="StandardizedAddress/AddressLine1" var="AddressLine1"/>
+                <output path="addressLine1"/>
+            </move>
+            <move>
+                <input path="StandardizedAddress/AddressLine2"/>
+                <output path="addressLine2"/>
+            </move>
+            <move>
+                <input path="StandardizedAddress/AddressLine3"/>
+                <output path="addressLine3"/>
+            </move>
+            <move>
+                <input path="StandardizedAddress/CityName"/>
+                <output path="cityName"/>
+            </move>
+            <move>
+                <input path="StandardizedAddress/CountryCode"/>
+                <output path="countryCode"/>
+            </move>
+            <move>
+                <input path="StandardizedAddress/PostalCode"/>
+                <output path="zipCode"/>
+            </move>
+            <condition>
+                <if>
+                    <input path="StandardizedAddress/StateOrProvinceName" var="StateOrProvinceName"/>
+                    <output path="stateName"/>
+                    <test lang="xpath">$StateOrProvinceName != ''</test>
+                    <move>
+                        <input path="$StateOrProvinceName/." var="StateOrProvinceName1"/>
+                        <output path="."/>
+                    </move>
+                </if>
+                <else>
+                    <input path="StandardizedAddress/PostalStateAbbreviation"/>
+                    <output path="stateName"/>
+                    <move>
+                        <input path="."/>
+                        <output path="."/>
+                    </move>
+                </else>
+            </condition>
+        </foreach>
+    </mappingDeclaration>
+</mappingRoot>

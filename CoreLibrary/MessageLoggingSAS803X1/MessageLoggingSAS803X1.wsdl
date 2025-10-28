@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons0="http://CoreLibrary/MessageLoggingSAS803X1" xmlns:bons1="http://ei/core/store_message_request_sas803x1" xmlns:bons2="http://ei/core/store_reply_sas803x1" xmlns:bons4="http://ei/core/store_file_request_sas803x1" xmlns:tns="http://ei/core/message_logging_sas803x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="MessageLoggingSAS803X1" targetNamespace="http://ei/core/message_logging_sas803x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/core/store_file_request_sas803x1" xmlns:bons3="http://ei/core/message_logging_sas803x1" xmlns:tns="http://CoreLibrary/MessageLoggingSAS803X1" targetNamespace="http://ei/core/message_logging_sas803x1" xmlns:bons1="http://ei/core/store_message_request_sas803x1" xmlns:bons2="http://ei/core/store_reply_sas803x1" xmlns:bons4="http://ei/core/store_file_request_sas803x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/store_message_request_sas803x1" schemaLocation="StoreMessageRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/store_reply_sas803x1" schemaLocation="StoreReply.xsd"/>
+            <xsd:import namespace="http://ei/core/store_file_request_sas803x1" schemaLocation="StoreFileRequest.xsd"/>
+      <xsd:element name="StoreMessage">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StoreMessageRequest" nillable="true" type="bons1:StoreMessageRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="StoreMessageResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StoreReply" nillable="true" type="bons2:StoreReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="StoreFile">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StoreFileRequest" nillable="true" type="bons0:StoreFileRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="StoreFileResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StoreReply" nillable="true" type="bons2:StoreReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="StoreMessageRequestMsg">
+    <wsdl:part element="tns:StoreMessage" name="StoreMessageParameters"/>
+  </wsdl:message>
+    <wsdl:message name="StoreMessageResponseMsg">
+    <wsdl:part element="tns:StoreMessageResponse" name="StoreMessageResult"/>
+  </wsdl:message>
+    <wsdl:message name="StoreFileRequestMsg">
+    <wsdl:part element="tns:StoreFile" name="StoreFileParameters"/>
+  </wsdl:message>
+    <wsdl:message name="StoreFileResponseMsg">
+    <wsdl:part element="tns:StoreFileResponse" name="StoreFileResult"/>
+  </wsdl:message>
+    <wsdl:portType name="MessageLoggingSAS803X1">
+    <wsdl:operation name="StoreMessage">
+      <wsdl:input message="tns:StoreMessageRequestMsg" name="StoreMessageRequest"/>
+      <wsdl:output message="tns:StoreMessageResponseMsg" name="StoreMessageResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="StoreFile">
+      <wsdl:input message="tns:StoreFileRequestMsg" name="StoreFileRequest"/>
+      <wsdl:output message="tns:StoreFileResponseMsg" name="StoreFileResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

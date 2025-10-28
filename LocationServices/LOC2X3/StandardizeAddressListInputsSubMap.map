@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:StandardizeAddressListInputs="http://ei/location/standardize_address_list_inputs_loc2x3m" xmlns:StandardizeAddressListInputsSubMap="http://LocationServices/LOC2X3" xmlns:StandardizeAddressListInputs_1="http://ei/location/standardize_address_list_inputs_loc2x3b" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC2X3">
+  <map:name>StandardizeAddressListInputsSubMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="StandardizeAddressListInputs_1:StandardizeAddressListInputs" name="StandardizeAddressListInputs"/>
+  <map:outputBusinessObjectVariable businessObjectRef="StandardizeAddressListInputs:StandardizeAddressListInputs" name="StandardizeAddressListInputs_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="AddressSequenceNumber"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListInputs_1" property="AddressSequenceNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress"/>
+      <map:output businessObjectVariableRef="StandardizeAddressListInputs_1" property="StandardizedAddress"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

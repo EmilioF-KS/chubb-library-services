@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/get_component_list_request_sas810x1" xmlns:bons10="http://ei/core/delete_component_property_request_sas810x1" xmlns:bons2="http://ei/core/get_component_list_reply_sas810x1" xmlns:bons3="http://ei/core/get_organization_list_reply_sas810x1" xmlns:bons4="http://ei/core/simplefault" xmlns:bons5="http://ei/core/get_component_property_request_sas810x1" xmlns:bons6="http://ei/core/get_component_property_reply_sas810x1" xmlns:bons7="http://ei/core/get_component_property_list_request_sas810x1" xmlns:bons8="http://ei/core/get_component_property_list_reply_sas810x1" xmlns:bons9="http://ei/core/set_component_property_request_sas810x1" xmlns:tns="http://ei/core/component_property_management_sas810x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ComponentPropertyManagementSAS810X1" targetNamespace="http://ei/core/component_property_management_sas810x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/component_property_management_sas810x1" xmlns:bons1="http://ei/core/get_component_list_request_sas810x1" xmlns:bons10="http://ei/core/delete_component_property_request_sas810x1" xmlns:bons2="http://ei/core/get_component_list_reply_sas810x1" xmlns:bons3="http://ei/core/get_organization_list_reply_sas810x1" xmlns:bons4="http://ei/core/simplefault" xmlns:bons5="http://ei/core/get_component_property_request_sas810x1" xmlns:bons6="http://ei/core/get_component_property_reply_sas810x1" xmlns:bons7="http://ei/core/get_component_property_list_request_sas810x1" xmlns:bons8="http://ei/core/get_component_property_list_reply_sas810x1" xmlns:bons9="http://ei/core/set_component_property_request_sas810x1" xmlns:tns="http://ei/core/component_property_management_sas810x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/delete_component_property_request_sas810x1" schemaLocation="DeleteComponentPropertyRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/set_component_property_request_sas810x1" schemaLocation="SetComponentPropertyRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/get_component_property_list_reply_sas810x1" schemaLocation="GetComponentPropertyListReply.xsd"/>
+      <xsd:import namespace="http://ei/core/get_component_property_list_request_sas810x1" schemaLocation="GetComponentPropertyListRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/get_component_property_reply_sas810x1" schemaLocation="GetComponentPropertyReply.xsd"/>
+      <xsd:import namespace="http://ei/core/get_component_property_request_sas810x1" schemaLocation="GetComponentPropertyRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/core/get_organization_list_reply_sas810x1" schemaLocation="GetOrganizationListReply.xsd"/>
+      <xsd:import namespace="http://ei/core/get_component_list_reply_sas810x1" schemaLocation="GetComponentListReply.xsd"/>
+      <xsd:import namespace="http://ei/core/get_component_list_request_sas810x1" schemaLocation="GetComponentListRequest.xsd"/>
+      <xsd:element name="GetComponentList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetComponentListRequest" nillable="true" type="bons1:GetComponentListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetComponentListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetComponentListReply" nillable="true" type="bons2:GetComponentListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetOrganizationList">
+        <xsd:complexType>
+          <xsd:sequence/>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetOrganizationListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetOrganizationListReply" nillable="true" type="bons3:GetOrganizationListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetComponentProperty">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetComponentPropertyRequest" nillable="true" type="bons5:GetComponentPropertyRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetComponentPropertyResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetComponentPropertyReply" nillable="true" type="bons6:GetComponentPropertyReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons4:SimpleFault"/>
+            <xsd:element name="GetComponentPropertyList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetComponentPropertyListRequest" nillable="true" type="bons7:GetComponentPropertyListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetComponentPropertyListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetComponentPropertyListReply" nillable="true" type="bons8:GetComponentPropertyListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SetComponentProperty">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="SetComponentPropertyRequest" nillable="true" type="bons9:SetComponentPropertyRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SetComponentPropertyResponse">
+        <xsd:complexType>
+          <xsd:sequence/>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="DeleteComponentProperty">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="DeleteComponentPropertyRequest" nillable="true" type="bons10:DeleteComponentPropertyRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DeleteComponentPropertyResponse">
+        <xsd:complexType>
+          <xsd:sequence/>
+        </xsd:complexType>
+      </xsd:element>
+          </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetComponentListRequestMsg">
+    <wsdl:part element="tns:GetComponentList" name="GetComponentListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetComponentListResponseMsg">
+    <wsdl:part element="tns:GetComponentListResponse" name="GetComponentListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetOrganizationListRequestMsg">
+    <wsdl:part element="tns:GetOrganizationList" name="GetOrganizationListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetOrganizationListResponseMsg">
+    <wsdl:part element="tns:GetOrganizationListResponse" name="GetOrganizationListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetComponentPropertyRequestMsg">
+    <wsdl:part element="tns:GetComponentProperty" name="GetComponentPropertyParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetComponentPropertyResponseMsg">
+    <wsdl:part element="tns:GetComponentPropertyResponse" name="GetComponentPropertyResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetComponentList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetOrganizationList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetComponentProperty_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetComponentPropertyListRequestMsg">
+    <wsdl:part element="tns:GetComponentPropertyList" name="GetComponentPropertyListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetComponentPropertyListResponseMsg">
+    <wsdl:part element="tns:GetComponentPropertyListResponse" name="GetComponentPropertyListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetComponentPropertyList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="SetComponentPropertyRequestMsg">
+    <wsdl:part element="tns:SetComponentProperty" name="SetComponentPropertyParameters"/>
+  </wsdl:message>
+    <wsdl:message name="SetComponentPropertyResponseMsg">
+    <wsdl:part element="tns:SetComponentPropertyResponse" name="SetComponentPropertyResult"/>
+  </wsdl:message>
+    <wsdl:message name="SetComponentProperty_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="DeleteComponentPropertyRequestMsg">
+    <wsdl:part element="tns:DeleteComponentProperty" name="DeleteComponentPropertyParameters"/>
+  </wsdl:message>
+    <wsdl:message name="DeleteComponentPropertyResponseMsg">
+    <wsdl:part element="tns:DeleteComponentPropertyResponse" name="DeleteComponentPropertyResult"/>
+  </wsdl:message>
+    <wsdl:message name="DeleteComponentProperty_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ComponentPropertyManagementSAS810X1">
+    <wsdl:operation name="GetComponentList">
+      <wsdl:input message="tns:GetComponentListRequestMsg" name="GetComponentListRequest"/>
+      <wsdl:output message="tns:GetComponentListResponseMsg" name="GetComponentListResponse"/>
+      <wsdl:fault message="tns:GetComponentList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrganizationList">
+      <wsdl:input message="tns:GetOrganizationListRequestMsg" name="GetOrganizationListRequest"/>
+      <wsdl:output message="tns:GetOrganizationListResponseMsg" name="GetOrganizationListResponse"/>
+      <wsdl:fault message="tns:GetOrganizationList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetComponentProperty">
+      <wsdl:input message="tns:GetComponentPropertyRequestMsg" name="GetComponentPropertyRequest"/>
+      <wsdl:output message="tns:GetComponentPropertyResponseMsg" name="GetComponentPropertyResponse"/>
+      <wsdl:fault message="tns:GetComponentProperty_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetComponentPropertyList">
+      <wsdl:input message="tns:GetComponentPropertyListRequestMsg" name="GetComponentPropertyListRequest"/>
+      <wsdl:output message="tns:GetComponentPropertyListResponseMsg" name="GetComponentPropertyListResponse"/>
+      <wsdl:fault message="tns:GetComponentPropertyList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="SetComponentProperty">
+      <wsdl:input message="tns:SetComponentPropertyRequestMsg" name="SetComponentPropertyRequest"/>
+      <wsdl:output message="tns:SetComponentPropertyResponseMsg" name="SetComponentPropertyResponse"/>
+      <wsdl:fault message="tns:SetComponentProperty_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComponentProperty">
+      <wsdl:input message="tns:DeleteComponentPropertyRequestMsg" name="DeleteComponentPropertyRequest"/>
+      <wsdl:output message="tns:DeleteComponentPropertyResponseMsg" name="DeleteComponentPropertyResponse"/>
+      <wsdl:fault message="tns:DeleteComponentProperty_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

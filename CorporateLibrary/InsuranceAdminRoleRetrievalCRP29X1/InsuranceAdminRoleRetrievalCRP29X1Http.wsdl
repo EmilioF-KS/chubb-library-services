@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="InsuranceAdminRoleRetrievalCRP29X1Http" targetNamespace="http://ei/corporate/insurance_admin_role_retrieval_crp29x1_http" xmlns:Port_0="http://ei/corporate/insurance_admin_role_retrieval_crp29x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/insurance_admin_role_retrieval_crp29x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="InsuranceAdminRoleRetrievalCRP29X1.wsdl" namespace="http://ei/corporate/insurance_admin_role_retrieval_crp29x1"/>
+  <wsdl:binding name="InsuranceAdminRoleRetrievalCRP29X1HttpBinding" type="Port_0:InsuranceAdminRoleRetrievalCRP29X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetInsuranceAdminRoleList">
+      <soap:operation soapAction="GetInsuranceAdminRoleList"/>
+      <wsdl:input name="GetInsuranceAdminRoleListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetInsuranceAdminRoleListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetInsuranceAdminRole">
+      <soap:operation soapAction="GetInsuranceAdminRole"/>
+      <wsdl:input name="GetInsuranceAdminRoleRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetInsuranceAdminRoleResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="InsuranceAdminRoleRetrievalCRP29X1HttpService">
+    <wsdl:port binding="this:InsuranceAdminRoleRetrievalCRP29X1HttpBinding" name="InsuranceAdminRoleRetrievalCRP29X1HTTP_InsuranceAdminRoleRetrievalCRP29X1HttpPort">
+      <soap:address location="http://EIINSADMINROLERETVLCRP29X1-ut/Corporate5ServicesWeb/sca/InsuranceAdminRoleRetrievalCRP29X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="PASProducerValidationPRD809X1Export1_PASProducerValidationPRD809X1Http_Service" targetNamespace="http://ei/producer/pas_producer_validation_prd809x1_http" xmlns:Port_0="http://ei/producer/pas_producer_validation_prd809x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/producer/pas_producer_validation_prd809x1_http">
+  <wsdl:import location="PASProducerValidationPRD809X1.wsdl" namespace="http://ei/producer/pas_producer_validation_prd809x1"/>
+  <wsdl:binding name="PASProducerValidationPRD809X1HttpBinding" type="Port_0:PASProducerValidationPRD809X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ValidateProducerByTransaction809X1">
+      <soap:operation soapAction="ValidateProducerByTransaction809X1"/>
+      <wsdl:input name="ValidateProducerByTransaction809X1Request">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ValidateProducerByTransaction809X1Response">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PASProducerValidationPRD809X1HttpService">
+    <wsdl:port binding="this:PASProducerValidationPRD809X1HttpBinding" name="PASProducerValidationPRD809X1HTTP_PASProducerValidationPRD809X1HttpPort">
+      <soap:address location="http://localhost:9080/BindingMeditationWeb/sca/PASProducerValidationPRD809X1Export1"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

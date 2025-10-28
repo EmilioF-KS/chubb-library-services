@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:ELGPS212ToGetUKInformation802X1SimpelFaultReplyMap="http://Location4MediationModule" xmlns:GetUKFloodInformation_SimpleFaultReplyMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fuk_flood_information_retrieval_loc802x1%257DGetUKFloodInformation_SimpleFaultReplyMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:getFloodResponse="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice212.eliasEUZ.chubb.com%257DgetFloodResponse/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://Location4MediationModule">
+  <map:name>ELGPS212ToGetUKInformation802X1SimpelFaultReplyMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="getFloodResponse:getFloodResponse" name="getFloodResponse"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetUKFloodInformation_SimpleFaultReplyMsg:GetUKFloodInformation_SimpleFaultReplyMsg" name="GetUKFloodInformation_SimpleFaultReplyMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="getFloodResponse" property="getFloodResponse/getFloodReturn/msg"/>
+      <map:output businessObjectVariableRef="GetUKFloodInformation_SimpleFaultReplyMsg" property="SimpleFault/FaultMessageText"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	attributeFormDefault="unqualified" elementFormDefault="qualified"
+	targetNamespace="http://elias/location/elgp040_request"
+	xmlns:bons0="http://elias/location/elgp040_request"
+	xmlns:td="http://www.ibm.com/cam/2005/typedescriptor">
+	<complexType name="ELGPS040REQUEST">
+		<annotation>
+      <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+        <td:typeDescriptorCT>
+          <td:aggregateInstanceTD accessor="readWrite" attributeInBit="false" contentSize="56" offset="0" size="56">
+            <td:platformInfo defaultAddressSize="mode32" defaultBigEndian="true" defaultCodepage="ISO-8859-1" defaultExternalDecimalSign="ascii" defaultFloatType="ieeeNonExtended" language="COBOL"/>
+          </td:aggregateInstanceTD>
+        </td:typeDescriptorCT>
+      </appinfo>
+    </annotation>
+		<sequence>
+			<element name="ZIP">
+				<annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+            <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="5" offset="0" size="5">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" bigEndian="false" characterSize="1" codepage="8859-1" lengthEncoding="fixedLength" width="5"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+				<simpleType>
+					<restriction base="string">
+						<maxLength value="5" />
+					</restriction>
+				</simpleType>
+			</element>
+			<element name="STATE">
+				<annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+            <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2" offset="5" size="2">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" bigEndian="false" characterSize="1" codepage="8859-1" lengthEncoding="fixedLength" width="2"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+				<simpleType>
+					<restriction base="string">
+						<maxLength value="2" />
+					</restriction>
+				</simpleType>
+			</element>
+			<element name="HOUSE_NUM">
+				<annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+            <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="11" offset="7" size="11">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" bigEndian="false" characterSize="1" codepage="8859-1" lengthEncoding="fixedLength" width="11"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+				<simpleType>
+					<restriction base="string">
+						<maxLength value="11" />
+					</restriction>
+				</simpleType>
+			</element>
+			<element name="PRE_DIR">
+				<annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+            <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2" offset="18" size="2">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" bigEndian="false" characterSize="1" codepage="8859-1" lengthEncoding="fixedLength" width="2"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+				<simpleType>
+					<restriction base="string">
+						<maxLength value="2" />
+					</restriction>
+				</simpleType>
+			</element>
+			<element name="STREET_NAME">
+				<annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+            <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="30" offset="20" size="30">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" bigEndian="false" characterSize="1" codepage="8859-1" lengthEncoding="fixedLength" width="30"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+				<simpleType>
+					<restriction base="string">
+						<maxLength value="30" />
+					</restriction>
+				</simpleType>
+			</element>
+			<element name="STREET_TYPE">
+				<annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+            <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="4" offset="50" size="4">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" bigEndian="false" characterSize="1" codepage="8859-1" lengthEncoding="fixedLength" width="4"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+				<simpleType>
+					<restriction base="string">
+						<maxLength value="4" />
+					</restriction>
+				</simpleType>
+			</element>
+			<element name="POST_DIR">
+				<annotation>
+          <appinfo source="http://www.ibm.com/cam/2005/typedescriptor">
+            <td:typeDescriptorElement>
+            <td:initialValue kind="SPACE"/>
+              <td:simpleInstanceTD accessor="readWrite" attributeInBit="false" contentSize="2" offset="54" size="2">
+                <td:sharedType>
+                  <td:stringTD addrUnit="byte" alignment="byte" bigEndian="false" characterSize="1" codepage="8859-1" lengthEncoding="fixedLength" width="2"/>
+                </td:sharedType>
+              </td:simpleInstanceTD>
+            </td:typeDescriptorElement>
+          </appinfo>
+        </annotation>
+				<simpleType>
+					<restriction base="string">
+						<maxLength value="2" />
+					</restriction>
+				</simpleType>
+			</element>
+		</sequence>
+	</complexType>
+	<annotation>
+    <appinfo source="commonj.connector.asi">
+      <asi:annotationSet xmlns:asi="commonj.connector.asi" asiNSURI="http://www.ibm.com/cam/2005/typedescriptor" asiSchemaLocation="TypeDescriptor.xsd"/>
+    </appinfo>
+  </annotation>
+</schema>

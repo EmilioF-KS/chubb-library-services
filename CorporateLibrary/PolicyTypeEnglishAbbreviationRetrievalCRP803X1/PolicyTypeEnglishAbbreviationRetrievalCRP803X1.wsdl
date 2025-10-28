@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/policy_type_english_abbreviation_retrieval_crp803x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="PolicyTypeEnglishAbbreviationRetrievalCRP803X1" targetNamespace="http://ei/corporate/policy_type_english_abbreviation_retrieval_crp803x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/policy_type_english_abbreviation_retrieval_crp803x1" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/policy_type_english_abbreviation_retrieval_crp803x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetPolicyTypeEnglishAbbreviation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PolicyTypeCode" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>&#13;
+This element identifies the type of the insurance contract with a code.&#13;
+The Corporate table E1T00221 contain the valid values for this element in the "POL_TY_C" column.&#13;
+					</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="PolicyTypeSubCode" nillable="true" type="xsd:string" minOccurs="0" maxOccurs="1">
+              <xsd:annotation>
+                <xsd:documentation>&#13;
+The element is used to divide Policy Type Code in order to provide more categories for some insurance contracts.  (This is also known as PolicySubTypeCode.)&#13;
+The Corporate table E1T00221 contain the valid values for this element if the "POL_SUB_TY_C" column.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetPolicyTypeEnglishAbbreviationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PolicyTypeEnglishAbbreviation" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault_element" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetPolicyTypeEnglishAbbreviationRequestMsg">
+    <wsdl:part element="tns:GetPolicyTypeEnglishAbbreviation" name="GetPolicyTypeEnglishAbbreviationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyTypeEnglishAbbreviationResponseMsg">
+    <wsdl:part element="tns:GetPolicyTypeEnglishAbbreviationResponse" name="GetPolicyTypeEnglishAbbreviationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyTypeEnglishAbbreviation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault_element" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="PolicyTypeEnglishAbbreviationRetrievalCRP803X1">
+    <wsdl:documentation>&#13;
+This element is the name assigned to a policy that represents the type of insurance contract. &#13;
+The Corporate table E1T00221 contain the valid values for this element if the "POL_TY_AB" column.&#13;
+</wsdl:documentation>
+    <wsdl:operation name="GetPolicyTypeEnglishAbbreviation">
+      <wsdl:input message="tns:GetPolicyTypeEnglishAbbreviationRequestMsg" name="GetPolicyTypeEnglishAbbreviationRequest"/>
+      <wsdl:output message="tns:GetPolicyTypeEnglishAbbreviationResponseMsg" name="GetPolicyTypeEnglishAbbreviationResponse"/>
+      <wsdl:fault message="tns:GetPolicyTypeEnglishAbbreviation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

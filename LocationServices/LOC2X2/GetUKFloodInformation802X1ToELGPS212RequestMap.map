@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetUKFloodInformation802X1ToELGPS212RequestMap="http://Location4MediationModule" xmlns:GetUKFloodInformationRequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fuk_flood_information_retrieval_loc802x1%257DGetUKFloodInformationRequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:getFloodRequest="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice212.eliasEUZ.chubb.com%257DgetFloodRequest/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://Location4MediationModule">
+  <map:name>GetUKFloodInformation802X1ToELGPS212RequestMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetUKFloodInformationRequestMsg:GetUKFloodInformationRequestMsg" name="GetUKFloodInformationRequestMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="getFloodRequest:getFloodRequest" name="getFloodRequest"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKFloodInformationRequestMsg" property="GetUKFloodInformation/GetUKFloodInformationRequest/Latitude"/>
+      <map:output businessObjectVariableRef="getFloodRequest" property="getFlood/req/loc_lat"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKFloodInformationRequestMsg" property="GetUKFloodInformation/GetUKFloodInformationRequest/Longitude"/>
+      <map:output businessObjectVariableRef="getFloodRequest" property="getFlood/req/loc_lon"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKFloodInformationRequestMsg" property="GetUKFloodInformation/GetUKFloodInformationRequest/ISOCountryCode"/>
+      <map:output businessObjectVariableRef="getFloodRequest" property="getFlood/req/iso_cntry_cd"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUKFloodInformationRequestMsg" property="GetUKFloodInformation/GetUKFloodInformationRequest/GeoCodingStatusCode"/>
+      <map:output businessObjectVariableRef="getFloodRequest" property="getFlood/req/geo_status_cd"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

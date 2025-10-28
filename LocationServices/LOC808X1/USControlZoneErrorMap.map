@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetUSControlZoneInformationResponseMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fus_control_zone_information_retrieval_loc808x1%257DGetUSControlZoneInformationResponseMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:USControlZoneErrorMap="http://LocationServices/LOC808X1" xmlns:getUSControlZoneResponse="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice010.eliasEUZ.chubb.com%257DgetUSControlZoneResponse/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC808X1">
+  <map:name>USControlZoneErrorMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="getUSControlZoneResponse:getUSControlZoneResponse" name="getUSControlZoneResponse"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetUSControlZoneInformationResponseMsg:GetUSControlZoneInformationResponseMsg" name="GetUSControlZoneInformationResponseMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:custom>
+      <map:input businessObjectVariableRef="getUSControlZoneResponse" property="getUSControlZoneResponse/getUSControlZoneReturn"/>
+      <map:output businessObjectVariableRef="GetUSControlZoneInformationResponseMsg" property="GetUSControlZoneInformationResponse/GetUSControlZoneInformationReply/StatusInformation"/>
+      <map:javaCode>commonj.sdo.DataObject __getUSControlZoneResponse_getUSControlZoneResponse_getUSControlZoneReturn = (commonj.sdo.DataObject)getUSControlZoneResponse_getUSControlZoneResponse_getUSControlZoneReturn;&#xD;
+commonj.sdo.DataObject __GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation = (commonj.sdo.DataObject)GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation;&#xD;
+boolean __result__2 = ei.core.map.MapUtility.isValued(__GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation);&#xD;
+if (__result__2){&#xD;
+}&#xD;
+else{&#xD;
+	commonj.sdo.DataObject __result__6;&#xD;
+	{// create StatusInformation&#xD;
+		com.ibm.websphere.bo.BOFactory factory = 
+		   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&quot;com/ibm/websphere/bo/BOFactory&quot;);
+		 __result__6 = factory.create(&quot;http://ei/core/status_informationx2&quot;,&quot;StatusInformation&quot;);&#xD;
+	}&#xD;
+	__GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation = __result__6;&#xD;
+	GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation = __GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation;&#xD;
+}&#xD;
+java.lang.String __result__9 = __getUSControlZoneResponse_getUSControlZoneResponse_getUSControlZoneReturn.getString(&quot;error_flag&quot;);&#xD;
+java.lang.String errorFlag = __result__9;&#xD;
+__GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation.setString(&quot;StatusCode&quot;, errorFlag);&#xD;
+commonj.sdo.DataObject __result__8;&#xD;
+{// create ErrorInformation&#xD;
+	com.ibm.websphere.bo.BOFactory factory = 
+	   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&quot;com/ibm/websphere/bo/BOFactory&quot;);
+	 __result__8 = factory.create(&quot;http://ei/core/error_information&quot;,&quot;ErrorInformation&quot;);&#xD;
+}&#xD;
+commonj.sdo.DataObject errorInformation = __result__8;&#xD;
+java.lang.String __result__14 = &quot;&quot;;&#xD;
+java.lang.String errorMessage = __result__14;&#xD;
+java.lang.String __result__16 = __getUSControlZoneResponse_getUSControlZoneResponse_getUSControlZoneReturn.getString(&quot;msg&quot;);&#xD;
+java.lang.String returnMessage = __result__16;&#xD;
+java.lang.String __result__18 = &quot;EPLOC03001&quot;;&#xD;
+errorInformation.setString(&quot;ErrorCode&quot;, __result__18);&#xD;
+boolean __result__21 = ei.core.map.MapUtility.isValued(returnMessage);&#xD;
+if (__result__21){&#xD;
+	java.lang.String __result__24 = &quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving US ControlZone Information : &quot;.concat(returnMessage);&#xD;
+	errorMessage = __result__24;&#xD;
+}&#xD;
+else{&#xD;
+	java.lang.String __result__27 = &quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving US ControlZone Information.&quot;;&#xD;
+	errorMessage = __result__27;&#xD;
+}&#xD;
+java.lang.String __result__29 = &quot;W&quot;;&#xD;
+errorInformation.setString(&quot;ErrorSeverityLevel&quot;, __result__29);&#xD;
+java.lang.String __result__32 = &quot;ELIAS&quot;;&#xD;
+errorInformation.setString(&quot;ErrorSourceIdentifier&quot;, __result__32);&#xD;
+errorInformation.setString(&quot;ErrorDescription&quot;, errorMessage);&#xD;
+java.util.List __result__35 = __GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation.getList(&quot;ErrorInformation&quot;);&#xD;
+boolean __result__37;&#xD;
+{// add item to list&#xD;
+	__result__37 = __result__35.add(errorInformation);&#xD;
+}&#xD;
+
+//@generated:com.ibm.wbit.activity.ui
+//&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>
+//&lt;com.ibm.wbit.activity:CompositeActivity xmi:version=&quot;2.0&quot; xmlns:xmi=&quot;http://www.omg.org/XMI&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:com.ibm.wbit.activity=&quot;http:///com/ibm/wbit/activity.ecore&quot; name=&quot;ActivityMethod&quot;>
+//  &lt;parameters name=&quot;getUSControlZoneResponse_getUSControlZoneResponse_getUSControlZoneReturn&quot; objectType=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;Elgps010Reply&quot; namespace=&quot;http://service010.eliasEUZ.chubb.com&quot;/>
+//  &lt;/parameters>
+//  &lt;exceptions>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Exception&quot;/>
+//  &lt;/exceptions>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.1/@parameters.0&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;StatusInformation&quot; namespace=&quot;http://ei/core/status_informationx2&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:JavaActivity&quot; name=&quot;isValued&quot; category=&quot;ei.core.map.MapUtility&quot; className=&quot;ei.core.map.MapUtility&quot; static=&quot;true&quot; memberName=&quot;isValued&quot;>
+//    &lt;parameters name=&quot;dataObject&quot; dataInputs=&quot;//@executableElements.0/@dataOutputs.0&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;commonj.sdo.DataObject&quot;/>
+//    &lt;/parameters>
+//    &lt;result>
+//      &lt;dataOutputs target=&quot;//@executableElements.2&quot;/>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:BranchElement&quot; dataInputs=&quot;//@executableElements.1/@result/@dataOutputs.0&quot;>
+//    &lt;conditionalActivities>
+//      &lt;condition value=&quot;true&quot;/>
+//    &lt;/conditionalActivities>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;create StatusInformation&quot; description=&quot;create a new StatusInformation {http://ei/core/status_informationx2}&quot; category=&quot;Advanced Integration and BO services&quot; template=&quot;com.ibm.websphere.bo.BOFactory factory = &amp;#xA;   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&amp;quot;com/ibm/websphere/bo/BOFactory&amp;quot;);&amp;#xA; &amp;lt;%return%> factory.create(&amp;quot;http://ei/core/status_informationx2&amp;quot;,&amp;quot;StatusInformation&amp;quot;);&quot;>
+//        &lt;result>
+//          &lt;dataOutputs target=&quot;//@executableElements.2/@conditionalActivities.1/@executableElements.1&quot;/>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;StatusInformation&quot; namespace=&quot;http://ei/core/status_informationx2&quot; nillable=&quot;false&quot;/>
+//        &lt;/result>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.2/@conditionalActivities.1/@executableElements.0/@result/@dataOutputs.0&quot; value=&quot;GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;StatusInformation&quot; namespace=&quot;http://ei/core/status_informationx2&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.2/@conditionalActivities.1/@executableElements.0 //@executableElements.2/@conditionalActivities.1/@executableElements.1&quot;/>
+//      &lt;condition value=&quot;&quot;/>
+//    &lt;/conditionalActivities>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;create ErrorInformation&quot; description=&quot;create a new ErrorInformation {http://ei/core/error_information}&quot; category=&quot;Advanced Integration and BO services&quot; template=&quot;com.ibm.websphere.bo.BOFactory factory = &amp;#xA;   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&amp;quot;com/ibm/websphere/bo/BOFactory&amp;quot;);&amp;#xA; &amp;lt;%return%> factory.create(&amp;quot;http://ei/core/error_information&amp;quot;,&amp;quot;ErrorInformation&amp;quot;);&quot;>
+//    &lt;result>
+//      &lt;dataOutputs target=&quot;//@executableElements.8&quot;/>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot; nillable=&quot;false&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;getUSControlZoneResponse_getUSControlZoneResponse_getUSControlZoneReturn.error_flag&quot; field=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.5&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.4/@dataOutputs.0&quot; value=&quot;errorFlag&quot; localVariable=&quot;//@localVariables.3&quot; variable=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;errorFlag&quot; localVariable=&quot;//@localVariables.3&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.7&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.6/@dataOutputs.0&quot; value=&quot;GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation.StatusCode&quot; field=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.3/@result/@dataOutputs.0&quot; value=&quot;errorInformation&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;&amp;quot;&quot; assignable=&quot;false&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.10&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.9/@dataOutputs.0&quot; value=&quot;errorMessage&quot; localVariable=&quot;//@localVariables.1&quot; variable=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;getUSControlZoneResponse_getUSControlZoneResponse_getUSControlZoneReturn.msg&quot; field=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.12&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.11/@dataOutputs.0&quot; value=&quot;returnMessage&quot; localVariable=&quot;//@localVariables.2&quot; variable=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;EPLOC03001&amp;quot;&quot; assignable=&quot;false&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.14&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.13/@dataOutputs.0&quot; value=&quot;errorInformation.ErrorCode&quot; field=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;returnMessage&quot; localVariable=&quot;//@localVariables.2&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.16/@parameters.0&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:JavaActivity&quot; name=&quot;isValued&quot; category=&quot;ei.core.map.MapUtility&quot; className=&quot;ei.core.map.MapUtility&quot; static=&quot;true&quot; memberName=&quot;isValued&quot;>
+//    &lt;parameters name=&quot;str&quot; dataInputs=&quot;//@executableElements.15/@dataOutputs.0&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.String&quot;/>
+//    &lt;/parameters>
+//    &lt;result>
+//      &lt;dataOutputs target=&quot;//@executableElements.17&quot;/>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:BranchElement&quot; dataInputs=&quot;//@executableElements.16/@result/@dataOutputs.0&quot;>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving US ControlZone Information : &amp;quot;.concat( returnMessage)&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.17/@conditionalActivities.0/@executableElements.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.String&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.17/@conditionalActivities.0/@executableElements.0/@dataOutputs.0&quot; value=&quot;errorMessage&quot; localVariable=&quot;//@localVariables.1&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.17/@conditionalActivities.0/@executableElements.0 //@executableElements.17/@conditionalActivities.0/@executableElements.1&quot;/>
+//      &lt;condition value=&quot;true&quot;/>
+//    &lt;/conditionalActivities>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving US ControlZone Information.&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.17/@conditionalActivities.1/@executableElements.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.17/@conditionalActivities.1/@executableElements.0/@dataOutputs.0&quot; value=&quot;errorMessage&quot; localVariable=&quot;//@localVariables.1&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.17/@conditionalActivities.1/@executableElements.0 //@executableElements.17/@conditionalActivities.1/@executableElements.1&quot;/>
+//      &lt;condition value=&quot;&quot;/>
+//    &lt;/conditionalActivities>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;W&amp;quot;&quot; assignable=&quot;false&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.19&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.18/@dataOutputs.0&quot; value=&quot;errorInformation.ErrorSeverityLevel&quot; field=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;errorMessage&quot; localVariable=&quot;//@localVariables.1&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.23&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;ELIAS&amp;quot;&quot; assignable=&quot;false&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.22&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.21/@dataOutputs.0&quot; value=&quot;errorInformation.ErrorSourceIdentifier&quot; field=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.20/@dataOutputs.0&quot; value=&quot;errorInformation.ErrorDescription&quot; field=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;GetUSControlZoneInformationResponseMsg_GetUSControlZoneInformationResponse_GetUSControlZoneInformationReply_StatusInformation.ErrorInformation&quot; field=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.26/@parameters.0&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;errorInformation&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.26/@parameters.1&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;add item to list&quot; description=&quot;Add the provided Object at the end of the list&quot; category=&quot;list&quot; template=&quot;&amp;lt;%return%> &amp;lt;%list%>.add(&amp;lt;%object%>);&quot;>
+//    &lt;parameters name=&quot;list&quot; dataInputs=&quot;//@executableElements.24/@dataOutputs.0&quot; displayName=&quot;list&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//    &lt;/parameters>
+//    &lt;parameters name=&quot;object&quot; dataInputs=&quot;//@executableElements.25/@dataOutputs.0&quot; displayName=&quot;object&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Object&quot;/>
+//    &lt;/parameters>
+//    &lt;result name=&quot;added&quot; displayName=&quot;added&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;localVariables name=&quot;errorInformation&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot;/>
+//  &lt;/localVariables>
+//  &lt;localVariables name=&quot;errorMessage&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/localVariables>
+//  &lt;localVariables name=&quot;returnMessage&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/localVariables>
+//  &lt;localVariables name=&quot;errorFlag&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/localVariables>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.0 //@executableElements.1 //@executableElements.2&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.4 //@executableElements.5&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.6 //@executableElements.7&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.3 //@executableElements.8&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.9 //@executableElements.10&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.11 //@executableElements.12&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.13 //@executableElements.14&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.15 //@executableElements.16 //@executableElements.17&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.18 //@executableElements.19&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.21 //@executableElements.22&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.20 //@executableElements.23&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.24 //@executableElements.25 //@executableElements.26&quot;/>
+//&lt;/com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG&#xD;
+//!SMAP!*L&#xD;
+//!SMAP!2:3,1&#xD;
+//!SMAP!3:4,1&#xD;
+//!SMAP!6:7,6&#xD;
+//!SMAP!7:13,2&#xD;
+//!SMAP!8:19,6&#xD;
+//!SMAP!9:16,1&#xD;
+//!SMAP!10:17,1&#xD;
+//!SMAP!12:18,1&#xD;
+//!SMAP!13:25,1&#xD;
+//!SMAP!14:26,1&#xD;
+//!SMAP!15:27,1&#xD;
+//!SMAP!16:28,1&#xD;
+//!SMAP!17:29,1&#xD;
+//!SMAP!18:30,1&#xD;
+//!SMAP!19:31,1&#xD;
+//!SMAP!21:32,1&#xD;
+//!SMAP!22:33,1&#xD;
+//!SMAP!24:34,1&#xD;
+//!SMAP!25:35,1&#xD;
+//!SMAP!27:38,1&#xD;
+//!SMAP!28:39,1&#xD;
+//!SMAP!29:41,1&#xD;
+//!SMAP!30:42,1&#xD;
+//!SMAP!32:43,1&#xD;
+//!SMAP!33:44,1&#xD;
+//!SMAP!34:45,1&#xD;
+//!SMAP!35:46,1&#xD;
+//!SMAP!37:47,4&#xD;
+//!SMAP!1000000:270,1</map:javaCode>
+    </map:custom>
+  </map:propertyMap>
+</map:businessObjectMap>

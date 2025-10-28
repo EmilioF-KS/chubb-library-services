@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:component xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns1="http://ei/location/address_standardization_loc2x3b" xmlns:ns2="http://ei/location/address_standardization_loc2x2" xmlns:ns3="http://ei/location/address_standardization_loc2x3m" xmlns:process="http://www.ibm.com/xmlns/prod/websphere/scdl/business-process/6.0.0" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="AddressStandardizationLOC2X3Process" name="AddressStandardizationLOC2X3Process">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:AddressStandardizationLOC2X3B">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="true"/>
+    </interface>
+  </interfaces>
+  <references>
+    <reference name="AddressStandardizationLOC2X2Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns2:AddressStandardizationLOC2X2"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <wire target="AddressStandardizationLOC2X2Mediation"/>
+    </reference>
+    <reference name="AddressStandardizationLOC2X3MPartner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns3:AddressStandardizationLOC2X3M"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <wire target="AddressStandardizationLOC2X3MMediation"/>
+    </reference>
+  </references>
+  <implementation xsi:type="process:ProcessImplementation">
+    <scdl:implementationQualifier xsi:type="scdl:Transaction" value="global"/>
+    <process bpel="/LOC2X3/AddressStandardizationLOC2X3Process.bpel"/>
+  </implementation>
+</scdl:component>

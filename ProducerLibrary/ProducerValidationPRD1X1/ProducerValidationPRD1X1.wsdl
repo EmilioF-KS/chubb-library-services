@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons3="http://ei/producer/producer_validation_prd1x1" xmlns:bons4="http://ei/producer/producer_validation_request_prd1x1" xmlns:bons5="http://ei/producer/producer_validation_reply_prd1x1" xmlns:tns="http://ei/producer/producer_validation_prd1x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProducerValidationPRD1X1" targetNamespace="http://ei/producer/producer_validation_prd1x1">
+	<wsdl:types>
+		<xsd:schema xmlns:tns="http://ei/producer/producer_validation" targetNamespace="http://ei/producer/producer_validation_prd1x1" xmlns:bons3="http://ei/producer/producer_validation_prd1x1" xmlns:bons4="http://ei/producer/producer_validation_request_prd1x1" xmlns:bons5="http://ei/producer/producer_validation_reply_prd1x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/producer/producer_validation_reply_prd1x1" schemaLocation="ValidateProducerByTransactionReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/producer_validation_request_prd1x1" schemaLocation="ValidateProducerByTransactionRequest.xsd"/>
+			<xsd:element name="ValidateProducerByTransaction">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="ValidateProducerByTransactionRequest" nillable="true" type="bons4:ValidateProducerByTransactionRequest"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="ValidateProducerByTransactionResponseType">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="ValidateProducerByTransactionReply" nillable="true" type="bons5:ValidateProducerByTransactionReply"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="ValidateProducerByTransactionRequestMsg">
+		<wsdl:part element="tns:ValidateProducerByTransaction" name="ValidateProducerByTransactionRequest"/>
+	</wsdl:message>
+	<wsdl:message name="ValidateProducerByTransactionResponseMsg">
+		<wsdl:part element="tns:ValidateProducerByTransactionResponseType" name="ValidateProducerByTransactionResponseType"/>
+	</wsdl:message>
+
+	<wsdl:portType name="ProducerValidationPRD1X1">
+		<wsdl:operation name="ValidateProducerByTransaction">
+			<wsdl:input message="tns:ValidateProducerByTransactionRequestMsg" name="ValidateProducerByTransactionRequest"/>
+			<wsdl:output message="tns:ValidateProducerByTransactionResponseMsg" name="ValidateProducerByTransactionResponse"/>
+		</wsdl:operation>
+	</wsdl:portType>
+</wsdl:definitions>

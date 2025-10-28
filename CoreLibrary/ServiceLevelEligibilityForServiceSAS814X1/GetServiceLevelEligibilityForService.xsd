@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/core/get_service_level_eligibility_for_service_sas814x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:complexType name="GetServiceLevelEligibilityForService">
+		<xsd:sequence>
+			<xsd:element maxOccurs="1" minOccurs="1" name="ServiceName"
+				type="xsd:string">
+				<xsd:annotation/>
+			</xsd:element>
+			<xsd:element maxOccurs="1" minOccurs="1"
+				name="ServiceVersion" type="xsd:string">
+				<xsd:annotation/>
+			</xsd:element>
+
+
+			<xsd:element maxOccurs="1" minOccurs="1" name="ConsumerId"
+				type="xsd:string">
+				<xsd:annotation/>
+			</xsd:element>
+
+			<xsd:element maxOccurs="1" minOccurs="0"
+				name="TransportProtocol" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

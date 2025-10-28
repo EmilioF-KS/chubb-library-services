@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:Producer="http://ei/producer/producer" xmlns:ProducerX2ToProducerSubmap="http://ei/producer/producerx2_to_producer_submap" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" xmlns:producerx2="http://ei/producer/producerx2" targetNamespace="http://ei/producer/producerx2_to_producer_submap">
+  <map:name>ProducerX2ToProducerSubmap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="producerx2:Producer" name="Producer"/>
+  <map:outputBusinessObjectVariable businessObjectRef="Producer:Producer" name="Producer_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProducerName"/>
+      <map:output businessObjectVariableRef="Producer_1" property="FullName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProducerNumber"/>
+      <map:output businessObjectVariableRef="Producer_1" property="ProducerNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProducerSubNumber"/>
+      <map:output businessObjectVariableRef="Producer_1" property="SubProducerNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/AddressLine1"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/AddressLine1"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/AddressLine2"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/AddressLine2"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/CityName"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/CityName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/StateOrProvinceCode"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/StateOrProvinceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="8">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/StateOrProvinceName"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/StateOrProvinceName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="9">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/StateOrProvinceAbbreviation"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/StateOrProvinceAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="10">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/PostalCode"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/PostalCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="11">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/CountryCode"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/CountryCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="12">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/CountryName"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/CountryName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="13">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="MailingAddress/CountryAbbreviation"/>
+      <map:output businessObjectVariableRef="Producer_1" property="MailingAddress/CountryAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="14">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProducerRoleCode"/>
+      <map:output businessObjectVariableRef="Producer_1" property="ProducerRoleCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="15">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProducerRoleName"/>
+      <map:output businessObjectVariableRef="Producer_1" property="ProducerRoleName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="16">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProducerRoleAbbreviation"/>
+      <map:output businessObjectVariableRef="Producer_1" property="ProducerRoleAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="17">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProcessingOfficeNumber"/>
+      <map:output businessObjectVariableRef="Producer_1" property="ProcessingOfficeNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="18">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProducingBranchNumber"/>
+      <map:output businessObjectVariableRef="Producer_1" property="ProducingBranchNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="19">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProducingBranchCode"/>
+      <map:output businessObjectVariableRef="Producer_1" property="ProducingBranchCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="20">
+    <map:move>
+      <map:input businessObjectVariableRef="Producer" property="ProducingBranchAbbreviation"/>
+      <map:output businessObjectVariableRef="Producer_1" property="ProducingBranchAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

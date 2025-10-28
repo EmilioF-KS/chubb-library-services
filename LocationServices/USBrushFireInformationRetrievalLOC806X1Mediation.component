@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:component xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mfc="http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0" xmlns:ns1="http://ei/location/us_brush_fire_information_retrieval_loc806x1" xmlns:ns2="http://service029.eliasEUZ.chubb.com" xmlns:ns3="http://ei/core/endpoint_retrieval_sas809x1" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="USBrushFireInformationRetrievalLOC806X1Mediation" name="USBrushFireInformationRetrievalLOC806X1Mediation">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" portType="ns1:USBrushFireInformationRetrievalLOC806X1">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="true"/>
+    </interface>
+  </interfaces>
+  <references>
+    <reference name="Elgps029WebPartner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns2:Elgps029Web"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <wire target="ELGPS029WebPartner"/>
+    </reference>
+    <reference name="EndpointRetrievalSAS809X1Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns3:EndpointRetrievalSAS809X1"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability"/>
+      <scdl:referenceQualifier xsi:type="scdl:DeliverAsyncAt" value="commit"/>
+      <wire target="EndpointRetrievalSAS809X1Partner"/>
+    </reference>
+  </references>
+  <implementation xsi:type="mfc:MediationFlowImplementation" mfcFile="LOC806X1/USBrushFireInformationRetrievalLOC806X1Mediation.mfc">
+    <scdl:implementationQualifier xsi:type="scdl:Transaction" value="global"/>
+  </implementation>
+</scdl:component>

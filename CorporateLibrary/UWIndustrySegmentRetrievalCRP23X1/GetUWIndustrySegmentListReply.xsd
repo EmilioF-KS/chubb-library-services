@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/corporate/get_uw_industry_segment_list_reply_crp23x1" xmlns:bons0="http://ei/core/uw_industry_segment" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <xsd:import namespace="http://ei/core/uw_industry_segment" schemaLocation="../Schemas/UWIndustrySegment.xsd"/>
+	<xsd:complexType name="GetUWIndustrySegmentListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="UWIndustrySegment" type="bons0:UWIndustrySegment">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" elementFormDefault="qualified">
+
+    <include schemaLocation="TaxInfo.xsd"></include>
+    <include schemaLocation="QccInfo.xsd"></include>
+    <complexType name="Location">
+        <sequence>
+        	<element name="locationPlaceCode" type="string"></element>
+        	<element name="cityName" type="string"></element>
+        	<element name="cityCode" type="string"></element>
+        	<element name="cityNameSort" type="string"></element>
+        	<element name="countyName" type="string"></element>
+        	<element name="countyCode" type="string"></element>
+            <element name="stateProvinceAbbreviation" type="string"></element>
+            <element name="postalStateAbbreviation" type="string"></element>
+            <element name="stateOrProvinceName" type="string"></element>
+        	<element name="stateOrProvinceCode" type="string"></element>
+        	<element name="countryName" type="string"></element>
+        	<element name="countryCode" type="string"></element>
+        	<element name="postalCode" type="string"></element>
+        	<element name="fireDistrictCode" type="string"></element>
+        	<element name="locationClassCode" type="string"></element>
+        	<element name="windstormZoneIndicator" type="string"></element>
+        	<element name="windstormZoneCode" type="string"></element>
+        	<element name="nextMcNallyPlaceCode" type="string"></element>
+        	<element name="poBoxIndicator" type="string"></element>
+        	<element name="useMcNallyPlaceCode" type="string"></element>
+        	<element name="useZipCode" type="string"></element>
+        	<element name="mcNallyIncluisonPlaceCode" type="string"></element>
+        	<element name="taxInfo" type="tns:TaxInfo" minOccurs="0"
+        		maxOccurs="1">
+        	</element>
+        	<element name="qccInfo" type="tns:QccInfo" minOccurs="0"
+        		maxOccurs="1">
+        	</element>
+        </sequence>
+    </complexType>
+</schema>

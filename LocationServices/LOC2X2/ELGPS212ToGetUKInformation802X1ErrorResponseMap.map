@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:ELGPS212ToGetUKInformation802X1ErrorResponseMap="http://Location4MediationModule" xmlns:GetUKFloodInformationResponseMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fuk_flood_information_retrieval_loc802x1%257DGetUKFloodInformationResponseMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:getFloodResponse="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice212.eliasEUZ.chubb.com%257DgetFloodResponse/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://Location4MediationModule">
+  <map:name>ELGPS212ToGetUKInformation802X1ErrorResponseMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="getFloodResponse:getFloodResponse" name="getFloodResponse"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetUKFloodInformationResponseMsg:GetUKFloodInformationResponseMsg" name="GetUKFloodInformationResponseMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:set value="EPLOC03001">
+      <map:output businessObjectVariableRef="GetUKFloodInformationResponseMsg" property="GetUKFloodInformationResponse/GetUKFloodInformationReply/StatusInformation/Error[1]/ErrorCode"/>
+    </map:set>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="getFloodResponse" property="getFloodResponse/getFloodReturn/error_flag"/>
+      <map:output businessObjectVariableRef="GetUKFloodInformationResponseMsg" property="GetUKFloodInformationResponse/GetUKFloodInformationReply/StatusInformation/StatusCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:custom>
+      <map:input businessObjectVariableRef="getFloodResponse" property="getFloodResponse/getFloodReturn/msg"/>
+      <map:output businessObjectVariableRef="GetUKFloodInformationResponseMsg" property="GetUKFloodInformationResponse/GetUKFloodInformationReply/StatusInformation/Error[1]/ErrorDescription"/>
+      <map:javaCode>java.lang.String __getFloodResponse_getFloodResponse_getFloodReturn_msg = (java.lang.String)getFloodResponse_getFloodResponse_getFloodReturn_msg;&#xD;
+java.lang.String __GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription = (java.lang.String)GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription;&#xD;
+java.lang.String errorMsg = __getFloodResponse_getFloodResponse_getFloodReturn_msg;&#xD;
+boolean __result__4 = ei.core.map.MapUtility.isValued(errorMsg);&#xD;
+if (__result__4){&#xD;
+	java.lang.String __result__7 = &quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving Flood details : &quot; + errorMsg;&#xD;
+	__GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription = __result__7;&#xD;
+	GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription = __GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription;&#xD;
+}&#xD;
+else{&#xD;
+	java.lang.String __result__10 = &quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving Flood details&quot;;&#xD;
+	__GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription = __result__10;&#xD;
+	GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription = __GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription;&#xD;
+}&#xD;
+
+//@generated:com.ibm.wbit.activity.ui
+//&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>
+//&lt;com.ibm.wbit.activity:CompositeActivity xmi:version=&quot;2.0&quot; xmlns:xmi=&quot;http://www.omg.org/XMI&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:com.ibm.wbit.activity=&quot;http:///com/ibm/wbit/activity.ecore&quot; name=&quot;ActivityMethod&quot;>
+//  &lt;parameters name=&quot;getFloodResponse_getFloodResponse_getFloodReturn_msg&quot; objectType=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/parameters>
+//  &lt;exceptions>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Exception&quot;/>
+//  &lt;/exceptions>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;getFloodResponse_getFloodResponse_getFloodReturn_msg&quot; variable=&quot;true&quot; assignable=&quot;false&quot; input=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.1&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.0/@dataOutputs.0&quot; value=&quot;errorMsg&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;errorMsg&quot; localVariable=&quot;//@localVariables.0&quot; variable=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.3/@parameters.0&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:JavaActivity&quot; name=&quot;isValued&quot; category=&quot;ei.core.map.MapUtility&quot; className=&quot;ei.core.map.MapUtility&quot; static=&quot;true&quot; memberName=&quot;isValued&quot;>
+//    &lt;parameters name=&quot;str&quot; dataInputs=&quot;//@executableElements.2/@dataOutputs.0&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.String&quot;/>
+//    &lt;/parameters>
+//    &lt;result>
+//      &lt;dataOutputs target=&quot;//@executableElements.4&quot;/>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:BranchElement&quot; dataInputs=&quot;//@executableElements.3/@result/@dataOutputs.0&quot;>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving Flood details : &amp;quot; + errorMsg&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.4/@conditionalActivities.0/@executableElements.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.4/@conditionalActivities.0/@executableElements.0/@dataOutputs.0&quot; value=&quot;GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.4/@conditionalActivities.0/@executableElements.0 //@executableElements.4/@conditionalActivities.0/@executableElements.1&quot;/>
+//      &lt;condition value=&quot;true&quot;/>
+//    &lt;/conditionalActivities>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving Flood details&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.4/@conditionalActivities.1/@executableElements.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.4/@conditionalActivities.1/@executableElements.0/@dataOutputs.0&quot; value=&quot;GetUKFloodInformationResponseMsg_GetUKFloodInformationResponse_GetUKFloodInformationReply_StatusInformation_Error1_ErrorDescription&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.4/@conditionalActivities.1/@executableElements.0 //@executableElements.4/@conditionalActivities.1/@executableElements.1&quot;/>
+//      &lt;condition value=&quot;&quot;/>
+//    &lt;/conditionalActivities>
+//  &lt;/executableElements>
+//  &lt;localVariables name=&quot;errorMsg&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/localVariables>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.0 //@executableElements.1&quot;/>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.2 //@executableElements.3 //@executableElements.4&quot;/>
+//&lt;/com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG&#xD;
+//!SMAP!*L&#xD;
+//!SMAP!2:3,1&#xD;
+//!SMAP!4:4,1&#xD;
+//!SMAP!5:5,1&#xD;
+//!SMAP!7:6,1&#xD;
+//!SMAP!8:7,2&#xD;
+//!SMAP!10:11,1&#xD;
+//!SMAP!11:12,2&#xD;
+//!SMAP!1000000:86,1</map:javaCode>
+    </map:custom>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="getFloodResponse" property="getFloodResponse/getFloodReturn/error_flag"/>
+      <map:output businessObjectVariableRef="GetUKFloodInformationResponseMsg" property="GetUKFloodInformationResponse/GetUKFloodInformationReply/StatusInformation/Error[1]/ErrorSeverityLevel"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

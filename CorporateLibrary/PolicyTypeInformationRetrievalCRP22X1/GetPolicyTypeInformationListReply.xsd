@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/corporate/get_policy_type_information_list_crp22x1" xmlns:bons0="http://ei/core/policy_type_information" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import namespace="http://ei/core/policy_type_information" schemaLocation="../Schemas/PolicyTypeInformation.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetPolicyTypeInformationListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="PolicyTypeInformation" type="bons0:PolicyTypeInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

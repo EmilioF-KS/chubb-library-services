@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="EliasELGPS007" targetNamespace="http://ei/location/elgps007" xmlns:bons1="http://ei/location/elgps007_request" xmlns:bons2="http://ei/location/elgps007_reply" xmlns:tns="http://ei/location/elgps007" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/elgps007">
+      <xsd:import namespace="http://ei/location/elgps007_reply" schemaLocation="ELGPS007Reply.xsd"/>
+      <xsd:import namespace="http://ei/location/elgps007_request" schemaLocation="ELGPS007Request.xsd"/>
+      <xsd:element name="Get4WallAggregation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Get4WallAggregationRequest" nillable="true" type="bons1:ELGPS007Request"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Get4WallAggregationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Get4WallAggregationReply" nillable="true" type="bons2:ELGPS007Reply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="Get4WallAggregationRequestMsg">
+    <wsdl:part element="tns:Get4WallAggregation" name="Get4WallAggregationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="Get4WallAggregationResponseMsg">
+    <wsdl:part element="tns:Get4WallAggregationResponse" name="Get4WallAggregationResult"/>
+  </wsdl:message>
+    <wsdl:portType name="EliasELGPS007">
+    <wsdl:operation name="Get4WallAggregation">
+      <wsdl:input message="tns:Get4WallAggregationRequestMsg" name="Get4WallAggregationRequest"/>
+      <wsdl:output message="tns:Get4WallAggregationResponseMsg" name="Get4WallAggregationResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

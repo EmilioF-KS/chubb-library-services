@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_enterprise_ownership_cross_ref_list_request_crp812x1">
+	<xsd:complexType name="GetEnterpriseOwnershipCrossRefListRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies internal/external sources of information. This is also known as
+the System Source Code. The Corporate table E1T00871 contains the valid values for this
+element in the &quot;SYS_SRC_C&quot; column.
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AsOfDate"
+				type="xsd:date"><xsd:annotation><xsd:documentation>This element contains the search start date.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

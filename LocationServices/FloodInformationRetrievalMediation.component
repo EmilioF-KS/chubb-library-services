@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:component xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mfc="http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0" xmlns:ns1="http://ei/location/au_flood_information_retrieval_loc805x1" xmlns:ns2="http://service214.eliasEUZ.chubb.com" xmlns:ns3="http://ei/core/endpoint_retrieval_sas809x1" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="FloodInformationRetrievalMediation" name="FloodInformationRetrievalMediation">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:AUFloodInformationRetrievalLOC805X1">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="true"/>
+    </interface>
+  </interfaces>
+  <references>
+    <reference name="EndpointRetrievalSAS809X1Partner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns3:EndpointRetrievalSAS809X1"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <wire target="EndpointRetrievalSAS809X1Partner"/>
+    </reference>
+    <reference name="Elgps214WebPartner">
+      <interface xsi:type="wsdl:WSDLPortType" portType="ns2:Elgps214Web"/>
+      <scdl:referenceQualifier xsi:type="scdl:SuspendTransaction" value="false"/>
+      <scdl:referenceQualifier xsi:type="scdl:Reliability" value="bestEffort"/>
+      <wire target="Elgps214WebPartner"/>
+    </reference>
+  </references>
+  <implementation xsi:type="mfc:MediationFlowImplementation" mfcFile="FloodInformationRetrievalMediation.mfc">
+    <scdl:implementationQualifier xsi:type="scdl:Transaction" value="global"/>
+  </implementation>
+</scdl:component>

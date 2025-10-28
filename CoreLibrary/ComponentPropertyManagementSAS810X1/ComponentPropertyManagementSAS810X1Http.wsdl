@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/core/component_property_management_sas810x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/core/component_property_management_sas810x1_http" name="ComponentPropertyManagementSAS810X1Http" targetNamespace="http://ei/core/component_property_management_sas810x1_http">
+  <wsdl:import location="ComponentPropertyManagementSAS810X1.wsdl" namespace="http://ei/core/component_property_management_sas810x1"/>
+  <wsdl:binding name="ComponentPropertyManagementSAS810X1HttpBinding" type="Port_0:ComponentPropertyManagementSAS810X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetComponentList">
+      <soap:operation soapAction="GetComponentList"/>
+      <wsdl:input name="GetComponentListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetComponentListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrganizationList">
+      <soap:operation soapAction="GetOrganizationList"/>
+      <wsdl:input name="GetOrganizationListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetOrganizationListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetComponentProperty">
+      <soap:operation soapAction="GetComponentProperty"/>
+      <wsdl:input name="GetComponentPropertyRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetComponentPropertyResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetComponentPropertyList">
+      <soap:operation soapAction="GetComponentPropertyList"/>
+      <wsdl:input name="GetComponentPropertyListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetComponentPropertyListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SetComponentProperty">
+      <soap:operation soapAction="SetComponentProperty"/>
+      <wsdl:input name="SetComponentPropertyRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="SetComponentPropertyResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComponentProperty">
+      <soap:operation soapAction="DeleteComponentProperty"/>
+      <wsdl:input name="DeleteComponentPropertyRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="DeleteComponentPropertyResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ComponentPropertyManagementSAS810X1HttpService">
+    <wsdl:port binding="this:ComponentPropertyManagementSAS810X1HttpBinding" name="ComponentPropertyManagementSAS810X1HTTP_ComponentPropertyManagementSAS810X1HttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

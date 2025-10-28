@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:bons0="http://ei/core/customer_groupx2" targetNamespace="http://ei/corporate/get_customer_group_list_reply_crp16x1">
+	<xsd:import namespace="http://ei/core/customer_groupx2" schemaLocation="../Schemas/CustomerGroupX2.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetCustomerGroupListReply">
+		<xsd:sequence>
+
+
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="CustomerGroup" type="bons0:CustomerGroup">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

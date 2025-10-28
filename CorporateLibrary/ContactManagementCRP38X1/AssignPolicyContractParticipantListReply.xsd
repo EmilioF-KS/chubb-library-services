@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/crp/assign_policy_contract_participant_list_reply_crp38x1"
+	xmlns:bons1="http://ei/core/status_informationx2">
+
+	<xsd:import schemaLocation="../Schemas/StatusInformationX2.xsd"
+		namespace="http://ei/core/status_informationx2">
+	</xsd:import>
+	<xsd:complexType name="AssignPolicyContractParticipantListReply">
+		<xsd:sequence>
+
+
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons1:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

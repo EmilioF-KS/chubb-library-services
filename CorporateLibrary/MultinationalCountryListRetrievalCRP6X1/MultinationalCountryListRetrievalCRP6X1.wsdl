@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/corporate/get_multinational_country_list_by_coverage_type_name_reply_crp6x1" xmlns:bons2="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/multinational_country_list_retrieval_crp6x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="MultinationalCountryListRetrievalCRP6X1" targetNamespace="http://ei/corporate/multinational_country_list_retrieval_crp6x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/multinational_country_list_retrieval_crp6x1" xmlns:bons1="http://ei/corporate/get_multinational_country_list_by_coverage_type_name_reply_crp6x1" xmlns:bons2="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/multinational_country_list_retrieval_crp6x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_multinational_country_list_by_coverage_type_name_reply_crp6x1" schemaLocation="GetMultinationalCountryListByCoverageTypeNameReply.xsd"/>
+      <xsd:element name="GetMultinationalCountryListByCoverageTypeName">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element maxOccurs="1" minOccurs="1" name="CoverageTypeName" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the name for the type coverage provided by the policy. </xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetMultinationalCountryListByCoverageTypeNameResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetMultinationalCountryListByCoverageTypeNameReply" nillable="true" type="bons1:GetMultinationalCountryListByCoverageTypeNameReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons2:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetMultinationalCountryListByCoverageTypeNameRequestMsg">
+    <wsdl:part element="tns:GetMultinationalCountryListByCoverageTypeName" name="GetMultinationalCountryListByCoverageTypeNameParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetMultinationalCountryListByCoverageTypeNameResponseMsg">
+    <wsdl:part element="tns:GetMultinationalCountryListByCoverageTypeNameResponse" name="GetMultinationalCountryListByCoverageTypeNameResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetMultinationalCountryListByCoverageTypeName_SimpleFaultMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFault"/>
+  </wsdl:message>
+    <wsdl:portType name="MultinationalCountryListRetrievalCRP6X1">
+    <wsdl:operation name="GetMultinationalCountryListByCoverageTypeName">
+      <wsdl:input message="tns:GetMultinationalCountryListByCoverageTypeNameRequestMsg" name="GetMultinationalCountryListByCoverageTypeNameRequest"/>
+      <wsdl:output message="tns:GetMultinationalCountryListByCoverageTypeNameResponseMsg" name="GetMultinationalCountryListByCoverageTypeNameResponse"/>
+      <wsdl:fault message="tns:GetMultinationalCountryListByCoverageTypeName_SimpleFaultMsg" name="SimpleFault"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

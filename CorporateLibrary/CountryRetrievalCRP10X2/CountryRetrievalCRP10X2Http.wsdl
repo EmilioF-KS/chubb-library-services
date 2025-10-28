@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="CountryRetrievalCRP10X2Http" targetNamespace="http://ei/corporate/country_retrieval_crp10x2_http" xmlns:bons0="http://ei/corporate/country_retrieval_crp10x2" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:this="http://ei/corporate/country_retrieval_crp10x2_http">
+  <wsdl:import location="CountryRetrievalCRP10X2.wsdl" namespace="http://ei/corporate/country_retrieval_crp10x2"/>
+    <wsdl:binding name="CountryRetrievalCRP10X2HttpBinding" type="bons0:CountryRetrievalCRP10X2">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetCountry">
+      <soap:operation soapAction="GetCountry"/>
+      <wsdl:input name="GetCountryRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetCountryResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCountryList">
+      <soap:operation soapAction="GetCountryList"/>
+      <wsdl:input name="GetCountryListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetCountryListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CountryRetrievalCRP10X2HttpService">
+    <wsdl:port binding="this:CountryRetrievalCRP10X2HttpBinding" name="CountryRetrievalCRP10X2HTTP_CountryRetrievalCRP10X2HttpPort">
+      <soap:address location="http://EICNTRYRETRIEVALCRP10X2-ut/Corporate5ServicesWeb/sca/CountryRetrievalCRP10X2Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

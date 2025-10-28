@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/corporate/authorize_producer_for_system_function_request_crp21x1" xmlns:bons2="http://ei/corporate/authorize_producer_for_system_function_reply_crp21x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/system_function_authorization_crp21x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="SystemFunctionAuthorizationCRP21X1" targetNamespace="http://ei/corporate/system_function_authorization_crp21x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/system_function_authorization_crp21x1" xmlns:bons1="http://ei/corporate/authorize_producer_for_system_function_request_crp21x1" xmlns:bons2="http://ei/corporate/authorize_producer_for_system_function_reply_crp21x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/system_function_authorization_crp21x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/authorize_producer_for_system_function_reply_crp21x1" schemaLocation="AuthorizeProducerForSystemFunctionReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/authorize_producer_for_system_function_request_crp21x1" schemaLocation="AuthorizeProducerForSystemFunctionRequest.xsd"/>
+      <xsd:element name="AuthorizeProducerForSystemFunction">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AuthorizeProducerForSystemFunctionRequest" nillable="true" type="bons1:AuthorizeProducerForSystemFunctionRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="AuthorizeProducerForSystemFunctionResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AuthorizeProducerForSystemFunctionReply" nillable="true" type="bons2:AuthorizeProducerForSystemFunctionReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="AuthorizeProducerForSystemFunctionRequestMsg">
+    <wsdl:part element="tns:AuthorizeProducerForSystemFunction" name="AuthorizeProducerForSystemFunctionParameters"/>
+  </wsdl:message>
+    <wsdl:message name="AuthorizeProducerForSystemFunctionResponseMsg">
+    <wsdl:part element="tns:AuthorizeProducerForSystemFunctionResponse" name="AuthorizeProducerForSystemFunctionResult"/>
+  </wsdl:message>
+    <wsdl:message name="AuthorizeProducerForSystemFunction_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="SystemFunctionAuthorizationCRP21X1">
+    <wsdl:operation name="AuthorizeProducerForSystemFunction">
+      <wsdl:input message="tns:AuthorizeProducerForSystemFunctionRequestMsg" name="AuthorizeProducerForSystemFunctionRequest"/>
+      <wsdl:output message="tns:AuthorizeProducerForSystemFunctionResponseMsg" name="AuthorizeProducerForSystemFunctionResponse"/>
+      <wsdl:fault message="tns:AuthorizeProducerForSystemFunction_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

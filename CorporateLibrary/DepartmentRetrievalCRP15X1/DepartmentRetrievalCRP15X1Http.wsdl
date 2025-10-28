@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/department_retrieval_crp15x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/department_retrieval_crp15x1_http" name="DepartmentRetrievalCRP15X1Http" targetNamespace="http://ei/corporate/department_retrieval_crp15x1_http">
+  <wsdl:import location="DepartmentRetrievalCRP15X1.wsdl" namespace="http://ei/corporate/department_retrieval_crp15x1"/>
+  <wsdl:binding name="DepartmentRetrievalCRP15X1HttpBinding" type="Port_0:DepartmentRetrievalCRP15X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetDepartment">
+      <soap:operation soapAction="GetDepartment"/>
+      <wsdl:input name="GetDepartmentRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetDepartmentResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetDepartmentList">
+      <soap:operation soapAction="GetDepartmentList"/>
+      <wsdl:input name="GetDepartmentListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetDepartmentListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DepartmentRetrievalCRP15X1HttpService">
+    <wsdl:port binding="this:DepartmentRetrievalCRP15X1HttpBinding" name="DepartmentRetrievalCRP15X1HTTP_DepartmentRetrievalCRP15X1HttpPort">
+      <soap:address location="http://localhost:9083/CorporateServicesWeb/sca/DepartmentRetrievalCRP15X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

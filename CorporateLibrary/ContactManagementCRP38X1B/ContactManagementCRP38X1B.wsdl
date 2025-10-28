@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="ContactManagementCRP38X1" targetNamespace="http://ei/crp/contact_management_crp38x1b" xmlns:bons0="http://ei/crp/contact_management_crp38x1" xmlns:bons1="http://ei/crp/assign_policy_contract_participant_list_reply_crp38x1b" xmlns:bons3="http://ei/crp/assign_policy_contract_participant_list_request_crp38x1b" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://ei/crp/contact_management_crp38x1b" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/crp/contact_management_crp38x1b" xmlns:bons0="http://ei/crp/assign_policy_contract_participant_list_request_crp38x1b" xmlns:bons2="http://ei/crp/contact_management_crp38x1b">
+            <xsd:import namespace="http://ei/crp/assign_policy_contract_participant_list_reply_crp38x1b" schemaLocation="AssignPolicyContractParticipantListReply.xsd"/>
+            <xsd:import namespace="http://ei/crp/assign_policy_contract_participant_list_request_crp38x1b" schemaLocation="AssignPolicyContractParticipantListRequest.xsd"/>
+            <xsd:element name="AssignPolicyContractParticipantListB">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AssignPolicyContractParticipantListRequest" type="bons0:AssignPolicyContractParticipantListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="AssignPolicyContractParticipantListBResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AssignPolicyContractParticipantListReply" type="bons1:AssignPolicyContractParticipantListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="AssignPolicyContractParticipantListBRequest">
+    <wsdl:part element="tns:AssignPolicyContractParticipantListB" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="AssignPolicyContractParticipantListBResponse">
+    <wsdl:part element="tns:AssignPolicyContractParticipantListBResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:portType name="ContactManagementCRP38X1B">
+    <wsdl:operation name="AssignPolicyContractParticipantListB">
+      <wsdl:input message="tns:AssignPolicyContractParticipantListBRequest"/>
+      <wsdl:output message="tns:AssignPolicyContractParticipantListBResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

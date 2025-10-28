@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	@start_restricted_prolog@
+	Licensed Materials - Property of IBM
+	5724-I82 5724-L01 5655-N53 5655-R15            
+	(C) Copyright IBM Corporation 2005 All Rights Reserved.
+	US Government Users Restricted Rights- Use, duplication or disclosure
+	restricted by GSA ADP Schedule Contract with IBM Corp.
+	@end_restricted_prolog@
+ 
+ XML Schema for the SDOs representing the 6 JMS Body types.
+
+ Change activity:
+ Reason          Date   Origin   Description
+ =============== ====== ======== ===========================================
+ LI449           200306 kalus    Original
+ ===========================================================================
+-->
+
+<xsd:schema elementFormDefault="qualified"
+    targetNamespace="http://com.ibm.websphere.jms.data.bindings/schema"
+    xmlns:tns="http://com.ibm.websphere.jms.data.bindings/schema"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <!-- 
+      The base JMS Message class which has no body.
+   -->
+  <xsd:complexType name="JMSBaseBody">
+      <xsd:sequence/>
+  </xsd:complexType>
+
+  <!-- 
+      The JMS BytesMessage class whose body is a byte array.
+   -->
+  <xsd:complexType name="JMSBytesBody">
+  	<xsd:complexContent>
+ 		<xsd:extension base="tns:JMSBaseBody">
+    		<xsd:sequence>
+        		<xsd:element name="value" type="xsd:hexBinary"/>
+     		</xsd:sequence>
+  		</xsd:extension>
+   	</xsd:complexContent>
+  </xsd:complexType>
+
+  <!-- 
+      The JMS MapMessage class whose body is a name->value map.
+   -->
+  <xsd:complexType name="JMSMapBody">
+  	<xsd:complexContent>
+ 		<xsd:extension base="tns:JMSBaseBody">
+    		<xsd:sequence>
+   	  			<xsd:element name="entry" type="tns:MapEntry" minOccurs="0" maxOccurs="unbounded"/>
+		    </xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+  </xsd:complexType>
+
+  <!-- 
+      The JMS ObjectMessage class whose body is a java.lang.Serializable object.
+   -->
+  <xsd:complexType name="JMSObjectBody">
+  	<xsd:complexContent>
+ 		<xsd:extension base="tns:JMSBaseBody">
+    		<xsd:sequence>
+         		<xsd:element name="value" type="xsd:hexBinary" nillable="true"/>
+     		</xsd:sequence>
+    	</xsd:extension>
+  	</xsd:complexContent>
+  </xsd:complexType>
+
+  <!-- 
+      The JMS StreamMessage class whose body is a stream (sequence) of values.
+   -->
+  <xsd:complexType name="JMSStreamBody">
+  	<xsd:complexContent>
+ 		<xsd:extension base="tns:JMSBaseBody">
+    		<xsd:sequence>
+   	  			<xsd:element name="entry" type="tns:StreamEntry" minOccurs="0" maxOccurs="unbounded"/>
+		    </xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+  </xsd:complexType>
+
+  <!-- 
+      The JMS TextMessage class whose body is a Java String.
+   -->
+  <xsd:complexType name="JMSTextBody">
+  	<xsd:complexContent>
+ 		<xsd:extension base="tns:JMSBaseBody">
+		    <xsd:sequence>
+    			<xsd:element name="value" type="xsd:string" nillable="true"/>
+		    </xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+  </xsd:complexType>
+
+  <!-- 
+      This is an entry from a Map Message body
+      Note that we have to include the type of each value explicitly.
+   -->
+  <xsd:complexType name="MapEntry">
+  	<xsd:sequence>
+    	<xsd:element name="name" type="xsd:string"/>
+        <xsd:element name="type" type="tns:simpleJavaType"/>
+        <xsd:element name="value" type="xsd:anySimpleType" nillable="true"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <!-- 
+      This is an entry from a Stream Message body
+      Note that we have to include the type of each value explicitly.
+   -->
+  <xsd:complexType name="StreamEntry">
+  	<xsd:sequence>
+        <xsd:element name="type" type="tns:simpleJavaType"/>
+        <xsd:element name="value" type="xsd:anySimpleType" nillable="true"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <!-- 
+      This is an enumeration of the types that can appear in a Map or Stream
+      Message. 
+   -->
+  <xsd:simpleType name="simpleJavaType">
+    <xsd:restriction base="xsd:string">
+        <xsd:enumeration value="boolean"></xsd:enumeration>
+        <xsd:enumeration value="byte"></xsd:enumeration>
+        <xsd:enumeration value="short"></xsd:enumeration>
+        <xsd:enumeration value="int"></xsd:enumeration>
+        <xsd:enumeration value="long"></xsd:enumeration>
+        <xsd:enumeration value="float"></xsd:enumeration>
+        <xsd:enumeration value="double"></xsd:enumeration>
+        <xsd:enumeration value="char"></xsd:enumeration>
+        <xsd:enumeration value="string"></xsd:enumeration>
+        <xsd:enumeration value="byteArray"></xsd:enumeration>
+        <xsd:enumeration value="null"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  
+</xsd:schema>

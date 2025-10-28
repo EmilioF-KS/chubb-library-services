@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="ProducingBranchCrossReferenceRetrievalCRP814X1" targetNamespace="http://ei/corporate/producing_branch_cross_reference_retrieval_crp814x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_producing_branch_cross_reference_request_crp814x1" xmlns:bons3="http://ei/corporate/get_producing_branch_cross_reference_reply_crp814x1" xmlns:tns="http://ei/corporate/producing_branch_cross_reference_retrieval_crp814x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/producing_branch_cross_reference_retrieval_crp814x1">
+      <xsd:import namespace="http://ei/corporate/get_producing_branch_cross_reference_reply_crp814x1" schemaLocation="GetProducingBranchCrossReferenceReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_producing_branch_cross_reference_request_crp814x1" schemaLocation="GetProducingBranchCrossReferenceRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetProducingBranchCrossReference">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducingBranchCrossReferenceRequest" nillable="true" type="bons2:GetProducingBranchCrossReferenceRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducingBranchCrossReferenceResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducingBranchCrossReferenceReply" nillable="true" type="bons3:GetProducingBranchCrossReferenceReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducingBranchCrossReferenceRequestMsg">
+    <wsdl:part element="tns:GetProducingBranchCrossReference" name="GetProducingBranchCrossReferenceParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducingBranchCrossReferenceResponseMsg">
+    <wsdl:part element="tns:GetProducingBranchCrossReferenceResponse" name="GetProducingBranchCrossReferenceResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducingBranchCrossReference_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducingBranchCrossReferenceRetrievalCRP814X1">
+    <wsdl:operation name="GetProducingBranchCrossReference">
+      <wsdl:input message="tns:GetProducingBranchCrossReferenceRequestMsg" name="GetProducingBranchCrossReferenceRequest"/>
+      <wsdl:output message="tns:GetProducingBranchCrossReferenceResponseMsg" name="GetProducingBranchCrossReferenceResponse"/>
+      <wsdl:fault message="tns:GetProducingBranchCrossReference_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/producer/producer"
+	xmlns:bons1="http://ei/core/address"
+	targetNamespace="http://ei/producer/producer">	<xsd:import schemaLocation="Address.xsd"
+		namespace="http://ei/core/address">
+	</xsd:import>
+	<xsd:element name="Producer" type="bons0:Producer" />
+
+	<xsd:complexType name="Producer">
+		<xsd:annotation>
+			<xsd:documentation> This Business Object describes Chubb's representatives in negotiating, servicing or effecting Insurance contracts.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="FullName" type="xsd:string"
+				minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element is the name of an agent or broker.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ProducerNumber" type="xsd:string">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element is a Chubb ID number for an agent or broker
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;AGT_N&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="SubProducerNumber" type="xsd:string">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element identifies a subdivision of business within an agent or broker.
+This also known as Sub Agent Number or Sub Producer Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;SUB_AGT_N&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="MailingAddress" type="bons1:AddressType"
+				minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This complex type is the mailing address of the agent or broker.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="TaxPayerIdNumber" type="xsd:string"
+				minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element is an identification number assigned by the U.S. government to identify a legal entity that has employees.  This is also known as EIN.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ProducerRoleCode" type="xsd:string"
+				minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element is a code for the function an agent or broker plays on a policy.  
+Examples include: 0010 is the assigned agent or broker on a policy; 0030 is the countersigning agent or broker on a policy.
+The E1T00801 Corporate Table contains valid values for this element. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ProducerRoleName" type="xsd:string"
+				minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element is a name for the function an agent or broker plays on a policy.  
+Examples include: ASSIGNED is the assigned agent or broker on a policy; COUNTERSIGNING is the countersigning agent or broker on a policy.
+The E1T00801 Corporate Table contains valid values for this element. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ProducerRoleAbbreviation"
+				type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element is an abbreviation for the function an agent or broker plays on a policy.  
+Examples include: ASSIGN is the assigned agent or broker on a policy; COUNT is the countersigning agent or broker on a policy.
+The E1T00801 Corporate Table contains valid values for this element. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ProcessingOfficeNumber" type="xsd:string"
+				minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element identifies the Processing Office associated with a particular Producer number.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ProducingBranchNumber" type="xsd:string"
+				minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element specifies the number of the Chubb office that receives premium credit for a policy.
+The E1T00031 Corporate Table contains valid values for this element in the &quot;BR_LOC_N&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ProducingBranchCode" type="xsd:string"
+				minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element specifies the code of the Chubb office that receives premium credit for a policy.
+The E1T00031 Corporate Table contains valid values for this element in the &quot;BR_OFF_C&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ProducingBranchAbbreviation"
+				type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					
+				<xsd:documentation>This element identifies the branch via an abbreviation that has produced the business.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

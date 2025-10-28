@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/producer/get_commission_rates_request_prd807x1p" xmlns:bons2="http://ei/producer/get_producer_commission_rates_reply_prd807x1p" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/producer/producer_commission_rate_retrieval_prd807x1p" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProducerCommissionRateRetrievalPRD807X1P" targetNamespace="http://ei/producer/producer_commission_rate_retrieval_prd807x1p">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_commission_rate_retrieval_prd807x1p" xmlns:bons1="http://ei/producer/get_commission_rates_request_prd807x1p" xmlns:bons2="http://ei/producer/get_producer_commission_rates_reply_prd807x1p" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/producer/producer_commission_rate_retrieval_prd807x1p" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/producer/get_commission_rates_request_prd807x1p" schemaLocation="GetProducerCommissionRatesRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_producer_commission_rates_reply_prd807x1p" schemaLocation="GetProducerCommissionRatesReply.xsd"/>
+      <xsd:element name="GetProducerCommissionRates">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerCommissionRatesRequest" nillable="true" type="bons1:GetProducerCommissionRatesRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerCommissionRatesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerCommissionRatesReply" nillable="true" type="bons2:GetProducerCommissionRatesReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerCommissionRatesRequestMsg">
+    <wsdl:part element="tns:GetProducerCommissionRates" name="GetProducerCommissionRatesParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerCommissionRatesResponseMsg">
+    <wsdl:part element="tns:GetProducerCommissionRatesResponse" name="GetProducerCommissionRatesResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerCommissionRates_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerCommissionRateRetrievalPRD807X1P">
+    <wsdl:operation name="GetProducerCommissionRates">
+      <wsdl:input message="tns:GetProducerCommissionRatesRequestMsg" name="GetProducerCommissionRatesRequest"/>
+      <wsdl:output message="tns:GetProducerCommissionRatesResponseMsg" name="GetProducerCommissionRatesResponse"/>
+      <wsdl:fault message="tns:GetProducerCommissionRates_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

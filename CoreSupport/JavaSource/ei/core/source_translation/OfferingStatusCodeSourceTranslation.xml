@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bons0:TranslationEntries
+	xmlns:bons0="http://ei/core/source_translation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://ei/core/source_translation Translation.xsd">
+	
+	<TranslationEntry>
+		<SourceValue>DECLINED</SourceValue>
+		<TranslationCode>0060</TranslationCode>
+	</TranslationEntry>
+	<TranslationEntry>
+		<SourceValue>Q/REJECTED</SourceValue>
+		<TranslationCode>0130</TranslationCode>
+	</TranslationEntry>
+
+</bons0:TranslationEntries>

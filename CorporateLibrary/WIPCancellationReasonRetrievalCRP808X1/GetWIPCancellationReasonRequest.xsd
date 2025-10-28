@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/corporate/get_wip_cancellation_reason_request_crp808x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:complexType name="GetWIPCancellationReasonRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="CancellationReasonCode" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element is a code which identifies  why a policy was cancelled. 
+The Corporate table E1T00281 contains the valid values for this element in the "CANC_RSN_C" column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

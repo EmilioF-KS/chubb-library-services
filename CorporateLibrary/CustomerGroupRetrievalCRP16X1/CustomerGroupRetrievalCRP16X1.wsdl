@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons0="http://ei/corporate/customer_group_retrieval_crp16x1" xmlns:bons1="http://ei/core/customer_groupx2" xmlns:bons2="http://ei/corporate/get_servicing_area_list_reply_crp16x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons5="http://ei/corporate/get_customer_group_list_reply_crp16x1" xmlns:tns="http://ei/corporate/customer_group_retrieval_crp16x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="CustomerGroupRetrievalCRP16X1" targetNamespace="http://ei/corporate/customer_group_retrieval_crp16x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/customer_group_retrieval_crp16x1" xmlns:bons0="http://ei/corporate/customer_group_retrieval_crp16x1" xmlns:bons1="http://ei/core/customer_groupx2" xmlns:bons2="http://ei/corporate/get_servicing_area_list_reply_crp16x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons5="http://ei/corporate/get_customer_group_list_reply_crp16x1" xmlns:tns="http://ei/corporate/customer_group_retrieval_crp16x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/corporate/get_customer_group_list_reply_crp16x1" schemaLocation="GetCustomerGroupListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_servicing_area_list_reply_crp16x1" schemaLocation="GetServicingAreaListReply.xsd"/>
+            <xsd:import namespace="http://ei/core/customer_groupx2" schemaLocation="../Schemas/CustomerGroupX2.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetCustomerGroup">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="0" name="CustomerGroupName" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element specifies the name of the underwriting business unit that produces or services a policy.
+The E1T00891 Corporate Table contains valid values for this element in the "CSTMR_LVL_NA" column.
+						</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="CustomerGroupAbbreviation" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element specifies the abbreviation of the underwriting business unit that produces or services a policy.
+The E1T00891 Corporate Table contains valid values for this element in the "CSTMR_LVL_AB" column.	
+						</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="CustomerGroupCode" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element specifies the code of the underwriting business unit that produces or services a policy.
+The E1T00891 Corporate Table contains valid values for this element in the "CSTMR_LVL_C" column. </xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCustomerGroupResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+                        <xsd:element name="CustomerGroup" nillable="true" type="bons1:CustomerGroup"/>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+      <xsd:element name="GetCustomerGroupList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="0" name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCustomerGroupListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCustomerGroupListReply" nillable="true" type="bons5:GetCustomerGroupListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetServicingAreaList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="0" name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetServicingAreaListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetServicingAreaListReply" nillable="true" type="bons2:GetServicingAreaListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetCustomerGroupRequestMsg">
+    <wsdl:part element="tns:GetCustomerGroup" name="GetCustomerGroupParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCustomerGroupResponseMsg">
+    <wsdl:part element="tns:GetCustomerGroupResponse" name="GetCustomerGroupResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCustomerGroup_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetCustomerGroupListRequestMsg">
+    <wsdl:part element="tns:GetCustomerGroupList" name="GetCustomerGroupListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCustomerGroupListResponseMsg">
+    <wsdl:part element="tns:GetCustomerGroupListResponse" name="GetCustomerGroupListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCustomerGroupList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetServicingAreaListRequestMsg">
+    <wsdl:part element="tns:GetServicingAreaList" name="GetServicingAreaListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetServicingAreaListResponseMsg">
+    <wsdl:part element="tns:GetServicingAreaListResponse" name="GetServicingAreaListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetServicingAreaList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="CustomerGroupRetrievalCRP16X1">
+    <wsdl:operation name="GetCustomerGroup">
+      <wsdl:input message="tns:GetCustomerGroupRequestMsg" name="GetCustomerGroupRequest"/>
+      <wsdl:output message="tns:GetCustomerGroupResponseMsg" name="GetCustomerGroupResponse"/>
+      <wsdl:fault message="tns:GetCustomerGroup_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerGroupList">
+      <wsdl:input message="tns:GetCustomerGroupListRequestMsg" name="GetCustomerGroupListRequest"/>
+      <wsdl:output message="tns:GetCustomerGroupListResponseMsg" name="GetCustomerGroupListResponse"/>
+            <wsdl:fault message="tns:GetCustomerGroupList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+        <wsdl:operation name="GetServicingAreaList">
+      <wsdl:input message="tns:GetServicingAreaListRequestMsg" name="GetServicingAreaListRequest"/>
+      <wsdl:output message="tns:GetServicingAreaListResponseMsg" name="GetServicingAreaListResponse"/>
+      <wsdl:fault message="tns:GetServicingAreaList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,2059 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mediationFlow xmlns="http://www.ibm.com/xmlns/prod/websphere/2010/MediationFlow" xmlns:XMLSchema="http://www.w3.org/2001/XMLSchema" xmlns:ns1="http://ei/location/au_flood_information_retrieval_loc805x1" xmlns:ns2="http://service214.eliasEUZ.chubb.com" xmlns:ns3="http://ei/core/endpoint_retrieval_sas809x1" name="FloodInformationRetrievalMediation" targetNamespace="http://LocationServices/FloodInformationRetrievalMediation">
+  <import location="AUFloodInformationRetrievalLOC805X1/AUFloodInformationRetrievalLOC805X1.wsdl" namespace="http://ei/location/au_flood_information_retrieval_loc805x1"/>
+  <import location="EliasELGPS214/Elgps214Web.wsdl" namespace="http://service214.eliasEUZ.chubb.com"/>
+  <import location="EndpointRetrievalSAS809X1/EndpointRetrievalSAS809X1.wsdl" namespace="http://ei/core/endpoint_retrieval_sas809x1"/>
+  <reference name="Elgps214WebPartner" portType="ns2:Elgps214Web"/>
+  <reference name="EndpointRetrievalSAS809X1Partner" portType="ns3:EndpointRetrievalSAS809X1"/>
+  <interface portType="ns1:AUFloodInformationRetrievalLOC805X1">
+    <operation name="GetAUFloodInformation">
+      <requestFlow>
+        <node displayName="GetAUFloodInformation : AUFloodInformationRetrievalLOC805X1" name="AUFloodInformationRetrievalLOC805X1_GetAUFloodInformation_Input" type="Input">
+          <outputTerminal type="ns1:GetAUFloodInformationRequestMsg">
+            <wire targetNode="LogRequest"/>
+          </outputTerminal>
+        </node>
+        <node displayName="GetAUFloodInformation : AUFloodInformationRetrievalLOC805X1" name="AUFloodInformationRetrievalLOC805X1_GetAUFloodInformation_InputResponse" type="InputResponse">
+          <inputTerminal type="ns1:GetAUFloodInformationResponseMsg"/>
+        </node>
+        <node displayName="GetAUFloodInformation : AUFloodInformationRetrievalLOC805X1" name="AUFloodInformationRetrievalLOC805X1_GetAUFloodInformation_InputFault" type="InputFault">
+          <inputTerminal name="GetAUFloodInformation_SimpleFaultReplyMsg" type="ns1:GetAUFloodInformation_SimpleFaultReplyMsg"/>
+        </node>
+        <node displayName="getFlood : Elgps214WebPartner" name="Elgps214WebPartner_getFlood_Callout" type="Callout">
+          <property name="referenceName" value="Elgps214WebPartner"/>
+          <property name="operationName" value="getFlood"/>
+          <inputTerminal type="ns2:getFloodRequest"/>
+        </node>
+        <node name="LogRequest" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+out.fire(__smo);
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger __result__6 = ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger.getLogger();
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger logger = __result__6;
+java.util.logging.Level __result__2 = logger.INFO;
+java.lang.String __result__3 = "Start Mediation";
+java.lang.String __result__4 = logger.MEDIATION_NAME;
+java.lang.String __result__5 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__2, __result__3, __result__4, __result__5);
+java.util.logging.Level __result__13 = logger.INFO;
+java.lang.String __result__14 = "LOC805X1 Request";
+java.lang.String __result__15 = logger.MEDIATION_NAME;
+java.lang.String __result__16 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__13, __result__14, __result__15, __result__16);
+boolean __result__19 = logger.isLoggableFINE();
+if (__result__19){
+	java.util.logging.Level __result__23 = logger.FINE;
+	java.lang.String __result__25 = logger.MEDIATION_NAME;
+	java.lang.String __result__26 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+	logger.log(__result__23, (com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo, __result__25, __result__26);
+}
+else{
+	java.util.logging.Level __result__30 = logger.INFO;
+	commonj.sdo.DataObject __result__31 = __smo.getDataObject("body").getDataObject("GetAUFloodInformation").getDataObject("GetAUFloodInformationRequest");
+	java.lang.String __result__32 = logger.MEDIATION_NAME;
+	java.lang.String __result__33 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+	logger.log(__result__30, __result__31, __result__32, __result__33);
+}
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;Start Mediation&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getLogger" category="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" className="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" static="true" memberName="getLogger">
+//    <result>
+//      <dataOutputs target="//@executableElements.9"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.8/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.8/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.5/@result/@dataOutputs.0" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.0/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.1/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.2/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.3/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.4/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;LOC805X1 Request&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.16/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.11/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.12/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.13/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.14/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.15/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.18/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="isLoggableFINE" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="isLoggableFINE">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.17/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <result>
+//      <dataOutputs target="//@executableElements.19"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="boolean"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:BranchElement" dataInputs="//@executableElements.18/@result/@dataOutputs.0">
+//    <conditionalActivities>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.0/@executableElements.5/@parameters.0"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.FINE" field="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.0/@executableElements.5/@parameters.1"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.0/@executableElements.5/@parameters.2"/>
+//        <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.0/@executableElements.5/@parameters.3"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.0/@executableElements.5/@parameters.4"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//        <parameters name="ICCLogger" dataInputs="//@executableElements.19/@conditionalActivities.0/@executableElements.0/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//        </parameters>
+//        <parameters name="level" dataInputs="//@executableElements.19/@conditionalActivities.0/@executableElements.1/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//        </parameters>
+//        <parameters name="smo" dataInputs="//@executableElements.19/@conditionalActivities.0/@executableElements.2/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//        </parameters>
+//        <parameters name="sourceClassName" dataInputs="//@executableElements.19/@conditionalActivities.0/@executableElements.3/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//        </parameters>
+//        <parameters name="sourceMethodName" dataInputs="//@executableElements.19/@conditionalActivities.0/@executableElements.4/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//        </parameters>
+//      </executableElements>
+//      <executableGroups executableElements="//@executableElements.19/@conditionalActivities.0/@executableElements.0 //@executableElements.19/@conditionalActivities.0/@executableElements.1 //@executableElements.19/@conditionalActivities.0/@executableElements.2 //@executableElements.19/@conditionalActivities.0/@executableElements.3 //@executableElements.19/@conditionalActivities.0/@executableElements.4 //@executableElements.19/@conditionalActivities.0/@executableElements.5"/>
+//      <condition value="true"/>
+//    </conditionalActivities>
+//    <conditionalActivities>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.1/@executableElements.5/@parameters.0"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.1/@executableElements.5/@parameters.1"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo.body.GetAUFloodInformation.GetAUFloodInformationRequest" field="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.1/@executableElements.5/@parameters.2"/>
+//        <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="GetAUFloodInformationRequest" namespace="http://ei/location/get_au_flood_information_request_loc805x1"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.1/@executableElements.5/@parameters.3"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//        <dataOutputs target="//@executableElements.19/@conditionalActivities.1/@executableElements.5/@parameters.4"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//        <parameters name="ICCLogger" dataInputs="//@executableElements.19/@conditionalActivities.1/@executableElements.0/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//        </parameters>
+//        <parameters name="level" dataInputs="//@executableElements.19/@conditionalActivities.1/@executableElements.1/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//        </parameters>
+//        <parameters name="dataObject" dataInputs="//@executableElements.19/@conditionalActivities.1/@executableElements.2/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="commonj.sdo.DataObject"/>
+//        </parameters>
+//        <parameters name="sourceClassName" dataInputs="//@executableElements.19/@conditionalActivities.1/@executableElements.3/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//        </parameters>
+//        <parameters name="sourceMethodName" dataInputs="//@executableElements.19/@conditionalActivities.1/@executableElements.4/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//        </parameters>
+//      </executableElements>
+//      <executableGroups executableElements="//@executableElements.19/@conditionalActivities.1/@executableElements.0 //@executableElements.19/@conditionalActivities.1/@executableElements.1 //@executableElements.19/@conditionalActivities.1/@executableElements.2 //@executableElements.19/@conditionalActivities.1/@executableElements.3 //@executableElements.19/@conditionalActivities.1/@executableElements.4 //@executableElements.19/@conditionalActivities.1/@executableElements.5"/>
+//      <condition value=""/>
+//    </conditionalActivities>
+//  </executableElements>
+//  <localVariables name="logger">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.6 //@executableElements.7 //@executableElements.8"/>
+//  <executableGroups executableElements="//@executableElements.5 //@executableElements.9"/>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1 //@executableElements.2 //@executableElements.3 //@executableElements.4 //@executableElements.10"/>
+//  <executableGroups executableElements="//@executableElements.11 //@executableElements.12 //@executableElements.13 //@executableElements.14 //@executableElements.15 //@executableElements.16"/>
+//  <executableGroups executableElements="//@executableElements.17 //@executableElements.18 //@executableElements.19"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!2:5,1
+//!SMAP!3:6,1
+//!SMAP!4:7,1
+//!SMAP!5:8,1
+//!SMAP!6:3,1
+//!SMAP!9:2,1
+//!SMAP!10:4,1
+//!SMAP!11:9,1
+//!SMAP!13:10,1
+//!SMAP!14:11,1
+//!SMAP!15:12,1
+//!SMAP!16:13,1
+//!SMAP!17:14,1
+//!SMAP!19:15,1
+//!SMAP!20:16,1
+//!SMAP!23:17,1
+//!SMAP!25:18,1
+//!SMAP!26:19,1
+//!SMAP!27:20,1
+//!SMAP!30:23,1
+//!SMAP!31:24,1
+//!SMAP!32:25,1
+//!SMAP!33:26,1
+//!SMAP!34:27,1
+//!SMAP!1000000:278,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370963832825"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal/>
+          <outputTerminal type="ns1:GetAUFloodInformationRequestMsg">
+            <wire targetNode="MapRequest"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="MapRequest" type="BOMapper">
+          <property name="root" value="/body"/>
+          <property name="mappingFile" value="LOC805X1/LOC805X1GetAUFloodRequestMap.map"/>
+          <inputTerminal type="ns1:GetAUFloodInformationRequestMsg"/>
+          <outputTerminal type="ns2:getFloodRequest">
+            <wire targetNode="LogEliasRequest"/>
+          </outputTerminal>
+          <failTerminal>
+            <wire targetNode="LogFailure"/>
+          </failTerminal>
+        </node>
+        <node name="LogEliasRequest" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+out.fire(__smo);
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger __result__4 = ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger.getLogger();
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger logger = __result__4;
+java.util.logging.Level __result__7 = logger.INFO;
+java.lang.String __result__8 = "ELGPS214 Request";
+java.lang.String __result__9 = logger.MEDIATION_NAME;
+java.lang.String __result__10 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__7, __result__8, __result__9, __result__10);
+java.util.logging.Level __result__13 = logger.FINE;
+java.lang.String __result__15 = logger.MEDIATION_NAME;
+java.lang.String __result__16 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__13, (com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo, __result__15, __result__16);
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.0/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.1/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getLogger" category="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" className="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" static="true" memberName="getLogger">
+//    <result>
+//      <dataOutputs target="//@executableElements.4"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.3/@result/@dataOutputs.0" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;ELGPS214 Request&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.5/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.8/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.9/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.FINE" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.11/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.12/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.13/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.14/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.15/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <localVariables name="logger">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1 //@executableElements.2"/>
+//  <executableGroups executableElements="//@executableElements.3 //@executableElements.4"/>
+//  <executableGroups executableElements="//@executableElements.5 //@executableElements.6 //@executableElements.7 //@executableElements.8 //@executableElements.9 //@executableElements.10"/>
+//  <executableGroups executableElements="//@executableElements.11 //@executableElements.12 //@executableElements.13 //@executableElements.14 //@executableElements.15 //@executableElements.16"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!3:2,1
+//!SMAP!4:3,1
+//!SMAP!5:4,1
+//!SMAP!7:5,1
+//!SMAP!8:6,1
+//!SMAP!9:7,1
+//!SMAP!10:8,1
+//!SMAP!11:9,1
+//!SMAP!13:10,1
+//!SMAP!15:11,1
+//!SMAP!16:12,1
+//!SMAP!17:13,1
+//!SMAP!1000000:153,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370963908292"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal/>
+          <outputTerminal type="ns2:getFloodRequest">
+            <wire targetNode="SetEndpoint"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="SetEndpoint" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+ServiceMessageObject smoCopy = (ServiceMessageObject)MapUtility.copyBO(smo);
+String endpoint = EndpointRetrievalSCAClient.getServiceEndpoint("ELGPS214", "HTTP", "");
+if (!MapUtility.isValued(endpoint)) throw new MediationBusinessException("EndpointRetrieval service failed to produce a provider endpoint");
+TargetAddressType target = ServiceMessageObjectFactory.eINSTANCE.createTargetAddressType();
+target.setAddress(endpoint);
+smoCopy.getHeaders().getSMOHeader().setTarget(target);
+AUFloodInformationRetrievalLOC805X1Logger logger = AUFloodInformationRetrievalLOC805X1Logger.getLogger();
+logger.log(logger.INFO, "Endpoint in SMO updated for ELGPS214 with: " + endpoint,
+	logger.MEDIATION_NAME, logger.LOC805X1_GET_AU_FLOODINFORMATION);
+out.fire(smoCopy); // propagate the service message object to the primitive that is wired to the 'out' terminal
+]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370963963637"/>
+          <property name="version" value="6.1.0"/>
+          <property name="javaImports" value="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger;com.ibm.websphere.sibx.smobo.ServiceMessageObject;ei.core.endpoint.caching.EndpointRetrievalSCAClient;com.ibm.websphere.sibx.smobo.TargetAddressType;com.ibm.websphere.sibx.smobo.ServiceMessageObjectFactory;ei.core.map.MapUtility;com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+          <inputTerminal/>
+          <outputTerminal explicitType="false" type="ns2:getFloodRequest">
+            <wire targetNode="Elgps214WebPartner_getFlood_Callout"/>
+          </outputTerminal>
+          <failTerminal>
+            <wire targetNode="LogFailure"/>
+          </failTerminal>
+        </node>
+        <node name="CreateFault" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+ei.core.fault.FaultBuilder __result__1 = ei.core.fault.FaultBuilder.getFaultBuilder();
+ei.core.fault.FaultBuilder faultBuilder = __result__1;
+java.lang.String __result__5 = faultBuilder.getBasicFaultString((com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo);
+java.lang.String faultString = __result__5;
+java.lang.String __result__8 = "http://ei/location/au_flood_information_retrieval_loc805x1";
+java.lang.String __result__9 = "GetAUFloodInformation_SimpleFaultReplyMsg";
+java.lang.String __result__10 = "EPLOC03001 The Location Retrieval service encountered an error while retrieving Flood details : " + faultString;
+com.ibm.websphere.sibx.smobo.ServiceMessageObject __result__11 = faultBuilder.buildSimpleFaultUsingMessageText(__result__8, __result__9, __result__10);
+com.ibm.websphere.sibx.smobo.ServiceMessageObject faultResponseSMO = __result__11;
+out.fire(faultResponseSMO);
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getFaultBuilder" category="ei.core.fault.FaultBuilder" className="ei.core.fault.FaultBuilder" static="true" memberName="getFaultBuilder">
+//    <result>
+//      <dataOutputs target="//@executableElements.1"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.0/@result/@dataOutputs.0" value="faultBuilder" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="faultBuilder" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.4/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.4/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getBasicFaultString" category="ei.core.fault.FaultBuilder" className="ei.core.fault.FaultBuilder" memberName="getBasicFaultString">
+//    <parameters name="FaultBuilder" dataInputs="//@executableElements.2/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.3/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </parameters>
+//    <result>
+//      <dataOutputs target="//@executableElements.5"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.4/@result/@dataOutputs.0" value="faultString" localVariable="//@localVariables.2" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="faultBuilder" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;http://ei/location/au_flood_information_retrieval_loc805x1&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;GetAUFloodInformation_SimpleFaultReplyMsg&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving Flood details : &quot; + faultString" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="buildSimpleFaultUsingMessageText" category="ei.core.fault.FaultBuilder" className="ei.core.fault.FaultBuilder" memberName="buildSimpleFaultUsingMessageText">
+//    <parameters name="FaultBuilder" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//    </parameters>
+//    <parameters name="messageNamespace" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="messageName" dataInputs="//@executableElements.8/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="messageText" dataInputs="//@executableElements.9/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <result>
+//      <dataOutputs target="//@executableElements.11"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.10/@result/@dataOutputs.0" value="faultResponseSMO" localVariable="//@localVariables.1" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.14/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="faultResponseSMO" localVariable="//@localVariables.1" variable="true">
+//    <dataOutputs target="//@executableElements.14/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.12/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.13/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <localVariables name="faultBuilder">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//  </localVariables>
+//  <localVariables name="faultResponseSMO">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//  </localVariables>
+//  <localVariables name="faultString">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1"/>
+//  <executableGroups executableElements="//@executableElements.2 //@executableElements.3 //@executableElements.4 //@executableElements.5"/>
+//  <executableGroups executableElements="//@executableElements.6 //@executableElements.7 //@executableElements.8 //@executableElements.9 //@executableElements.10 //@executableElements.11"/>
+//  <executableGroups executableElements="//@executableElements.12 //@executableElements.13 //@executableElements.14"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!1:2,1
+//!SMAP!2:3,1
+//!SMAP!5:4,1
+//!SMAP!6:5,1
+//!SMAP!8:6,1
+//!SMAP!9:7,1
+//!SMAP!10:8,1
+//!SMAP!11:9,1
+//!SMAP!12:10,1
+//!SMAP!15:11,1
+//!SMAP!1000000:141,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370963997931"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal/>
+          <outputTerminal type="ns1:GetAUFloodInformationRequestMsg">
+            <wire targetNode="LogFault"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="LogFault" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+out.fire(__smo);
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger __result__4 = ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger.getLogger();
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger logger = __result__4;
+java.util.logging.Level __result__7 = logger.INFO;
+java.lang.String __result__8 = "LOC805X1 Fault";
+java.lang.String __result__9 = logger.MEDIATION_NAME;
+java.lang.String __result__10 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__7, __result__8, __result__9, __result__10);
+java.util.logging.Level __result__13 = logger.INFO;
+java.lang.String __result__15 = logger.MEDIATION_NAME;
+java.lang.String __result__16 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__13, (com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo, __result__15, __result__16);
+java.util.logging.Level __result__19 = logger.INFO;
+java.lang.String __result__20 = "End Mediation";
+java.lang.String __result__21 = logger.MEDIATION_NAME;
+java.lang.String __result__22 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__19, __result__20, __result__21, __result__22);
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.0/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.1/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getLogger" category="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" className="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" static="true" memberName="getLogger">
+//    <result>
+//      <dataOutputs target="//@executableElements.4"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.3/@result/@dataOutputs.0" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;LOC805X1 Fault&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.5/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.8/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.9/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.11/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.12/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.13/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.14/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.15/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.22/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.22/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;End Mediation&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.22/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.22/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.22/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.17/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.18/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.19/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.20/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.21/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <localVariables name="logger">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1 //@executableElements.2"/>
+//  <executableGroups executableElements="//@executableElements.3 //@executableElements.4"/>
+//  <executableGroups executableElements="//@executableElements.5 //@executableElements.6 //@executableElements.7 //@executableElements.8 //@executableElements.9 //@executableElements.10"/>
+//  <executableGroups executableElements="//@executableElements.11 //@executableElements.12 //@executableElements.13 //@executableElements.14 //@executableElements.15 //@executableElements.16"/>
+//  <executableGroups executableElements="//@executableElements.17 //@executableElements.18 //@executableElements.19 //@executableElements.20 //@executableElements.21 //@executableElements.22"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!3:2,1
+//!SMAP!4:3,1
+//!SMAP!5:4,1
+//!SMAP!7:5,1
+//!SMAP!8:6,1
+//!SMAP!9:7,1
+//!SMAP!10:8,1
+//!SMAP!11:9,1
+//!SMAP!13:10,1
+//!SMAP!15:11,1
+//!SMAP!16:12,1
+//!SMAP!17:13,1
+//!SMAP!19:14,1
+//!SMAP!20:15,1
+//!SMAP!21:16,1
+//!SMAP!22:17,1
+//!SMAP!23:18,1
+//!SMAP!1000000:201,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370964038179"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal/>
+          <outputTerminal explicitType="false" type="ns1:GetAUFloodInformation_SimpleFaultReplyMsg">
+            <wire targetNode="AUFloodInformationRetrievalLOC805X1_GetAUFloodInformation_InputFault" targetTerminal="GetAUFloodInformation_SimpleFaultReplyMsg"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="LogFailure" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+out.fire(__smo);
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger __result__4 = ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger.getLogger();
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger logger = __result__4;
+java.util.logging.Level __result__7 = logger.SEVERE;
+java.lang.String __result__8 = "Request Flow Failure";
+java.lang.String __result__9 = logger.MEDIATION_NAME;
+java.lang.String __result__10 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__7, __result__8, __result__9, __result__10);
+java.util.logging.Level __result__13 = logger.SEVERE;
+java.lang.String __result__15 = logger.MEDIATION_NAME;
+java.lang.String __result__16 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__13, (com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo, __result__15, __result__16);
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.0/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.1/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getLogger" category="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" className="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" static="true" memberName="getLogger">
+//    <result>
+//      <dataOutputs target="//@executableElements.4"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.3/@result/@dataOutputs.0" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.SEVERE" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;Request Flow Failure&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.5/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.8/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.9/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.SEVERE" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.11/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.12/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.13/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.14/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.15/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <localVariables name="logger">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1 //@executableElements.2"/>
+//  <executableGroups executableElements="//@executableElements.3 //@executableElements.4"/>
+//  <executableGroups executableElements="//@executableElements.5 //@executableElements.6 //@executableElements.7 //@executableElements.8 //@executableElements.9 //@executableElements.10"/>
+//  <executableGroups executableElements="//@executableElements.11 //@executableElements.12 //@executableElements.13 //@executableElements.14 //@executableElements.15 //@executableElements.16"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!3:2,1
+//!SMAP!4:3,1
+//!SMAP!5:4,1
+//!SMAP!7:5,1
+//!SMAP!8:6,1
+//!SMAP!9:7,1
+//!SMAP!10:8,1
+//!SMAP!11:9,1
+//!SMAP!13:10,1
+//!SMAP!15:11,1
+//!SMAP!16:12,1
+//!SMAP!17:13,1
+//!SMAP!1000000:153,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1424183384656"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal type="XMLSchema:anyType"/>
+          <outputTerminal type="XMLSchema:anyType">
+            <wire targetNode="CreateFault"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+      </requestFlow>
+      <responseFlow>
+        <node displayName="getFlood : Elgps214WebPartner" name="Elgps214WebPartner_getFlood_CalloutResponse" type="CalloutResponse">
+          <property name="referenceName" value="Elgps214WebPartner"/>
+          <property name="operationName" value="getFlood"/>
+          <outputTerminal type="ns2:getFloodResponse">
+            <wire targetNode="LogEliasReply"/>
+          </outputTerminal>
+          <failTerminal type="ns2:getFloodRequest">
+            <wire targetNode="LogFailure"/>
+          </failTerminal>
+        </node>
+        <node displayName="GetAUFloodInformation : AUFloodInformationRetrievalLOC805X1" name="AUFloodInformationRetrievalLOC805X1_GetAUFloodInformation_InputResponse" type="InputResponse">
+          <inputTerminal type="ns1:GetAUFloodInformationResponseMsg"/>
+        </node>
+        <node displayName="GetAUFloodInformation : AUFloodInformationRetrievalLOC805X1" name="AUFloodInformationRetrievalLOC805X1_GetAUFloodInformation_InputFault" type="InputFault">
+          <inputTerminal name="GetAUFloodInformation_SimpleFaultReplyMsg" type="ns1:GetAUFloodInformation_SimpleFaultReplyMsg"/>
+        </node>
+        <node name="LogEliasReply" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+out.fire(__smo);
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger __result__4 = ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger.getLogger();
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger logger = __result__4;
+java.util.logging.Level __result__7 = logger.INFO;
+java.lang.String __result__8 = "ELGPS214 Reply";
+java.lang.String __result__9 = logger.MEDIATION_NAME;
+java.lang.String __result__10 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__7, __result__8, __result__9, __result__10);
+java.util.logging.Level __result__13 = logger.FINE;
+java.lang.String __result__15 = logger.MEDIATION_NAME;
+java.lang.String __result__16 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__13, (com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo, __result__15, __result__16);
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.0/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.1/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getLogger" category="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" className="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" static="true" memberName="getLogger">
+//    <result>
+//      <dataOutputs target="//@executableElements.4"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.3/@result/@dataOutputs.0" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;ELGPS214 Reply&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.5/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.8/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.9/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.FINE" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.11/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.12/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.13/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.14/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.15/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <localVariables name="logger">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1 //@executableElements.2"/>
+//  <executableGroups executableElements="//@executableElements.3 //@executableElements.4"/>
+//  <executableGroups executableElements="//@executableElements.5 //@executableElements.6 //@executableElements.7 //@executableElements.8 //@executableElements.9 //@executableElements.10"/>
+//  <executableGroups executableElements="//@executableElements.11 //@executableElements.12 //@executableElements.13 //@executableElements.14 //@executableElements.15 //@executableElements.16"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!3:2,1
+//!SMAP!4:3,1
+//!SMAP!5:4,1
+//!SMAP!7:5,1
+//!SMAP!8:6,1
+//!SMAP!9:7,1
+//!SMAP!10:8,1
+//!SMAP!11:9,1
+//!SMAP!13:10,1
+//!SMAP!15:11,1
+//!SMAP!16:12,1
+//!SMAP!17:13,1
+//!SMAP!1000000:153,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370964362383"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal/>
+          <outputTerminal type="ns2:getFloodResponse">
+            <wire targetNode="CheckForError"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="MapReply" type="BOMapper">
+          <property name="root" value="/body"/>
+          <property name="mappingFile" value="LOC805X1/LOC805X1GetAUFloodReplyMap.map"/>
+          <inputTerminal type="ns2:getFloodResponse"/>
+          <outputTerminal type="ns1:GetAUFloodInformationResponseMsg">
+            <wire targetNode="LogReply"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="CheckForError" type="MessageFilter">
+          <table name="filters">
+            <row>
+              <property name="pattern" value="/body/getFloodResponse/getFloodReturn/error_flag = 'E'"/>
+              <property name="terminalName" value="match1"/>
+            </row>
+          </table>
+          <inputTerminal/>
+          <outputTerminal name="default">
+            <wire targetNode="MapReply"/>
+          </outputTerminal>
+          <outputTerminal displayName="error" name="match1">
+            <wire targetNode="MapError"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="LogReply" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+out.fire(__smo);
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger __result__4 = ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger.getLogger();
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger logger = __result__4;
+java.util.logging.Level __result__7 = logger.INFO;
+java.lang.String __result__8 = "LOC805X1 Reply";
+java.lang.String __result__9 = logger.MEDIATION_NAME;
+java.lang.String __result__10 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__7, __result__8, __result__9, __result__10);
+boolean __result__13 = logger.isLoggableFINE();
+if (__result__13){
+	java.util.logging.Level __result__17 = logger.FINE;
+	java.lang.String __result__19 = logger.MEDIATION_NAME;
+	java.lang.String __result__20 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+	logger.log(__result__17, (com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo, __result__19, __result__20);
+}
+else{
+	java.util.logging.Level __result__24 = logger.INFO;
+	commonj.sdo.DataObject __result__25 = __smo.getDataObject("body").getDataObject("GetAUFloodInformationResponse").getDataObject("GetAUFloodInformationReply");
+	java.lang.String __result__26 = logger.MEDIATION_NAME;
+	java.lang.String __result__27 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+	logger.log(__result__24, __result__25, __result__26, __result__27);
+}
+java.util.logging.Level __result__30 = logger.INFO;
+java.lang.String __result__31 = "End Mediation";
+java.lang.String __result__32 = logger.MEDIATION_NAME;
+java.lang.String __result__33 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__30, __result__31, __result__32, __result__33);
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.0/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.1/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getLogger" category="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" className="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" static="true" memberName="getLogger">
+//    <result>
+//      <dataOutputs target="//@executableElements.4"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.3/@result/@dataOutputs.0" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;LOC805X1 Reply&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.5/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.8/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.9/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.12/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="isLoggableFINE" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="isLoggableFINE">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.11/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <result>
+//      <dataOutputs target="//@executableElements.13"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="boolean"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:BranchElement" dataInputs="//@executableElements.12/@result/@dataOutputs.0">
+//    <conditionalActivities>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.0/@executableElements.5/@parameters.0"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.FINE" field="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.0/@executableElements.5/@parameters.1"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.0/@executableElements.5/@parameters.2"/>
+//        <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.0/@executableElements.5/@parameters.3"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.0/@executableElements.5/@parameters.4"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//        <parameters name="ICCLogger" dataInputs="//@executableElements.13/@conditionalActivities.0/@executableElements.0/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//        </parameters>
+//        <parameters name="level" dataInputs="//@executableElements.13/@conditionalActivities.0/@executableElements.1/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//        </parameters>
+//        <parameters name="smo" dataInputs="//@executableElements.13/@conditionalActivities.0/@executableElements.2/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//        </parameters>
+//        <parameters name="sourceClassName" dataInputs="//@executableElements.13/@conditionalActivities.0/@executableElements.3/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//        </parameters>
+//        <parameters name="sourceMethodName" dataInputs="//@executableElements.13/@conditionalActivities.0/@executableElements.4/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//        </parameters>
+//      </executableElements>
+//      <executableGroups executableElements="//@executableElements.13/@conditionalActivities.0/@executableElements.0 //@executableElements.13/@conditionalActivities.0/@executableElements.1 //@executableElements.13/@conditionalActivities.0/@executableElements.2 //@executableElements.13/@conditionalActivities.0/@executableElements.3 //@executableElements.13/@conditionalActivities.0/@executableElements.4 //@executableElements.13/@conditionalActivities.0/@executableElements.5"/>
+//      <condition value="true"/>
+//    </conditionalActivities>
+//    <conditionalActivities>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.1/@executableElements.5/@parameters.0"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.1/@executableElements.5/@parameters.1"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo.body.GetAUFloodInformationResponse.GetAUFloodInformationReply" field="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.1/@executableElements.5/@parameters.2"/>
+//        <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="GetAUFloodInformationReply" namespace="http://ei/location/get_au_flood_information_reply_loc805x1"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.1/@executableElements.5/@parameters.3"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//        <dataOutputs target="//@executableElements.13/@conditionalActivities.1/@executableElements.5/@parameters.4"/>
+//        <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//      </executableElements>
+//      <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//        <parameters name="ICCLogger" dataInputs="//@executableElements.13/@conditionalActivities.1/@executableElements.0/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//        </parameters>
+//        <parameters name="level" dataInputs="//@executableElements.13/@conditionalActivities.1/@executableElements.1/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//        </parameters>
+//        <parameters name="dataObject" dataInputs="//@executableElements.13/@conditionalActivities.1/@executableElements.2/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="commonj.sdo.DataObject"/>
+//        </parameters>
+//        <parameters name="sourceClassName" dataInputs="//@executableElements.13/@conditionalActivities.1/@executableElements.3/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//        </parameters>
+//        <parameters name="sourceMethodName" dataInputs="//@executableElements.13/@conditionalActivities.1/@executableElements.4/@dataOutputs.0">
+//          <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//        </parameters>
+//      </executableElements>
+//      <executableGroups executableElements="//@executableElements.13/@conditionalActivities.1/@executableElements.0 //@executableElements.13/@conditionalActivities.1/@executableElements.1 //@executableElements.13/@conditionalActivities.1/@executableElements.2 //@executableElements.13/@conditionalActivities.1/@executableElements.3 //@executableElements.13/@conditionalActivities.1/@executableElements.4 //@executableElements.13/@conditionalActivities.1/@executableElements.5"/>
+//      <condition value=""/>
+//    </conditionalActivities>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.19/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.19/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;End Mediation&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.19/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.19/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.19/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.14/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.15/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.16/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.17/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.18/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <localVariables name="logger">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1 //@executableElements.2"/>
+//  <executableGroups executableElements="//@executableElements.3 //@executableElements.4"/>
+//  <executableGroups executableElements="//@executableElements.5 //@executableElements.6 //@executableElements.7 //@executableElements.8 //@executableElements.9 //@executableElements.10"/>
+//  <executableGroups executableElements="//@executableElements.11 //@executableElements.12 //@executableElements.13"/>
+//  <executableGroups executableElements="//@executableElements.14 //@executableElements.15 //@executableElements.16 //@executableElements.17 //@executableElements.18 //@executableElements.19"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!3:2,1
+//!SMAP!4:3,1
+//!SMAP!5:4,1
+//!SMAP!7:5,1
+//!SMAP!8:6,1
+//!SMAP!9:7,1
+//!SMAP!10:8,1
+//!SMAP!11:9,1
+//!SMAP!13:10,1
+//!SMAP!14:11,1
+//!SMAP!17:12,1
+//!SMAP!19:13,1
+//!SMAP!20:14,1
+//!SMAP!21:15,1
+//!SMAP!24:18,1
+//!SMAP!25:19,1
+//!SMAP!26:20,1
+//!SMAP!27:21,1
+//!SMAP!28:22,1
+//!SMAP!30:24,1
+//!SMAP!31:25,1
+//!SMAP!32:26,1
+//!SMAP!33:27,1
+//!SMAP!34:28,1
+//!SMAP!1000000:278,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370964499509"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal/>
+          <outputTerminal explicitType="false" type="ns1:GetAUFloodInformationResponseMsg">
+            <wire targetNode="AUFloodInformationRetrievalLOC805X1_GetAUFloodInformation_InputResponse"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="MapError" type="BOMapper">
+          <property name="root" value="/body"/>
+          <property name="mappingFile" value="LOC805X1/LOC805X1GetAUFloodErrorMap.map"/>
+          <inputTerminal type="ns2:getFloodResponse"/>
+          <outputTerminal type="ns1:GetAUFloodInformationResponseMsg">
+            <wire targetNode="LogReply"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="LogFailure" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+out.fire(__smo);
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger __result__4 = ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger.getLogger();
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger logger = __result__4;
+java.util.logging.Level __result__7 = logger.INFO;
+java.lang.String __result__8 = "Callout Failure";
+java.lang.String __result__9 = logger.MEDIATION_NAME;
+java.lang.String __result__10 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__7, __result__8, __result__9, __result__10);
+java.util.logging.Level __result__13 = logger.INFO;
+java.lang.String __result__15 = logger.MEDIATION_NAME;
+java.lang.String __result__16 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__13, (com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo, __result__15, __result__16);
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.0/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.1/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getLogger" category="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" className="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" static="true" memberName="getLogger">
+//    <result>
+//      <dataOutputs target="//@executableElements.4"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.3/@result/@dataOutputs.0" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;Callout Failure&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.5/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.8/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.9/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.11/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.12/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.13/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.14/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.15/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <localVariables name="logger">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1 //@executableElements.2"/>
+//  <executableGroups executableElements="//@executableElements.3 //@executableElements.4"/>
+//  <executableGroups executableElements="//@executableElements.5 //@executableElements.6 //@executableElements.7 //@executableElements.8 //@executableElements.9 //@executableElements.10"/>
+//  <executableGroups executableElements="//@executableElements.11 //@executableElements.12 //@executableElements.13 //@executableElements.14 //@executableElements.15 //@executableElements.16"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!3:2,1
+//!SMAP!4:3,1
+//!SMAP!5:4,1
+//!SMAP!7:5,1
+//!SMAP!8:6,1
+//!SMAP!9:7,1
+//!SMAP!10:8,1
+//!SMAP!11:9,1
+//!SMAP!13:10,1
+//!SMAP!15:11,1
+//!SMAP!16:12,1
+//!SMAP!17:13,1
+//!SMAP!1000000:153,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370964679352"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal/>
+          <outputTerminal type="ns2:getFloodRequest">
+            <wire targetNode="CreateFault"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="CreateFault" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+ei.core.fault.FaultBuilder __result__1 = ei.core.fault.FaultBuilder.getFaultBuilder();
+ei.core.fault.FaultBuilder faultBuilder = __result__1;
+java.lang.String __result__5 = faultBuilder.getBasicFaultString((com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo);
+java.lang.String faultString = __result__5;
+java.lang.String __result__8 = "http://ei/location/au_flood_information_retrieval_loc805x1";
+java.lang.String __result__9 = "GetAUFloodInformation_SimpleFaultReplyMsg";
+java.lang.String __result__10 = "EPLOC03001 The Location Retrieval service encountered an error while retrieving Flood details : " + faultString;
+com.ibm.websphere.sibx.smobo.ServiceMessageObject __result__11 = faultBuilder.buildSimpleFaultUsingMessageText(__result__8, __result__9, __result__10);
+com.ibm.websphere.sibx.smobo.ServiceMessageObject faultResponseSMO = __result__11;
+out.fire(faultResponseSMO);
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getFaultBuilder" category="ei.core.fault.FaultBuilder" className="ei.core.fault.FaultBuilder" static="true" memberName="getFaultBuilder">
+//    <result>
+//      <dataOutputs target="//@executableElements.1"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.0/@result/@dataOutputs.0" value="faultBuilder" localVariable="//@localVariables.1" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="faultBuilder" localVariable="//@localVariables.1" variable="true">
+//    <dataOutputs target="//@executableElements.4/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.4/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getBasicFaultString" category="ei.core.fault.FaultBuilder" className="ei.core.fault.FaultBuilder" memberName="getBasicFaultString">
+//    <parameters name="FaultBuilder" dataInputs="//@executableElements.2/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.3/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </parameters>
+//    <result>
+//      <dataOutputs target="//@executableElements.5"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.4/@result/@dataOutputs.0" value="faultString" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="faultBuilder" localVariable="//@localVariables.1" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;http://ei/location/au_flood_information_retrieval_loc805x1&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;GetAUFloodInformation_SimpleFaultReplyMsg&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;EPLOC03001 The Location Retrieval service encountered an error while retrieving Flood details : &quot; + faultString" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="buildSimpleFaultUsingMessageText" category="ei.core.fault.FaultBuilder" className="ei.core.fault.FaultBuilder" memberName="buildSimpleFaultUsingMessageText">
+//    <parameters name="FaultBuilder" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//    </parameters>
+//    <parameters name="messageNamespace" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="messageName" dataInputs="//@executableElements.8/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="messageText" dataInputs="//@executableElements.9/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <result>
+//      <dataOutputs target="//@executableElements.11"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.10/@result/@dataOutputs.0" value="faultResponseSMO" localVariable="//@localVariables.2" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.14/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="faultResponseSMO" localVariable="//@localVariables.2" variable="true">
+//    <dataOutputs target="//@executableElements.14/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.12/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.13/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <localVariables name="faultString">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </localVariables>
+//  <localVariables name="faultBuilder">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.fault.FaultBuilder"/>
+//  </localVariables>
+//  <localVariables name="faultResponseSMO">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1"/>
+//  <executableGroups executableElements="//@executableElements.2 //@executableElements.3 //@executableElements.4 //@executableElements.5"/>
+//  <executableGroups executableElements="//@executableElements.6 //@executableElements.7 //@executableElements.8 //@executableElements.9 //@executableElements.10 //@executableElements.11"/>
+//  <executableGroups executableElements="//@executableElements.12 //@executableElements.13 //@executableElements.14"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!1:2,1
+//!SMAP!2:3,1
+//!SMAP!5:4,1
+//!SMAP!6:5,1
+//!SMAP!8:6,1
+//!SMAP!9:7,1
+//!SMAP!10:8,1
+//!SMAP!11:9,1
+//!SMAP!12:10,1
+//!SMAP!15:11,1
+//!SMAP!1000000:141,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370964711722"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal/>
+          <outputTerminal type="ns1:GetAUFloodInformation_SimpleFaultReplyMsg">
+            <wire targetNode="LogFault"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+        <node name="LogFault" type="CustomMediation">
+          <property name="javaCode"><![CDATA[
+commonj.sdo.DataObject __smo = (commonj.sdo.DataObject)smo;
+out.fire(__smo);
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger __result__4 = ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger.getLogger();
+ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger logger = __result__4;
+java.util.logging.Level __result__7 = logger.INFO;
+java.lang.String __result__8 = "LOC805X1 Fault";
+java.lang.String __result__9 = logger.MEDIATION_NAME;
+java.lang.String __result__10 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__7, __result__8, __result__9, __result__10);
+java.util.logging.Level __result__13 = logger.INFO;
+java.lang.String __result__15 = logger.MEDIATION_NAME;
+java.lang.String __result__16 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__13, (com.ibm.websphere.sibx.smobo.ServiceMessageObject)__smo, __result__15, __result__16);
+java.util.logging.Level __result__19 = logger.INFO;
+java.lang.String __result__20 = "End Mediation";
+java.lang.String __result__21 = logger.MEDIATION_NAME;
+java.lang.String __result__22 = logger.LOC805X1_GET_AU_FLOODINFORMATION;
+logger.log(__result__19, __result__20, __result__21, __result__22);
+
+//@generated:com.ibm.wbit.activity.ui
+//<?xml version="1.0" encoding="UTF-8"?>
+//<com.ibm.wbit.activity:CompositeActivity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.activity="http:///com/ibm/wbit/activity.ecore" name="ActivityMethod">
+//  <parameters name="inputTerminal">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.InputTerminal"/>
+//  </parameters>
+//  <parameters name="smo" objectType="true">
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </parameters>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationBusinessException"/>
+//  </exceptions>
+//  <exceptions>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.MediationConfigurationException"/>
+//  </exceptions>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="out" variable="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.2/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="fire" category="com.ibm.wsspi.sibx.mediation.OutputTerminal" className="com.ibm.wsspi.sibx.mediation.OutputTerminal" memberName="fire">
+//    <parameters name="OutputTerminal" dataInputs="//@executableElements.0/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.wsspi.sibx.mediation.OutputTerminal"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.1/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1" nillable="false"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="getLogger" category="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" className="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger" static="true" memberName="getLogger">
+//    <result>
+//      <dataOutputs target="//@executableElements.4"/>
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//    </result>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" dataInputs="//@executableElements.3/@result/@dataOutputs.0" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;LOC805X1 Fault&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.10/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.10/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.5/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.6/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.7/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.8/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.9/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="smo" variable="true" assignable="false" input="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="ServiceMessageObject" namespace="http://www.ibm.com/websphere/sibx/smo/v6.0.1"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.16/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.11/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.12/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="smo" dataInputs="//@executableElements.13/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="com.ibm.websphere.sibx.smobo.ServiceMessageObject"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.14/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.15/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger" localVariable="//@localVariables.0" variable="true">
+//    <dataOutputs target="//@executableElements.22/@parameters.0"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.INFO" field="true">
+//    <dataOutputs target="//@executableElements.22/@parameters.1"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="&quot;End Mediation&quot;" assignable="false">
+//    <dataOutputs target="//@executableElements.22/@parameters.2"/>
+//    <type xsi:type="com.ibm.wbit.activity:XSDElementType" name="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.MEDIATION_NAME" field="true">
+//    <dataOutputs target="//@executableElements.22/@parameters.3"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:Expression" value="logger.LOC805X1_GET_AU_FLOODINFORMATION" field="true">
+//    <dataOutputs target="//@executableElements.22/@parameters.4"/>
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//  </executableElements>
+//  <executableElements xsi:type="com.ibm.wbit.activity:JavaActivity" name="log" category="ei.core.logger.ICCLogger" className="ei.core.logger.ICCLogger" memberName="log">
+//    <parameters name="ICCLogger" dataInputs="//@executableElements.17/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.ICCLogger"/>
+//    </parameters>
+//    <parameters name="level" dataInputs="//@executableElements.18/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.util.logging.Level"/>
+//    </parameters>
+//    <parameters name="msg" dataInputs="//@executableElements.19/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceClassName" dataInputs="//@executableElements.20/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//    <parameters name="sourceMethodName" dataInputs="//@executableElements.21/@dataOutputs.0">
+//      <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="java.lang.String"/>
+//    </parameters>
+//  </executableElements>
+//  <localVariables name="logger">
+//    <type xsi:type="com.ibm.wbit.activity:JavaElementType" name="ei.core.logger.AUFloodInformationRetrievalLOC805X1Logger"/>
+//  </localVariables>
+//  <executableGroups executableElements="//@executableElements.0 //@executableElements.1 //@executableElements.2"/>
+//  <executableGroups executableElements="//@executableElements.3 //@executableElements.4"/>
+//  <executableGroups executableElements="//@executableElements.5 //@executableElements.6 //@executableElements.7 //@executableElements.8 //@executableElements.9 //@executableElements.10"/>
+//  <executableGroups executableElements="//@executableElements.11 //@executableElements.12 //@executableElements.13 //@executableElements.14 //@executableElements.15 //@executableElements.16"/>
+//  <executableGroups executableElements="//@executableElements.17 //@executableElements.18 //@executableElements.19 //@executableElements.20 //@executableElements.21 //@executableElements.22"/>
+//</com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG
+//!SMAP!*L
+//!SMAP!3:2,1
+//!SMAP!4:3,1
+//!SMAP!5:4,1
+//!SMAP!7:5,1
+//!SMAP!8:6,1
+//!SMAP!9:7,1
+//!SMAP!10:8,1
+//!SMAP!11:9,1
+//!SMAP!13:10,1
+//!SMAP!15:11,1
+//!SMAP!16:12,1
+//!SMAP!17:13,1
+//!SMAP!19:14,1
+//!SMAP!20:15,1
+//!SMAP!21:16,1
+//!SMAP!22:17,1
+//!SMAP!23:18,1
+//!SMAP!1000000:201,1]]></property>
+          <property name="javaClass" value="sca.component.mediation.java.Custom1370964732860"/>
+          <property name="version" value="6.1.0"/>
+          <inputTerminal/>
+          <outputTerminal explicitType="false" type="ns1:GetAUFloodInformation_SimpleFaultReplyMsg">
+            <wire targetNode="AUFloodInformationRetrievalLOC805X1_GetAUFloodInformation_InputFault" targetTerminal="GetAUFloodInformation_SimpleFaultReplyMsg"/>
+          </outputTerminal>
+          <failTerminal/>
+        </node>
+      </responseFlow>
+    </operation>
+  </interface>
+</mediationFlow>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="MQBridgeSAS815X1" targetNamespace="http://ei/core/mq_bridge_sas815x1" xmlns:bons2="http://ei/core/put_mq_bridge_reply_sas815x1" xmlns:bons3="http://ei/core/put_mq_bridge_request_sas815x1" xmlns:tns="http://ei/core/mq_bridge_sas815x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/mq_bridge_sas815x1">
+      <xsd:import namespace="http://ei/core/put_mq_bridge_request_sas815x1" schemaLocation="PutMQBridgeRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/put_mq_bridge_reply_sas815x1" schemaLocation="PutMQBridgeReply.xsd"/>
+      <xsd:element name="PutMQBridge">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PutMQBridgeRequest" nillable="true" type="bons3:PutMQBridgeRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PutMQBridgeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PutMQBridgeReply" nillable="true" type="bons2:PutMQBridgeReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="PutMQBridgeRequestMsg">
+    <wsdl:part element="tns:PutMQBridge" name="PutMQBridgeParameters"/>
+  </wsdl:message>
+    <wsdl:message name="PutMQBridgeResponseMsg">
+    <wsdl:part element="tns:PutMQBridgeResponse" name="PutMQBridgeResult"/>
+  </wsdl:message>
+    <wsdl:portType name="MQBridgeSAS815X1">
+    <wsdl:operation name="PutMQBridge">
+      <wsdl:input message="tns:PutMQBridgeRequestMsg" name="PutMQBridgeRequest"/>
+      <wsdl:output message="tns:PutMQBridgeResponseMsg" name="PutMQBridgeResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

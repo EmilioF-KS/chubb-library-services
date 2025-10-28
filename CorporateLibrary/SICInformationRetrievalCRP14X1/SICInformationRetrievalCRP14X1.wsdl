@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/sic_information" xmlns:bons2="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/sic_information_retrieval_crp14x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="SICInformationRetrievalCRP14X1" targetNamespace="http://ei/corporate/sic_information_retrieval_crp14x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/corporate/get_sic_information_list_reply_crp14x1" targetNamespace="http://ei/corporate/sic_information_retrieval_crp14x1" xmlns:bons1="http://ei/core/sic_information" xmlns:bons2="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/sic_information_retrieval_crp14x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_sic_information_list_reply_crp14x1" schemaLocation="GetSICInformationListReply.xsd"/>
+      <xsd:import namespace="http://ei/core/sic_information" schemaLocation="../Schemas/SICInformation.xsd"/>
+      <xsd:element name="GetSICInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AsOfDate" nillable="true" type="xsd:date" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="SICCode" nillable="true" type="xsd:string" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>This element identifies a major industry classification as determined by the US Federal Government. &#13;
+The first two characters of the SIC code are the Major Group.&#13;
+The last two characters of the SIC code are the Industry Code.  &#13;
+The E1T00331 Corporate Table contains valid values for the SIC Code(SIC_C), as well as columns for Major Group (SIC_MAJ_GRP_C) and Industry Code (SIC_INDST_C). &#13;
+The E1T00321 Corporate Table contains valid values for only the Major Group (SIC_MAJ_GRP).</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="SICName" nillable="true" type="xsd:string" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the name associated to a particular SIC Code.&#13;
+The E1T00331 Corporate Table contains valid values for this element in the "SIC_NA" or "SIC_MXC_NA" column. </xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetSICInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="SICInformation" nillable="true" type="bons1:SICInformation"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetSICInformationList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AsOfDate" nillable="true" type="xsd:date" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="SICMajorGroupCode" nillable="true" type="xsd:string" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>This code indentifies a major industry group in the standard classification of industries established by the US Department Of Commerce for Statistical Analysis.&#13;
+The E1T00331 Corporate Table contains valid values for this element in the "SIC_MAJ_GRP_C" column. </xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="SICDivisionCode" nillable="true" type="xsd:string" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>This code indentifies a major division of classification for industries as determined by the US Federal Government.&#13;
+The E1T00331 Corporate Table contains valid values for this element in the "SIC_DIV_C" column. </xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetSICInformationListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSICInformationListReply" nillable="true" type="bons0:GetSICInformationListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault" nillable="true" type="bons2:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetSICInformationRequestMsg">
+    <wsdl:part element="tns:GetSICInformation" name="GetSICInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetSICInformationResponseMsg">
+    <wsdl:part element="tns:GetSICInformationResponse" name="GetSICInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetSICInformationListRequestMsg">
+    <wsdl:part element="tns:GetSICInformationList" name="GetSICInformationListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetSICInformationListResponseMsg">
+    <wsdl:part element="tns:GetSICInformationListResponse" name="GetSICInformationListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetSICInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetSICInformationList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="SICInformationRetrievalCRP14X1">
+    <wsdl:operation name="GetSICInformation">
+      <wsdl:input message="tns:GetSICInformationRequestMsg" name="GetSICInformationRequest"/>
+      <wsdl:output message="tns:GetSICInformationResponseMsg" name="GetSICInformationResponse"/>
+            <wsdl:fault message="tns:GetSICInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+    <wsdl:operation name="GetSICInformationList">
+      <wsdl:input message="tns:GetSICInformationListRequestMsg" name="GetSICInformationListRequest"/>
+      <wsdl:output message="tns:GetSICInformationListResponseMsg" name="GetSICInformationListResponse"/>
+            <wsdl:fault message="tns:GetSICInformationList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

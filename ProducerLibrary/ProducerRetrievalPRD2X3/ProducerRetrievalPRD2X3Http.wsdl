@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/producer/producer_retrieval_prd2x3" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/producer/producer_retrieval_prd2x3_http" name="ProducerRetrievalPRD2X3Http" targetNamespace="http://ei/producer/producer_retrieval_prd2x3_http">
+  <wsdl:import location="ProducerRetrievalPRD2X3.wsdl" namespace="http://ei/producer/producer_retrieval_prd2x3"/>
+  <wsdl:binding name="ProducerRetrievalPRD2X3HttpBinding" type="Port_0:ProducerRetrievalPRD2X3">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetProducer2X3">
+      <soap:operation soapAction="GetProducer2X3"/>
+      <wsdl:input name="GetProducer2X3Request">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetProducer2X3Response">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetProducerWithCommissionRates2X3">
+      <soap:operation soapAction="GetProducerWithCommissionRates2X3"/>
+      <wsdl:input name="GetProducerWithCommissionRates2X3Request">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetProducerWithCommissionRates2X3Response">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetProducerList2X3">
+      <soap:operation soapAction="GetProducerList2X3"/>
+      <wsdl:input name="GetProducerList2X3Request">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetProducerList2X3Response">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ProducerRetrievalPRD2X3HttpService">
+    <wsdl:port binding="this:ProducerRetrievalPRD2X3HttpBinding" name="ProducerRetrievalPRD2X3HTTP_ProducerRetrievalPRD2X3HttpPort">
+      <soap:address location="http://localhost:9084/Producer2ServicesWeb/sca/ProducerRetrievalPRD2X3Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

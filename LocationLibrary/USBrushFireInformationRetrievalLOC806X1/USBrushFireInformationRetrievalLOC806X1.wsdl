@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="USBrushFireInformationRetrievalLOC806X1" targetNamespace="http://ei/location/us_brush_fire_information_retrieval_loc806x1" xmlns:bons1="http://ei/location/get_us_brush_fire_information_request_loc806x1" xmlns:bons2="http://ei/location/get_us_brush_fire_information_reply_loc806x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/location/us_brush_fire_information_retrieval_loc806x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/us_brush_fire_information_retrieval_loc806x1">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/location/get_us_brush_fire_information_reply_loc806x1" schemaLocation="GetUSBrushFireInformationReply.xsd"/>
+            <xsd:import namespace="http://ei/location/get_us_brush_fire_information_request_loc806x1" schemaLocation="GetUSBrushFireInformationRequest.xsd"/>
+            <xsd:element name="GetUSBrushFireInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSBrushFireInformationRequest" nillable="true" type="bons1:GetUSBrushFireInformationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUSBrushFireInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSBrushFireInformationReply" nillable="true" type="bons2:GetUSBrushFireInformationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUSBrushFireInformationRequestMsg">
+    <wsdl:part element="tns:GetUSBrushFireInformation" name="GetUSBrushFireInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSBrushFireInformationResponseMsg">
+    <wsdl:part element="tns:GetUSBrushFireInformationResponse" name="GetUSBrushFireInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSBrushFireInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="USBrushFireInformationRetrievalLOC806X1">
+    <wsdl:operation name="GetUSBrushFireInformation">
+      <wsdl:input message="tns:GetUSBrushFireInformationRequestMsg" name="GetUSBrushFireInformationRequest"/>
+      <wsdl:output message="tns:GetUSBrushFireInformationResponseMsg" name="GetUSBrushFireInformationResponse"/>
+            <wsdl:fault message="tns:GetUSBrushFireInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

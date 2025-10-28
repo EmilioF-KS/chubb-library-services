@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/core/log_message_reply_sas1x1">
+	<xsd:complexType name="LogMessageReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="HTTPStatusCode" type="xsd:integer">
+				<xsd:annotation>
+          <xsd:documentation>This element contains a result code that describes the status of the HTTP request.   This is a 3-digit integer result code.  The first digit of the Status-Code defines the class of response. The last two digits do not have any categorization role. There are 5 values for the first digit: 
+      - 1xx: Informational - Request received, continuing process.
+      - 2xx: Success - The action was successfully received,  understood, and accepted.
+      - 3xx: Redirection - Further action must be taken in order to complete the request.
+      - 4xx: Client Error - The request contains bad syntax or cannot be fulfilled.
+      - 5xx: Server Error - The server failed to fulfill an apparently valid request.
+</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

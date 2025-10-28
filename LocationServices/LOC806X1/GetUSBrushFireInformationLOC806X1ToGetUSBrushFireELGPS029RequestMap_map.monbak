@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Monitor xmlns="http://www.ibm.com/xmlns/prod/websphere/monitoring/6.0.0/mon" kind="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0:BusinessObjectMap" name="GetUSBrushFireInformationLOC806X1ToGetUSBrushFireELGPS029RequestMap" targetName="GetUSBrushFireInformationLOC806X1ToGetUSBrushFireELGPS029RequestMap" targetNamespace="http://LocationServices/LOC806X1:GetUSBrushFireInformationLOC806X1ToGetUSBrushFireELGPS029RequestMap" version="6.1">
+  <Configuration>
+    <Entry key="FULL_MODE" value="FIELDS"/>
+  </Configuration>
+</Monitor>

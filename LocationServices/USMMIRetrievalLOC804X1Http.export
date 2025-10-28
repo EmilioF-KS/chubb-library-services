@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jaxws="http://www.ibm.com/xmlns/prod/websphere/scdl/jaxws/6.0.0" xmlns:ns1="http://ei/location/us_mmi_retrieval_loc804x1" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:us_mmi_retrieval_loc804x1_http="http://ei/location/us_mmi_retrieval_loc804x1_http" xmlns:webservice="http://www.ibm.com/xmlns/prod/websphere/scdl/webservice/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="USMMIRetrievalLOC804X1Http" name="USMMIRetrievalLOC804X1Http" target="LocationRetrievalLOC3X3Mediation">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:USMMIRetrievalLOC804X1"/>
+  </interfaces>
+  <esbBinding xsi:type="jaxws:JaxWsExportBinding" port="us_mmi_retrieval_loc804x1_http:USMMIRetrievalLOC804X1HTTP_USMMIRetrievalLOC804X1HttpPort" service="us_mmi_retrieval_loc804x1_http:USMMIRetrievalLOC804X1HttpService"/>
+</scdl:export>

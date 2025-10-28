@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sibxscaresources:SCAModule xmlns:sibxscaresources="http://www.ibm.com/websphere/appserver/schemas/6.0/sibxscaresources.xmi" identifier="LocationServices">
+  <sCAModuleProperty identifier="ELGP040Partner_GetGLTerritoryCode_Callout.retryOn" value="0" type="STRING" group="LocationServices.LocationRetrievalLOC3X3Mediation"/>
+  <sCAModuleProperty identifier="ELGP040Partner_GetGLTerritoryCode_Callout.retryCount" value="0" type="INTEGER" group="LocationServices.LocationRetrievalLOC3X3Mediation"/>
+  <sCAModuleProperty identifier="ELGP040Partner_GetGLTerritoryCode_Callout.retryDelay" value="0" type="INTEGER" group="LocationServices.LocationRetrievalLOC3X3Mediation"/>
+  <sCAModuleProperty identifier="Elgps006WebPartner_getUSFlood_Callout.retryOn" value="0" type="STRING" group="LocationServices.LocationRetrievalLOC3X3Mediation"/>
+  <sCAModuleProperty identifier="Elgps006WebPartner_getUSFlood_Callout.retryCount" value="0" type="INTEGER" group="LocationServices.LocationRetrievalLOC3X3Mediation"/>
+  <sCAModuleProperty identifier="Elgps006WebPartner_getUSFlood_Callout.retryDelay" value="0" type="INTEGER" group="LocationServices.LocationRetrievalLOC3X3Mediation"/>
+  <sCAModuleProperty identifier="Elgps016WebPartner_getHomeReferralZone_Callout.retryOn" value="0" type="STRING" group="LocationServices.HomeReferralMediation"/>
+  <sCAModuleProperty identifier="Elgps016WebPartner_getHomeReferralZone_Callout.retryCount" value="0" type="INTEGER" group="LocationServices.HomeReferralMediation"/>
+  <sCAModuleProperty identifier="Elgps016WebPartner_getHomeReferralZone_Callout.retryDelay" value="0" type="INTEGER" group="LocationServices.HomeReferralMediation"/>
+  <sCAModuleProperty identifier="LocationRetrievalLOC3X4BPartner_GetLocation3X4B_Callout.retryOn" value="0" type="STRING" group="LocationServices.LocationRetrievalLOC3X4Mediation"/>
+  <sCAModuleProperty identifier="LocationRetrievalLOC3X4BPartner_GetLocation3X4B_Callout.retryCount" value="0" type="INTEGER" group="LocationServices.LocationRetrievalLOC3X4Mediation"/>
+  <sCAModuleProperty identifier="LocationRetrievalLOC3X4BPartner_GetLocation3X4B_Callout.retryDelay" value="0" type="INTEGER" group="LocationServices.LocationRetrievalLOC3X4Mediation"/>
+  <sCAModuleProperty identifier="EliasELGPS007Partner_Get4WallAggregation_Callout.retryOn" value="0" type="STRING" group="LocationServices.fourWallMediation"/>
+  <sCAModuleProperty identifier="EliasELGPS007Partner_Get4WallAggregation_Callout.retryCount" value="0" type="INTEGER" group="LocationServices.fourWallMediation"/>
+  <sCAModuleProperty identifier="EliasELGPS007Partner_Get4WallAggregation_Callout.retryDelay" value="0" type="INTEGER" group="LocationServices.fourWallMediation"/>
+  <sCAModuleProperty identifier="Elgps029WebPartner_getUSBrushFire_Callout.retryOn" value="0" type="STRING" group="LocationServices.USBrushFireInformationRetrievalLOC806X1Mediation"/>
+  <sCAModuleProperty identifier="Elgps029WebPartner_getUSBrushFire_Callout.retryCount" value="0" type="INTEGER" group="LocationServices.USBrushFireInformationRetrievalLOC806X1Mediation"/>
+  <sCAModuleProperty identifier="Elgps029WebPartner_getUSBrushFire_Callout.retryDelay" value="0" type="INTEGER" group="LocationServices.USBrushFireInformationRetrievalLOC806X1Mediation"/>
+  <sCAModuleProperty identifier="Elgps010WebPartner_getUSControlZone_Callout.retryOn" value="0" type="STRING" group="LocationServices.USControlZoneInformationRetrievalLOC808X1Mediation"/>
+  <sCAModuleProperty identifier="Elgps010WebPartner_getUSControlZone_Callout.retryCount" value="0" type="INTEGER" group="LocationServices.USControlZoneInformationRetrievalLOC808X1Mediation"/>
+  <sCAModuleProperty identifier="Elgps010WebPartner_getUSControlZone_Callout.retryDelay" value="0" type="INTEGER" group="LocationServices.USControlZoneInformationRetrievalLOC808X1Mediation"/>
+</sibxscaresources:SCAModule>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_associated_policy_number_list_reply_crp37x1"
+	xmlns:bons0="http://ei/corporate/get_associated_policy_number_list_outputs_crp37x1"
+	xmlns:bons3="http://ei/core/policy_identifierx1"
+	xmlns:bons2="http://ei/core/status_informationx1">
+	<xsd:import schemaLocation="../Schemas/StatusInformationX1.xsd"
+		namespace="http://ei/core/status_informationx1">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/PolicyIdentifierX1.xsd"
+		namespace="http://ei/core/policy_identifierx1">
+	</xsd:import>
+
+	<xsd:import
+		schemaLocation="GetAssociatedPolicyNumberListOutputs.xsd"
+		namespace="http://ei/corporate/get_associated_policy_number_list_outputs_crp37x1">
+	</xsd:import>
+	<xsd:complexType name="GetAssociatedPolicyNumberListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0"
+				name="GetAssociatedPolicyNumberListOutputs"
+				type="bons0:GetAssociatedPolicyNumberListOutputs"
+				maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons2:StatusInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="NotFoundPolicyIdentifier"
+				type="bons3:PolicyIdentifier" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

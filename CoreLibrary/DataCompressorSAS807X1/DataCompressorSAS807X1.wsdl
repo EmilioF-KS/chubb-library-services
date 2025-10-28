@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/core/data_compressor_sas807x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="DataCompressorSAS807X1" targetNamespace="http://ei/core/data_compressor_sas807x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/data_compressor_sas807x1" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/core/data_compressor_sas807x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="CompressData">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="DataString" nillable="true" type="xsd:string"/>
+                        <xsd:element name="EncodingTypeCode" nillable="true" type="xsd:string"/>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CompressDataResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="DataByte" nillable="true" type="xsd:base64Binary"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DecompressData">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="DataByte" nillable="true" type="xsd:base64Binary"/>
+                        <xsd:element name="EncodingTypeCode" nillable="true" type="xsd:string"/>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DecompressDataResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="DataString" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault_element" nillable="true" type="bons1:SimpleFault"/>
+      <xsd:element name="SimpleFault_element2" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="CompressDataRequestMsg">
+    <wsdl:part element="tns:CompressData" name="CompressDataParameters"/>
+  </wsdl:message>
+    <wsdl:message name="CompressDataResponseMsg">
+    <wsdl:part element="tns:CompressDataResponse" name="CompressDataResult"/>
+  </wsdl:message>
+    <wsdl:message name="DecompressDataRequestMsg">
+    <wsdl:part element="tns:DecompressData" name="DecompressDataParameters"/>
+  </wsdl:message>
+    <wsdl:message name="DecompressDataResponseMsg">
+    <wsdl:part element="tns:DecompressDataResponse" name="DecompressDataResult"/>
+  </wsdl:message>
+    <wsdl:message name="CompressData_SimpleFaultMsg">
+    <wsdl:part element="tns:SimpleFault_element" name="SimpleFault"/>
+  </wsdl:message>
+    <wsdl:message name="DecompressData_SimpleFaultMsg">
+    <wsdl:part element="tns:SimpleFault_element2" name="SimpleFault"/>
+  </wsdl:message>
+    <wsdl:portType name="DataCompressorSAS807X1">
+    <wsdl:operation name="CompressData">
+            <wsdl:input message="tns:CompressDataRequestMsg" name="CompressDataRequest"/>
+            <wsdl:output message="tns:CompressDataResponseMsg" name="CompressDataResponse"/>
+      <wsdl:fault message="tns:CompressData_SimpleFaultMsg" name="SimpleFault"/>
+    </wsdl:operation>
+    <wsdl:operation name="DecompressData">
+            <wsdl:input message="tns:DecompressDataRequestMsg" name="DecompressDataRequest"/>
+            <wsdl:output message="tns:DecompressDataResponseMsg" name="DecompressDataResponse"/>
+      <wsdl:fault message="tns:DecompressData_SimpleFaultMsg" name="SimpleFault"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

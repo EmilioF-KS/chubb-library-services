@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.bpel.ui.uiextensionmodel="http:///com/ibm/wbit/bpel/ui/uiextensionmodel.ecore" xmlns:extensionmodel="http:///extensionmodel.ecore" xmlns:sb="http://com.ibm.wbit.stickyboard.model/model/StickyBoard.xsd">
+  <extensionmodel:ExtensionMap namespace="http://com.ibm.wbit.bpel.ui/">
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#/"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ProcessExtension" modificationStamp="1431611154640" autoLayout="true" maxWpcId="92" minWpcId="0"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" implicit="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.3"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.0/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:CaseExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.1/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.0/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" implicit="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:CaseExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@counterName"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" iterationKind="Generated"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@startCounterValue"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ExpressionExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@finalCounterValue"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ExpressionExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" implicit="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.0/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.0/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.0/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" implicit="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.2"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.3"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.4"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" implicit="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.2"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.5"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.6"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" isBOMap="LOC2X3MToOSUSLOC2X2Request"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.1/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.2"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.7"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.8"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" isBOMap="LOC2X3ToLOC2X3MRequestMap"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.1/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" isBOMap="Data Map"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.3"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" isBOMap="LOC2X3MToLOC2X3BReplyMap"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.3/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.2/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.2"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.3/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.3"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.2/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.2"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.3/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.3"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.9"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" isBOMap="LOC2X3BToUSLOC2X2Request"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.1/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@condition"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ExpressionExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.0/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.4"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" isBOMap="LOC2X2USReplyToStandardizeAddressListOutputsMap"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.4/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.5"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" isBOMap="LOC2X2OSUSReplyToStandardizeAddressListOutputsMap"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.5/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" implicit="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@faultHandlers"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:FaultHandlerExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@faultHandlers/@catchAll/@activity/@activities.0/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@faultHandlers/@catchAll/@activity/@activities.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@faultHandlers/@catchAll/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" implicit="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@faultHandlers/@catchAll/@activity/@activities.1/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@faultHandlers/@catchAll/@activity/@activities.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@faultHandlers/@catchAll/@activity/@activities.2"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@faultHandlers/@catchAll/@activity/@activities.3"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@variables/@children.10"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@faultVariable"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension" portTypeNameHint="AddressStandardizationLOC2X3M" portTypeNamespaceHint="http://ei/location/address_standardization_loc2x3m"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:CatchExtension" operation="StandardizeAddressList2X3M"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:FaultHandlerExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" implicit="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@activity/@activities.1/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@activity/@activities.1"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@activity/@activities.2"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@activity/@activities.3"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@faultVariable"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension" portTypeNameHint="AddressStandardizationLOC2X2" portTypeNamespaceHint="http://ei/location/address_standardization_loc2x2"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:CatchExtension" operation="StandardizeUSAddress2X2"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:FaultHandlerExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.2/@faultHandler/@catch.0/@faultVariable"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:VariableExtension" portTypeNameHint="AddressStandardizationLOC2X2" portTypeNamespaceHint="http://ei/location/address_standardization_loc2x2"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.2/@faultHandler/@catch.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:CatchExtension" operation="StandardizeOSUSAddress2X2"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.2/@faultHandler"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:FaultHandlerExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@activity/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.2/@faultHandler/@catch.0/@activity/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.2/@faultHandler/@catch.0/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.4/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.2/@activity/@activity/@activities.1/@otherwise/@activity/@activities.4"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@activity/@activities.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@activity/@activities.2/@faultHandler/@catch.0/@activity/@activities.0/@copy.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:CopyExtension"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648" implicit="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.3/@eExtensibilityElements.0"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@otherwise/@activity/@activities.3"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ActivityExtension" x="-2147483648"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#//@activity/@activities.1/@activity/@activities.1/@cases.0/@condition"/>
+      <extensionObject xsi:type="com.ibm.wbit.bpel.ui.uiextensionmodel:ExpressionExtension"/>
+    </extensions>
+  </extensionmodel:ExtensionMap>
+  <extensionmodel:ExtensionMap namespace="http://com.ibm.wbit.stickyboard.model/model/StickyBoard.xsd">
+    <extensions>
+      <extendedObject href="AddressStandardizationLOC2X3Process.bpel#/"/>
+      <extensionObject xsi:type="sb:StickyDocument">
+        <stickyBoard id="default"/>
+      </extensionObject>
+    </extensions>
+  </extensionmodel:ExtensionMap>
+</xmi:XMI>

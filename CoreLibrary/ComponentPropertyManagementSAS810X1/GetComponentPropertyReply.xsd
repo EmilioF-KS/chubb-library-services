@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:bons0="http://ei/core/component_property" targetNamespace="http://ei/core/get_component_property_reply_sas810x1">
+	<xsd:import namespace="http://ei/core/component_property" schemaLocation="../Schemas/ComponentProperty.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetComponentPropertyReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ComponentProperty" type="bons0:ComponentProperty">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

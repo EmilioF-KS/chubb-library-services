@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/advance_notification_days_retrieval_crp17x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AdvanceNotificationDaysRetriecalCRP17X1" targetNamespace="http://ei/corporate/advance_notification_days_retrieval_crp17x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/corporate/get_number_of_advance_notification_days_reply_crp17x1" xmlns:bons2="http://ei/corporate/get_number_of_advance_notification_days_request_crp17x1" targetNamespace="http://ei/corporate/advance_notification_days_retrieval_crp17x1" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/advance_notification_days_retrieval_crp17x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_number_of_advance_notification_days_request_crp17x1" schemaLocation="GetNumberOfAdvanceNotificationDaysRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_number_of_advance_notification_days_reply_crp17x1" schemaLocation="GetNumberOfAdvanceNotificationDaysReply.xsd"/>
+      <xsd:element name="GetNumberOfAdvanceNotificationDays">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetNumberOfAdvanceNotificationDaysRequest" nillable="true" type="bons2:GetNumberOfAdvanceNotificationDaysRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetNumberOfAdvanceNotificationDaysResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetNumberOfAdvanceNotificationDaysReply" nillable="true" type="bons0:GetNumberOfAdvanceNotificationDaysReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetNumberOfAdvanceNotificationDaysRequestMsg">
+    <wsdl:part element="tns:GetNumberOfAdvanceNotificationDays" name="GetNumberOfAdvanceNotificationDaysParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetNumberOfAdvanceNotificationDaysResponseMsg">
+    <wsdl:part element="tns:GetNumberOfAdvanceNotificationDaysResponse" name="GetNumberOfAdvanceNotificationDaysResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetNumberOfAdvanceNotificationDays_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="AdvanceNotificationDaysRetrievalCRP17X1">
+    <wsdl:operation name="GetNumberOfAdvanceNotificationDays">
+      <wsdl:input message="tns:GetNumberOfAdvanceNotificationDaysRequestMsg" name="GetNumberOfAdvanceNotificationDaysRequest"/>
+      <wsdl:output message="tns:GetNumberOfAdvanceNotificationDaysResponseMsg" name="GetNumberOfAdvanceNotificationDaysResponse"/>
+            <wsdl:fault message="tns:GetNumberOfAdvanceNotificationDays_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

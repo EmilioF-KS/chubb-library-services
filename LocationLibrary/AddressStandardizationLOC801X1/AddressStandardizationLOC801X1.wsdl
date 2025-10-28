@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://ei/location/address_standardization_loc801x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AddressStandardizationLOC801X1" targetNamespace="http://ei/location/address_standardization_loc801x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/location/_elgps002request" xmlns:bons2="http://ei/location/_elgps002reply" xmlns:bons3="http://ei/location/_elgps002error" targetNamespace="http://ei/location/address_standardization_loc801x1" xmlns:tns="http://ei/location/address_standardization_loc801x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/location/_elgps002error" schemaLocation="../_ELGPS002ERROR.xsd"/>
+            <xsd:import namespace="http://ei/location/_elgps002reply" schemaLocation="../_ELGPS002REPLY.xsd"/>
+            <xsd:import namespace="http://ei/location/_elgps002request" schemaLocation="../_ELGPS002REQUEST.xsd"/>
+      <xsd:element name="StandardizeUSAddress">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ELGPS002REQUEST" nillable="true" type="bons0:_ELGPS002REQUEST"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="StandardizeUSAddressResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ELGPS002REPLY" nillable="true" type="bons2:_ELGPS002REPLY"/>
+            <xsd:element name="ELGPS002ERROR" nillable="true" type="bons3:_ELGPS002ERROR"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="StandardizeUSAddressRequestMsg">
+    <wsdl:part element="tns:StandardizeUSAddress" name="StandardizeUSAddressParameters"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeUSAddressResponseMsg">
+    <wsdl:part element="tns:StandardizeUSAddressResponse" name="StandardizeUSAddressResult"/>
+  </wsdl:message>
+    <wsdl:portType name="AddressStandardizationLOC801X1">
+    <wsdl:operation name="StandardizeUSAddress">
+      <wsdl:input message="tns:StandardizeUSAddressRequestMsg" name="StandardizeUSAddressRequest"/>
+      <wsdl:output message="tns:StandardizeUSAddressResponseMsg" name="StandardizeUSAddressResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

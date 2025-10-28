@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="BusinessObjectCachingSAS812X1" targetNamespace="http://ei/core/business_object_caching_sas812x1" xmlns:bons2="http://ei/core/simplefault" xmlns:tns="http://ei/core/business_object_caching_sas812x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/business_object_caching_sas812x1" xmlns:bons1="http://ei/core/put_business_object_request_sas812x1" xmlns:bons3="http://ei/core/get_business_object_request_sas812x1" xmlns:bons4="http://ei/core/get_business_object_reply_sas812x1">
+     		 <xsd:import namespace="http://ei/core/put_business_object_request_sas812x1" schemaLocation="PutBusinessObjectRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/get_business_object_request_sas812x1" schemaLocation="GetBusinessObjectRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/get_business_object_reply_sas812x1" schemaLocation="GetBusinessObjectReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetBusinessObjectFromCache">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetBusinessObjectRequest" nillable="true" type="bons3:GetBusinessObjectRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetBusinessObjectFromCacheResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetBusinessObjectResponse" nillable="true" type="bons4:GetBusinessObjectReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetBusinessObjectFromCacheFault1" nillable="true" type="xsd:string"/>
+      <xsd:element name="GetBusinessObjectFromCacheFault2_SimpleFault" nillable="true" type="bons2:SimpleFault"/>
+            <xsd:element name="PutBusinessObjectIntoCache">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PutBusinessObjectRequest" nillable="true" type="bons1:PutBusinessObjectRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetBusinessObjectFromCacheRequestMsg">
+    <wsdl:part element="tns:GetBusinessObjectFromCache" name="GetBusinessObjectFromCacheParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetBusinessObjectFromCacheResponseMsg">
+    <wsdl:part element="tns:GetBusinessObjectFromCacheResponse" name="GetBusinessObjectFromCacheResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetBusinessObjectFromCache_GetBusinessObjectFromCacheFault1Msg">
+    <wsdl:part element="tns:GetBusinessObjectFromCacheFault1" name="GetBusinessObjectFromCacheFault1"/>
+  </wsdl:message>
+    <wsdl:message name="GetBusinessObjectFromCache_SimpleFaultMsg">
+    <wsdl:part element="tns:GetBusinessObjectFromCacheFault2_SimpleFault" name="SimpleFault"/>
+  </wsdl:message>
+    <wsdl:message name="PutBusinessObjectIntoCacheRequestMsg">
+    <wsdl:part element="tns:PutBusinessObjectIntoCache" name="PutBusinessObjectIntoCacheParameters"/>
+  </wsdl:message>
+    <wsdl:portType name="BusinessObjectCachingSAS812X1">
+    <wsdl:operation name="GetBusinessObjectFromCache">
+      <wsdl:input message="tns:GetBusinessObjectFromCacheRequestMsg" name="GetBusinessObjectFromCacheRequest"/>
+      <wsdl:output message="tns:GetBusinessObjectFromCacheResponseMsg" name="GetBusinessObjectFromCacheResponse"/>
+
+      <wsdl:fault message="tns:GetBusinessObjectFromCache_SimpleFaultMsg" name="SimpleFault"/>
+    </wsdl:operation>
+        <wsdl:operation name="PutBusinessObjectIntoCache">
+      <wsdl:input message="tns:PutBusinessObjectIntoCacheRequestMsg" name="PutBusinessObjectIntoCacheRequest"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

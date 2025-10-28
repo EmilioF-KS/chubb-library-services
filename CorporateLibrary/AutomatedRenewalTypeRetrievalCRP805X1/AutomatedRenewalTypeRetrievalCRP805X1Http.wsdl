@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/automated_renewal_type_retrieval_crp805x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/automated_renewal_type_retrieval_crp805x1_http" name="AutomatedRenewalTypeRetrievalCRP805X1Http" targetNamespace="http://ei/corporate/automated_renewal_type_retrieval_crp805x1_http">
+  <wsdl:import location="AutomatedRenewalTypeRetrievalCRP805X1.wsdl" namespace="http://ei/corporate/automated_renewal_type_retrieval_crp805x1"/>
+  <wsdl:binding name="AutomatedRenewalTypeRetrievalCRP805X1HttpBinding" type="Port_0:AutomatedRenewalTypeRetrievalCRP805X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetAutomatedRenewalType">
+      <soap:operation soapAction="GetAutomatedRenewalType"/>
+      <wsdl:input name="GetAutomatedRenewalTypeRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetAutomatedRenewalTypeResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AutomatedRenewalTypeRetrievalCRP805X1Http">
+    <wsdl:port binding="this:AutomatedRenewalTypeRetrievalCRP805X1HttpBinding" name="AutomatedRenewalTypeRetrievalCRP805X1HTTP_AutomatedRenewalTypeRetrievalCRP805X1HttpPort">
+      <soap:address location="http://localhost:9080/Corporate2ServicesWeb/sca/AutomatedRenewalTypeRetrievalCRP805X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/resource_retrieval_crp1x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/resource_retrieval_crp1x1_jms" name="ResourceRetrievalCRP1X1Jms" targetNamespace="http://ei/corporate/resource_retrieval_crp1x1_jms">
+  <wsdl:import location="ResourceRetrievalCRP1X1.wsdl" namespace="http://ei/corporate/resource_retrieval_crp1x1"/>
+  <wsdl:binding name="ResourceRetrievalCRP1X1JmsBinding" type="Port_0:ResourceRetrievalCRP1X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetResourceList">
+      <soap:operation/>
+      <wsdl:input name="GetResourceListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetResourceListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAssignedResourceForPolicy">
+      <soap:operation/>
+      <wsdl:input name="GetAssignedResourceForPolicyRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetAssignedResourceForPolicyResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ResourceRetrievalCRP1X1JmsService">
+    <wsdl:port binding="this:ResourceRetrievalCRP1X1JmsBinding" name="ResourceRetrievalCRP1X1JMS_ResourceRetrievalCRP1X1JmsPort">
+      <soap:address location="jms:/queue?destination=jms/ResourceRetrievalCRP1X1Export1&amp;connectionFactory=jms/ResourceRetrievalCRP1X1Export1QCF&amp;targetService=ResourceRetrievalCRP1X1Export1_ResourceRetrievalCRP1X1JmsPort"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

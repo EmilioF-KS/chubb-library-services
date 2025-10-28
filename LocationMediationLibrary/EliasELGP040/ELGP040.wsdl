@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="ELGP040" targetNamespace="http://LocationMediationLibrary/EliasELGP040/elgp040_z2/ELGP040" xmlns:bons1="http://elias/location/elgp040_request" xmlns:bons2="http://ei/location/elgp040_reply" xmlns:tns="http://LocationMediationLibrary/EliasELGP040/elgp040_z2/ELGP040" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://LocationMediationLibrary/EliasELGP040/elgp040_z2/ELGP040">
+            <xsd:import namespace="http://ei/location/elgp040_reply" schemaLocation="ELGPS040REPLY.xsd"/>
+      <xsd:import namespace="http://elias/location/elgp040_request" schemaLocation="ELGPS040REQUEST.xsd"/>
+      <xsd:element name="GetGLTerritoryCode">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ELGPS040Request" nillable="true" type="bons1:ELGPS040REQUEST"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetGLTerritoryCodeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ELGPS040Reply" nillable="true" type="bons2:ELGPS040REPLY"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetGLTerritoryCodeRequestMsg">
+    <wsdl:part element="tns:GetGLTerritoryCode" name="GetGLTerritoryCodeParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetGLTerritoryCodeResponseMsg">
+    <wsdl:part element="tns:GetGLTerritoryCodeResponse" name="GetGLTerritoryCodeResult"/>
+  </wsdl:message>
+    <wsdl:portType name="ELGP040">
+    <wsdl:operation name="GetGLTerritoryCode">
+      <wsdl:input message="tns:GetGLTerritoryCodeRequestMsg" name="GetGLTerritoryCodeRequest"/>
+      <wsdl:output message="tns:GetGLTerritoryCodeResponseMsg" name="GetGLTerritoryCodeResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

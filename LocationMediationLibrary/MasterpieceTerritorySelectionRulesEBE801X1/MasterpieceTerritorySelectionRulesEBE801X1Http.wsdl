@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="MasterpieceTerritorySelectionRulesEBE801X1Http" targetNamespace="http://cpi/business/masterpiece_territory_selection_rules_ebe801x1_http" xmlns:Port_0="http://cpi/business/masterpiece_territory_selection_rules_ebe801x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://cpi/business/masterpiece_territory_selection_rules_ebe801x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="MasterpieceTerritorySelectionRulesEBE801X1.wsdl" namespace="http://cpi/business/masterpiece_territory_selection_rules_ebe801x1"/>
+  <wsdl:binding name="MasterpieceTerritorySelectionRulesEBE801X1HttpBinding" type="Port_0:MasterpieceTerritorySelectionRulesEBE801X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ApplyMasterpieceTerritorySelectionRules">
+      <soap:operation soapAction="ApplyMasterpieceTerritorySelectionRules"/>
+      <wsdl:input name="ApplyMasterpieceTerritorySelectionRulesRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ApplyMasterpieceTerritorySelectionRulesResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MasterpieceTerritorySelectionRulesEBE801X1HttpService">
+    <wsdl:port binding="this:MasterpieceTerritorySelectionRulesEBE801X1HttpBinding" name="MasterpieceTerritorySelectionRulesEBE801X1HTTP_MasterpieceTerritorySelectionRulesEBE801X1HttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

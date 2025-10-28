@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="CurrencyExchangeRateRetrievalCRP12X1" targetNamespace="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons3="http://ei/corporate/get_currency_exchange_rate_reply_crp12x1" xmlns:tns="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1" xmlns:bons0="http://ei/corporate/get_currency_exchange_rate_request_crp12x1">
+            <xsd:import namespace="http://ei/corporate/get_currency_exchange_rate_request_crp12x1" schemaLocation="GetCurrencyExchangeRateRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_currency_exchange_rate_reply_crp12x1" schemaLocation="GetCurrencyExchangeRateReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetMostRecentCurrencyExchangeRate">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="SystemId" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element identifies internal/external sources of information.&#13;
+This is also known as the System Source Code. &#13;
+The Corporate table E1T00871 contains the valid values for this element in the "SYS_SRC_C"  column.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="FromISOCurrencyCode" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the code used by the International Standards Organization (ISO) to identify a currency.  This element specifically represents the 'from' code which will be used by the service  to provide a currency exchange rate based on the from/to ISO currency codes.&#13;
+&#13;
+The E1T01031  Corporate Table contains valid values for this element in the "ISO_CURNCY_C " column. </xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="ToISOCurrencyCode" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the code used by the International Standards Organization (ISO) to identify a currency.  This element specifically represents the 'to' code which will be used by the service  to provide a currency exchange rate based on the from/to ISO currency codes.&#13;
+&#13;
+The E1T01031  Corporate Table contains valid values for this element in the "ISO_CURNCY_C " column. </xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetMostRecentCurrencyExchangeRateResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CurrencyExchangeRate" nillable="true" type="xsd:decimal">
+              <xsd:annotation>
+                <xsd:documentation>This element is used in a calculation to convert a money amount from one currency to another currency. </xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+                        <xsd:element name="ExchangeRateDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                
+              
+              
+              <xsd:documentation>This element identifies the effective date of the currency exchange rate. &#13;
+</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+            <xsd:element name="GetCurrencyExchangeRate">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCurrencyExchangeRateRequest" nillable="true" type="bons0:GetCurrencyExchangeRateRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetCurrencyExchangeRateResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCurrencyExchangeRateReply" nillable="true" type="bons3:GetCurrencyExchangeRateReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetMostRecentCurrencyExchangeRateRequestMsg">
+    <wsdl:part element="tns:GetMostRecentCurrencyExchangeRate" name="GetMostRecentCurrencyExchangeRateParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetMostRecentCurrencyExchangeRateResponseMsg">
+    <wsdl:part element="tns:GetMostRecentCurrencyExchangeRateResponse" name="GetMostRecentCurrencyExchangeRateResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetMostRecentCurrencyExchangeRate_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetCurrencyExchangeRateRequestMsg">
+    <wsdl:part element="tns:GetCurrencyExchangeRate" name="GetCurrencyExchangeRateParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCurrencyExchangeRateResponseMsg">
+    <wsdl:part element="tns:GetCurrencyExchangeRateResponse" name="GetCurrencyExchangeRateResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCurrencyExchangeRate_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="CurrencyExchangeRateRetrievalCRP12X1">
+    <wsdl:operation name="GetMostRecentCurrencyExchangeRate">
+            <wsdl:input message="tns:GetMostRecentCurrencyExchangeRateRequestMsg" name="GetMostRecentCurrencyExchangeRateRequest"/>
+            <wsdl:output message="tns:GetMostRecentCurrencyExchangeRateResponseMsg" name="GetMostRecentCurrencyExchangeRateResponse"/>
+            <wsdl:fault message="tns:GetMostRecentCurrencyExchangeRate_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetCurrencyExchangeRate">
+      <wsdl:input message="tns:GetCurrencyExchangeRateRequestMsg" name="GetCurrencyExchangeRateRequest"/>
+      <wsdl:output message="tns:GetCurrencyExchangeRateResponseMsg" name="GetCurrencyExchangeRateResponse"/>
+      <wsdl:fault message="tns:GetCurrencyExchangeRate_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

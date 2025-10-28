@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/producer/get_producer_request_prd2x2" xmlns:bons3="http://ei/producer/get_producer_reply_prd2x2" xmlns:tns="http://ei/producer/producer_retrieval_prd2x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProducerRetrievalPRD2X2" targetNamespace="http://ei/producer/producer_retrieval_prd2x2">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_retrieval_prd2x2" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/producer/get_producer_request_prd2x2" xmlns:bons3="http://ei/producer/get_producer_reply_prd2x2" xmlns:tns="http://ei/producer/producer_retrieval_prd2x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/producer/get_producer_reply_prd2x2" schemaLocation="GetProducerReply.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_producer_request_prd2x2" schemaLocation="GetProducerRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetProducer2X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerRequest" nillable="true" type="bons2:GetProducerRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducer2X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerReply" nillable="true" type="bons3:GetProducerReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducer2X2RequestMsg">
+    <wsdl:part element="tns:GetProducer2X2" name="GetProducer2X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducer2X2ResponseMsg">
+    <wsdl:part element="tns:GetProducer2X2Response" name="GetProducer2X2Result"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducer2X2_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerRetrievalPRD2X2">
+    <wsdl:operation name="GetProducer2X2">
+      <wsdl:input message="tns:GetProducer2X2RequestMsg" name="GetProducer2X2Request"/>
+      <wsdl:output message="tns:GetProducer2X2ResponseMsg" name="GetProducer2X2Response"/>
+      <wsdl:fault message="tns:GetProducer2X2_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

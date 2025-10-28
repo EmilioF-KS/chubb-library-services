@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://service016.eliasEUZ.chubb.com" xmlns:impl="http://service016.eliasEUZ.chubb.com" xmlns:intf="http://service016.eliasEUZ.chubb.com" xmlns:tns2="http://services.eliasEUZ.chubb.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsi="http://ws-i.org/profiles/basic/1.1/xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+ <wsdl:types>
+  <schema attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="http://service016.eliasEUZ.chubb.com" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns2="http://services.eliasEUZ.chubb.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <import namespace="http://services.eliasEUZ.chubb.com"/>
+   <complexType name="Elgps016Request">
+    <sequence>
+     <element name="loc_lat" nillable="true" type="xsd:string"/>
+     <element name="loc_lon" nillable="true" type="xsd:string"/>
+     <element name="exh" nillable="true" type="tns2:EliasEUZExceptionHandler"/>
+    </sequence>
+   </complexType>
+   <element name="getHomeReferralZoneResponse">
+    <complexType>
+     <sequence>
+      <element name="getHomeReferralZoneReturn" nillable="true" type="impl:Elgps016Reply"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getHomeReferralZone">
+    <complexType>
+     <sequence>
+      <element name="req" nillable="true" type="impl:Elgps016Request"/>
+     </sequence>
+    </complexType>
+   </element>
+   <complexType name="Elgps016Reply">
+    <sequence>
+     <element name="error_flag" nillable="true" type="xsd:string"/>
+     <element name="msg" nillable="true" type="xsd:string"/>
+     <element name="referralInd" nillable="true" type="xsd:string"/>
+     <element name="zoneName" nillable="true" type="xsd:string"/>
+     <element name="zoneType" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+  </schema>
+  <schema attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="http://services.eliasEUZ.chubb.com" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <complexType name="EliasEUZExceptionHandler">
+    <sequence>
+     <element name="errorFlag" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+  </schema>
+ </wsdl:types>
+
+   <wsdl:message name="getHomeReferralZoneResponse">
+     <wsdl:part element="impl:getHomeReferralZoneResponse" name="parameters">
+    </wsdl:part>
+
+  </wsdl:message>
+
+   <wsdl:message name="getHomeReferralZoneRequest">
+     <wsdl:part element="impl:getHomeReferralZone" name="parameters">
+    </wsdl:part>
+
+  </wsdl:message>
+
+   <wsdl:portType name="Elgps016Web">
+     <wsdl:operation name="getHomeReferralZone">
+       <wsdl:input message="impl:getHomeReferralZoneRequest" name="getHomeReferralZoneRequest">
+    </wsdl:input>
+
+       <wsdl:output message="impl:getHomeReferralZoneResponse" name="getHomeReferralZoneResponse">
+    </wsdl:output>
+
+    </wsdl:operation>
+
+  </wsdl:portType>
+
+   <wsdl:binding name="Elgps016WebSoapBinding" type="impl:Elgps016Web">
+ <wsaw:UsingAddressing wsdl:required="false" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl"/>
+
+     <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+     <wsdl:operation name="getHomeReferralZone">
+       <wsdlsoap:operation soapAction="getHomeReferralZone"/>
+
+       <wsdl:input name="getHomeReferralZoneRequest">
+         <wsdlsoap:body use="literal"/>
+
+      </wsdl:input>
+
+       <wsdl:output name="getHomeReferralZoneResponse">
+         <wsdlsoap:body use="literal"/>
+
+      </wsdl:output>
+
+    </wsdl:operation>
+
+  </wsdl:binding>
+
+   <wsdl:service name="Elgps016WebService">
+     <wsdl:port binding="impl:Elgps016WebSoapBinding" name="Elgps016Web">
+       <wsdlsoap:address location="http://localhost:9080/EliasEUZ/services/Elgps016Web"/>
+
+    </wsdl:port>
+
+  </wsdl:service>
+
+</wsdl:definitions>

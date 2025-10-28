@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="ChubbCustomMarketCategoryRetrievalCRP32X1" targetNamespace="http://ei/crp/chubb_custom_market_category_retrieval_crp32x1" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/crp/chubb_custom_market_category_retrieval_crp32x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/crp/chubb_custom_market_category_retrieval_crp32x1">
+            <xsd:include schemaLocation="GetCCMCategoryRequest.xsd"/>
+            <xsd:include schemaLocation="GetCCMCategoryReply.xsd"/>
+            <xsd:include schemaLocation="GetCCMCategoryListRequest.xsd"/>
+            <xsd:include schemaLocation="GetCCMCategoryListReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:element name="GetCCMCategory">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCCMCategoryRequest" nillable="true" type="tns:GetCCMCategoryRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCCMCategoryResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCCMCategoryReply" nillable="true" type="tns:GetCCMCategoryReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+      <xsd:element name="GetCCMCategoryList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCCMCategoryListRequest" nillable="true" type="tns:GetCCMCategoryListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCCMCategoryListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCCMCategoryListReply" nillable="true" type="tns:GetCCMCategoryListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetCCMCategoryRequestMsg">
+    <wsdl:part element="tns:GetCCMCategory" name="GetCCMCategoryParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCCMCategoryResponseMsg">
+    <wsdl:part element="tns:GetCCMCategoryResponse" name="GetCCMCategoryResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCCMCategory_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetCCMCategoryListRequestMsg">
+    <wsdl:part element="tns:GetCCMCategoryList" name="GetCCMCategoryListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCCMCategoryListResponseMsg">
+    <wsdl:part element="tns:GetCCMCategoryListResponse" name="GetCCMCategoryListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCCMCategoryList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ChubbCustomMarketCategoryRetrievalCRP32X1">
+    <wsdl:operation name="GetCCMCategory">
+      <wsdl:input message="tns:GetCCMCategoryRequestMsg" name="GetCCMCategoryRequest"/>
+      <wsdl:output message="tns:GetCCMCategoryResponseMsg" name="GetCCMCategoryResponse"/>
+      <wsdl:fault message="tns:GetCCMCategory_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetCCMCategoryList">
+      <wsdl:input message="tns:GetCCMCategoryListRequestMsg" name="GetCCMCategoryListRequest"/>
+      <wsdl:output message="tns:GetCCMCategoryListResponseMsg" name="GetCCMCategoryListResponse"/>
+            <wsdl:fault message="tns:GetCCMCategoryList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://com.ibm.websphere.jms.data.bindings/schema" xmlns:tns="http://JMSBindingLibrary/JMSWrappedBindingInterface" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="JMSWrappedBindingInterface" targetNamespace="http://JMSBindingLibrary/JMSWrappedBindingInterface">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://JMSBindingLibrary/JMSWrappedBindingInterface" xmlns:bons1="http://com.ibm.websphere.jms.data.bindings/schema" xmlns:tns="http://JMSBindingLibrary/JMSWrappedBindingInterface" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://com.ibm.websphere.jms.data.bindings/schema" schemaLocation="StandardImportFilesGen/JMSBodySchema.xsd"/>
+      <xsd:element name="handleText">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="body" nillable="true" type="bons1:JMSTextBody"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="handleTextResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="body" nillable="true" type="bons1:JMSTextBody"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="JMSTextBody_element" nillable="true" type="bons1:JMSTextBody"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="handleTextRequestMsg">
+    <wsdl:part element="tns:handleText" name="handleTextParameters"/>
+  </wsdl:message>
+    <wsdl:message name="handleTextResponseMsg">
+    <wsdl:part element="tns:handleTextResponse" name="handleTextResult"/>
+  </wsdl:message>
+    <wsdl:message name="handleText_faultTextMsg">
+    <wsdl:part element="tns:JMSTextBody_element" name="faultText"/>
+  </wsdl:message>
+    <wsdl:portType name="SimpleJMSBindingInterface">
+    <wsdl:operation name="handleText">
+      <wsdl:input message="tns:handleTextRequestMsg" name="handleTextRequest"/>
+      <wsdl:output message="tns:handleTextResponseMsg" name="handleTextResponse"/>
+      <wsdl:fault message="tns:handleText_faultTextMsg" name="faultText"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

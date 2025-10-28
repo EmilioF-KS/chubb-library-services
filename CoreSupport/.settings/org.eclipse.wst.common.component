@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="CoreSupport">
+        <wb-resource deploy-path="/" source-path="/JavaSource"/>
+        <wb-resource deploy-path="/" source-path="/.apt_generated"/>
+        <dependent-module archiveName="iccwebdav.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/iccwebdav.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="Jndi.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/Jndi.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="ChubbUtilityClasses.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/ChubbUtilityClasses.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="CommonComponentsResettable.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/CommonComponentsResettable.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="MqBroker.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/MqBroker.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="recjava.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/recjava.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="eablib.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/eablib.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="cuwdocfilingclient.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/cuwdocfilingclient.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="cuwtrackingclient.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/cuwtrackingclient.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="ErrorFaultTranslationWpsCuw.jar" deploy-path="/" handle="module:/classpath/lib/JavaSource/ErrorFaultTranslationWpsCuw.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+    </wb-module>
+</project-modules>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="PolicyTypeInformationRetrievalCRP22X1" targetNamespace="http://ei/corporate/policy_type_information_retrieval_crp22x1" xmlns:bons1="http://ei/corporate/get_policy_type_information_list_crp22x1" xmlns:bons2="http://ei/corporate/get_policy_type_information_request_crp22x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/core/policy_type_information" xmlns:tns="http://ei/corporate/policy_type_information_retrieval_crp22x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/policy_type_information_retrieval_crp22x1">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/core/policy_type_information" schemaLocation="../Schemas/PolicyTypeInformation.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_policy_type_information_list_crp22x1" schemaLocation="GetPolicyTypeInformationListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_policy_type_information_request_crp22x1" schemaLocation="GetPolicyTypeInformationRequest.xsd"/>
+      <xsd:element name="GetPolicyTypeInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetPolicyTypeInformationRequest" nillable="true" type="bons2:GetPolicyTypeInformationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetPolicyTypeInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PolicyTypeInformation" nillable="true" type="bons4:PolicyTypeInformation"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetPolicyTypeInformationList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetPolicyTypeInformationListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetPolicyTypeInformationListReply" nillable="true" type="bons1:GetPolicyTypeInformationListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetPolicyTypeInformationRequestMsg">
+    <wsdl:part element="tns:GetPolicyTypeInformation" name="GetPolicyTypeInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyTypeInformationResponseMsg">
+    <wsdl:part element="tns:GetPolicyTypeInformationResponse" name="GetPolicyTypeInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyTypeInformationListRequestMsg">
+    <wsdl:part element="tns:GetPolicyTypeInformationList" name="GetPolicyTypeInformationListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyTypeInformationListResponseMsg">
+    <wsdl:part element="tns:GetPolicyTypeInformationListResponse" name="GetPolicyTypeInformationListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyTypeInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyTypeInformationList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="PolicyTypeInformationRetrievalCRP22X1">
+    <wsdl:operation name="GetPolicyTypeInformation">
+      <wsdl:input message="tns:GetPolicyTypeInformationRequestMsg" name="GetPolicyTypeInformationRequest"/>
+      <wsdl:output message="tns:GetPolicyTypeInformationResponseMsg" name="GetPolicyTypeInformationResponse"/>
+            <wsdl:fault message="tns:GetPolicyTypeInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+    <wsdl:operation name="GetPolicyTypeInformationList">
+      <wsdl:input message="tns:GetPolicyTypeInformationListRequestMsg" name="GetPolicyTypeInformationListRequest"/>
+      <wsdl:output message="tns:GetPolicyTypeInformationListResponseMsg" name="GetPolicyTypeInformationListResponse"/>
+            <wsdl:fault message="tns:GetPolicyTypeInformationList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

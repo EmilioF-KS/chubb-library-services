@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="ProducerValidationPRD1X7B" targetNamespace="http://ei/producer/producer_validation_prd1x7b" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/producer/validate_producer_by_transaction_request_prd1x7b" xmlns:bons3="http://ei/producer/validate_producer_by_transaction_reply_prd1x7b" xmlns:tns="http://ei/producer/producer_validation_prd1x7b" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_validation_prd1x7b">
+      <xsd:import namespace="http://ei/producer/validate_producer_by_transaction_reply_prd1x7b" schemaLocation="ValidateProducerByTransactionReply.xsd"/>
+      <xsd:import namespace="http://ei/producer/validate_producer_by_transaction_request_prd1x7b" schemaLocation="ValidateProducerByTransactionRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="ValidateProducerByTransaction1X7B">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerByTransactionRequest" nillable="true" type="bons2:ValidateProducerByTransactionRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ValidateProducerByTransaction1X7BResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerByTransactionReply" nillable="true" type="bons3:ValidateProducerByTransactionReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="ValidateProducerByTransaction1X7BRequestMsg">
+    <wsdl:part element="tns:ValidateProducerByTransaction1X7B" name="ValidateProducerByTransaction1X7BParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerByTransaction1X7BResponseMsg">
+    <wsdl:part element="tns:ValidateProducerByTransaction1X7BResponse" name="ValidateProducerByTransaction1X7BResult"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerByTransaction1X7B_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerValidationPRD1X7B">
+    <wsdl:operation name="ValidateProducerByTransaction1X7B">
+      <wsdl:input message="tns:ValidateProducerByTransaction1X7BRequestMsg" name="ValidateProducerByTransaction1X7BRequest"/>
+      <wsdl:output message="tns:ValidateProducerByTransaction1X7BResponseMsg" name="ValidateProducerByTransaction1X7BResponse"/>
+      <wsdl:fault message="tns:ValidateProducerByTransaction1X7B_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

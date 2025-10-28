@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetLocationReply="http://ei/location/get_location_reply_loc3x4b" xmlns:GetLocationReply_1="http://ei/location/get_location_reply_loc3x3" xmlns:LOC3X3ReplyToLOC3X4BReplyMap="http://LocationServices/LOC3X4" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>LOC3X3ReplyToLOC3X4BReplyMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetLocationReply_1:GetLocationReply" name="GetLocationReply"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetLocationReply:GetLocationReply" name="GetLocationReply_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:submap submapName="LOC3X3ReplyToLOC3X4BReplyMap:LocationSubmap">
+      <map:input businessObjectVariableRef="GetLocationReply" property="Location" variableName="Location"/>
+      <map:output businessObjectVariableRef="GetLocationReply_1" property="Location" variableName="Location_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:submap submapName="LOC3X3ReplyToLOC3X4BReplyMap:StatusInformationSubmap">
+      <map:input businessObjectVariableRef="GetLocationReply" property="StatusInformation" variableName="StatusInformation"/>
+      <map:output businessObjectVariableRef="GetLocationReply_1" property="StatusInformation" variableName="StatusInformation_1"/>
+    </map:submap>
+  </map:propertyMap>
+</map:businessObjectMap>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/producer/producer_group_membership_information"
+	targetNamespace="http://ei/producer/producer_group_with_membership">
+	<xsd:import
+		namespace="http://ei/producer/producer_group_membership_information"
+		schemaLocation="ProducerGroupMemershipInformation.xsd">
+	</xsd:import>
+	<xsd:complexType name="ProducerGroupWithMembership">
+		<xsd:annotation>
+      
+    </xsd:annotation>
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="ProducerGroupMembershipInformation"
+				type="bons0:ProducerGroupMembershipInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerGroupId"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains a unique indentifier assigned to the Producer.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerGroupName"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains name of the Producer Group.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="ProducerGroupTagDescription" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains a tag assigned to a producer group.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="OrganizationTypeAbbreviation" type="xsd:string">
+				<xsd:annotation>
+          
+        <xsd:documentation>This element contains an abbreviation that indentifies how business is organized.
+Valid values for this element are 'BRANCH' - Branch, 'CORP' - Corporate, 'INDVDL' - Individual  'SBU' - Strategic Business Unit  and 'Zone' - Territory.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="OrganizationCode"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains the code of an organization.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

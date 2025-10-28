@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/location/get_uk_address_list_request_loc803x1" xmlns:bons2="http://ei/location/get_uk_address_list_reply_loc803x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/location/uk_address_retrieval_loc803x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="UKAddressRetrievalLOC803X1" targetNamespace="http://ei/location/uk_address_retrieval_loc803x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/uk_address_retrieval_loc803x1" xmlns:bons1="http://ei/location/get_uk_address_list_request_loc803x1" xmlns:bons2="http://ei/location/get_uk_address_list_reply_loc803x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/location/uk_address_retrieval_loc803x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/location/get_uk_address_list_reply_loc803x1" schemaLocation="GetUKAddressListReply.xsd"/>
+      <xsd:import namespace="http://ei/location/get_uk_address_list_request_loc803x1" schemaLocation="GetUKAddressListRequest.xsd"/>
+      <xsd:element name="GetUKAddressList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUKAddressListRequest" nillable="true" type="bons1:GetUKAddressListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUKAddressListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUKAddressListReply" nillable="true" type="bons2:GetUKAddressListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault_element" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUKAddressListRequestMsg">
+    <wsdl:part element="tns:GetUKAddressList" name="GetUKAddressListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUKAddressListResponseMsg">
+    <wsdl:part element="tns:GetUKAddressListResponse" name="GetUKAddressListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUKAddressList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault_element" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="UKAddressRetrievalLOC803X1">
+    <wsdl:operation name="GetUKAddressList">
+      <wsdl:input message="tns:GetUKAddressListRequestMsg" name="GetUKAddressListRequest"/>
+      <wsdl:output message="tns:GetUKAddressListResponseMsg" name="GetUKAddressListResponse"/>
+      <wsdl:fault message="tns:GetUKAddressList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

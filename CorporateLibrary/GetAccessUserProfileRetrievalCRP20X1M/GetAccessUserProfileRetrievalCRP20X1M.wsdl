@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="GetAccessUserProfileRetrievalCRP20X1M" targetNamespace="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m" xmlns:bons0="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_user_information_request_crp20x1m" xmlns:bons3="http://ei/corporate/get_user_information_reply_crp20x1m" xmlns:bons4="http://ei/corporate/get_role_list_request_crp20x1m" xmlns:bons5="http://ei/corporate/get_role_list_reply_crp20x1m" xmlns:bons6="http://ei/corporate/get_source_list_request_crp20x1m" xmlns:bons7="http://ei/corporate/get_source_list_reply_crp20x1m" xmlns:tns="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m" xmlns:bons0="http://ei/corporate/get_access_user_profile_retrieval_crp20x1m">
+            <xsd:import namespace="http://ei/corporate/get_user_information_request_crp20x1m" schemaLocation="GetUserInformationRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_source_list_reply_crp20x1m" schemaLocation="GetSourceListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_source_list_request_crp20x1m" schemaLocation="GetSourceListRequest.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_role_list_reply_crp20x1m" schemaLocation="GetRoleListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_role_list_request_crp20x1m" schemaLocation="GetRoleListRequest.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_user_information_reply_crp20x1m" schemaLocation="GetUserInformationReply.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetUserInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUserInformationRequest" nillable="true" type="bons2:GetUserInformationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUserInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUserInformationReply" nillable="true" type="bons3:GetUserInformationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetRoleList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetRoleListRequest" nillable="true" type="bons4:GetRoleListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetRoleListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetRoleListReply" nillable="true" type="bons5:GetRoleListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetSourceList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSourceListRequest" nillable="true" type="bons6:GetSourceListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetSourceListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetSourceListReply" nillable="true" type="bons7:GetSourceListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+     <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUserInformationRequestMsg">
+    <wsdl:part element="tns:GetUserInformation" name="GetUserInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUserInformationResponseMsg">
+    <wsdl:part element="tns:GetUserInformationResponse" name="GetUserInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetRoleListRequestMsg">
+    <wsdl:part element="tns:GetRoleList" name="GetRoleListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetRoleListResponseMsg">
+    <wsdl:part element="tns:GetRoleListResponse" name="GetRoleListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetSourceListRequestMsg">
+    <wsdl:part element="tns:GetSourceList" name="GetSourceListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetSourceListResponseMsg">
+    <wsdl:part element="tns:GetSourceListResponse" name="GetSourceListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetSourceList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetRoleList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetUserInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="GetAccessUserProfileRetrievalCRP20X1M">
+    <wsdl:operation name="GetUserInformation">
+      <wsdl:input message="tns:GetUserInformationRequestMsg" name="GetUserInformationRequest"/>
+      <wsdl:output message="tns:GetUserInformationResponseMsg" name="GetUserInformationResponse"/>
+      <wsdl:fault message="tns:GetUserInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetRoleList">
+      <wsdl:input message="tns:GetRoleListRequestMsg" name="GetRoleListRequest"/>
+      <wsdl:output message="tns:GetRoleListResponseMsg" name="GetRoleListResponse"/>
+      <wsdl:fault message="tns:GetRoleList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetSourceList">
+      <wsdl:input message="tns:GetSourceListRequestMsg" name="GetSourceListRequest"/>
+      <wsdl:output message="tns:GetSourceListResponseMsg" name="GetSourceListResponse"/>
+      <wsdl:fault message="tns:GetSourceList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_product_statistical_codes_reply_crp3X1"
+	xmlns:bons0="http://ei/corporate/product_statistical_codes_crp3x1"
+	xmlns:bons1="http://ei/core/status_informationx1">
+	<xsd:import schemaLocation="../Schemas/StatusInformationX1.xsd"
+		namespace="http://ei/core/status_informationx1">
+	</xsd:import>
+	<xsd:import schemaLocation="ProductStatisticalCodesOutputs.xsd"
+		namespace="http://ei/corporate/product_statistical_codes_crp3x1">
+	</xsd:import>
+	<xsd:complexType name="GetProductStatisticalCodesReply">
+		<xsd:sequence>			<xsd:element minOccurs="0"
+				name="ProductStatisticalCodeOutputs"
+				type="bons0:ProductStatisticalCodesOutputs" maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons1:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/corporate/get_wip_cancellation_reason_reply_crp808x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+	<xsd:complexType name="GetWIPCancellationReasonReply">
+		<xsd:sequence>
+
+
+
+
+			<xsd:element minOccurs="0" name="WIPCancellationReasonCode" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This is the WIP desgination Cancelled Reason Code that describes the reason a policy is being cancelled. 
+Valid values for this element are defined in corporate table E1T00281 in column WIP_CANC_RSN_C.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="DeadRiskReasonCode" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element identifies the manner in which a submission was lost.  Valid values for this element are defined in corporate table 
+E1T00281 in column DEAD_RSK_RSN_C.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CancellationReasonMixedCaseName" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element identifies a Cancelled Reason Name in mixed case format for display. Valid values for this element are defined in corporate table 
+E1T00281 in column CANC_RSN_MXC_NA.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

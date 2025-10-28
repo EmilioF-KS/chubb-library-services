@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="GetAccessUserProfileRetrievalCRP20X1B" targetNamespace="http://ei/corporate/get_access_user_profile_retrieval_crp20x1b" xmlns:bons1="http://ei/corporate/get_user_profile_request_crp20x1b" xmlns:bons2="http://ei/corporate/get_user_profile_reply_crp20x1b" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/get_access_user_profile_retrieval_crp20x1b" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/get_access_user_profile_retrieval_crp20x1b">
+            <xsd:import namespace="http://ei/corporate/get_user_profile_reply_crp20x1b" schemaLocation="GetUserProfileReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_user_profile_request_crp20x1b" schemaLocation="GetUserProfileRequest.xsd"/>
+      <xsd:element name="GetUserProfile20X1B">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUserProfileRequest" nillable="true" type="bons1:GetUserProfileRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUserProfile20X1BResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUserProfileReply" nillable="true" type="bons2:GetUserProfileReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUserProfile20X1BFault1_SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUserProfile20X1BRequestMsg">
+    <wsdl:part element="tns:GetUserProfile20X1B" name="GetUserProfile20X1BParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUserProfile20X1BResponseMsg">
+    <wsdl:part element="tns:GetUserProfile20X1BResponse" name="GetUserProfile20X1BResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUserProfile20X1B_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:GetUserProfile20X1BFault1_SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="GetAccessUserProfileRetrievalCRP20X1B">
+    <wsdl:operation name="GetUserProfile20X1B">
+      <wsdl:input message="tns:GetUserProfile20X1BRequestMsg" name="GetUserProfile20X1BRequest"/>
+      <wsdl:output message="tns:GetUserProfile20X1BResponseMsg" name="GetUserProfile20X1BResponse"/>
+      <wsdl:fault message="tns:GetUserProfile20X1B_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

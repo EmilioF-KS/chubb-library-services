@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/core/endpoint_informationx1"
+	targetNamespace="http://ei/core/get_endpoint_list_reply_sas809x1m">
+	<xsd:import namespace="http://ei/core/endpoint_informationx1"
+		schemaLocation="../Schemas/EndpointInformationX1.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetEndpointListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="EndpointInformation" type="bons0:EndpointInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

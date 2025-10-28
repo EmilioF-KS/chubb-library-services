@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/location/standardized_address_retrieval_loc1x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/location/standardized_address_retrieval_loc1x1_http" name="StandardizedAddressRetrievalLOC1X1Http" targetNamespace="http://ei/location/standardized_address_retrieval_loc1x1_http">
+  <wsdl:import location="StandardizedAddressRetrievalLOC1X1.wsdl" namespace="http://ei/location/standardized_address_retrieval_loc1x1"/>
+  <wsdl:binding name="StandardizedAddressRetrievalLOC1X1HttpBinding" type="Port_0:StandardizedAddressRetrievalLOC1X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetStandardizedAddressList">
+      <soap:operation soapAction="GetStandardizedAddressList"/>
+      <wsdl:input name="GetStandardizedAddressListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetStandardizedAddressListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="StandardizedAddressRetrievalLOC1X1HttpService">
+    <wsdl:port binding="this:StandardizedAddressRetrievalLOC1X1HttpBinding" name="StandardizedAddressRetrievalLOC1X1Http_StandardizedAddressRetrievalLOC1X1HttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

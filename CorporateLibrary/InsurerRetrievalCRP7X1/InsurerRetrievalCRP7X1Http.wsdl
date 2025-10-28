@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/insurer_retrieval_crp7x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/insurer_retrieval_crp7x1_http" name="InsurerRetrievalCRP7X1Http" targetNamespace="http://ei/corporate/insurer_retrieval_crp7x1_http">
+  <wsdl:import location="InsurerRetrievalCRP7X1.wsdl" namespace="http://ei/corporate/insurer_retrieval_crp7x1"/>
+  <wsdl:binding name="InsurerRetrievalCRP7X1HttpBinding" type="Port_0:InsurerRetrievalCRP7X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+     <wsdl:operation name="GetInsurerList">
+      <soap:operation soapAction="GetInsurerList"/>
+      <wsdl:input name="GetInsurerListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetInsurerListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>    
+     <wsdl:operation name="GetInsurer">
+      <soap:operation soapAction="GetInsurer"/>
+      <wsdl:input name="GetInsurerRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetInsurerResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="InsurerRetrievalCRP7X1HttpService">
+    <wsdl:port binding="this:InsurerRetrievalCRP7X1HttpBinding" name="InsurerRetrievalCRP7X1HTTP_InsurerRetrievalCRP7X1HttpPort">
+      <soap:address location="http://localhost:9083/CorporateServicesWeb/sca/InsurerRetrievalCRP7X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

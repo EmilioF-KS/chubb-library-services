@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="CorporateCrossReferenceRetrievalCRP812X1Http" targetNamespace="http://ei/corporate/corporate_cross_reference_retrieval_crp812x1_http" xmlns:Port_0="http://ei/corporate/corporate_cross_reference_retrieval_crp812x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/corporate_cross_reference_retrieval_crp812x1_http">
+  <wsdl:import location="CorporateCrossReferenceRetrievalCRP812X1.wsdl" namespace="http://ei/corporate/corporate_cross_reference_retrieval_crp812x1"/>
+  <wsdl:binding name="CorporateCrossReferenceRetrievalCRP812X1HttpBinding" type="Port_0:CorporateCrossReferenceRetrievalCRP812X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetFilteredEnterpriseOwnershipCrossRefList">
+      <soap:operation soapAction="GetFilteredEnterpriseOwnershipCrossRefList"/>
+      <wsdl:input name="GetFilteredEnterpriseOwnershipCrossRefListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetFilteredEnterpriseOwnershipCrossRefListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetFilteredSurchargeCrossRefList">
+      <soap:operation soapAction="GetFilteredSurchargeCrossRefList"/>
+      <wsdl:input name="GetFilteredSurchargeCrossRefListRequest">
+        <soap:body parts="GetFilteredSurchargeCrossRefListParameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetFilteredSurchargeCrossRefListResponse">
+        <soap:body parts="GetFilteredSurchargeCrossRefListResult" use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+     <wsdl:operation name="GetEnterpriseOwnershipCrossRefList">
+      <soap:operation soapAction="GetEnterpriseOwnershipCrossRefList"/>
+      <wsdl:input name="GetEnterpriseOwnershipCrossRefListRequest">
+        <soap:body parts="GetEnterpriseOwnershipCrossRefListParameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetEnterpriseOwnershipCrossRefListResponse">
+        <soap:body parts="GetEnterpriseOwnershipCrossRefListResult" use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+     <wsdl:operation name="GetSurchargeCrossRefList">
+      <soap:operation soapAction="GetSurchargeCrossRefList"/>
+      <wsdl:input name="GetSurchargeCrossRefListRequest">
+        <soap:body parts="GetSurchargeCrossRefListParameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetSurchargeCrossRefListResponse">
+        <soap:body parts="GetSurchargeCrossRefListResult" use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CorporateCrossReferenceRetrievalCRP812X1Export1_CorporateCrossReferenceRetrievalCRP812X1HttpService">
+    <wsdl:port binding="this:CorporateCrossReferenceRetrievalCRP812X1HttpBinding" name="CorporateCrossReferenceRetrievalCRP812X1HttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

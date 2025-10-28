@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webappbnd:WebAppBinding xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:webappbnd="webappbnd.xmi" xmi:id="WebAppBinding_1169158416159" virtualHostName="default_host">
+  <webapp href="WEB-INF/web.xml#WebApp_ID"/>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735266433" jndiName="jms/CORPORATE_MEDIATION_CF">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735266433"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735266439" jndiName="jms/requestQ_LOC3X4_ELGP007">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735266439"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735266443" jndiName="jms/replyQ_LOC3X4_ELGP007">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735266443"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735266446" jndiName="LocationServices/ELGP007_MQ_LOC3X4_MQ_CALLBACK_D">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735266446"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735266845" jndiName="jms/CORPORATE_MEDIATION_CF">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735266846"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735266847" jndiName="jms/requestQ_LOC2X1_ELGPS002">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735266847"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735266849" jndiName="jms/replyQ_LOC2X1_ELGPS002">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735266849"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735266851" jndiName="LocationServices/ELGPS002_MQ_LOC2X1_MQ_CALLBACK_D">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735266852"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735267151" jndiName="jms/CORPORATE_MEDIATION_CF">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735267151"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735267153" jndiName="jms/requestQ_LOC2X2_ELGPS002">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735267153"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735267154" jndiName="jms/replyQ_LOC2X2_ELGPS002">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735267154"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735267156" jndiName="LocationServices/ELGPS002_MQ_LOC2X2_MQ_CALLBACK_D">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735267156"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735267486" jndiName="jms/CORPORATE_MEDIATION_CF">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735267486"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735267487" jndiName="jms/requestQ_LOC3X3_ELGPS040">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735267487"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735267489" jndiName="jms/replyQ_LOC3X3_ELGPS040">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735267489"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735267490" jndiName="sca/resource/mq/SCA.MQ/Callback_CF" loginConfigurationName="DefaultPrincipalMapping">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735267490"/>
+    <properties xmi:id="Property_1655735267491" name="com.ibm.mapping.authDataAlias" value="SCA_Auth_Alias"/>
+  </resRefBindings>
+  <resRefBindings xmi:id="ResourceRefBinding_1655735267491" jndiName="LocationServices/ELGPS040_MQ_LOC3X3_MQ_CALLBACK_D">
+    <bindingResourceRef href="WEB-INF/web.xml#ResourceRef_1655735267491"/>
+  </resRefBindings>
+</webappbnd:WebAppBinding>

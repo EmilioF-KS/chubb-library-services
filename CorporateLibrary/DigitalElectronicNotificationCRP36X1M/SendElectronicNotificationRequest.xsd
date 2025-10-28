@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/send_electronic_notification_request_crp36x1m"
+	xmlns:bons0="http://ei/core/notification_property">
+	<xsd:import schemaLocation="../Schemas/NotificationProperty.xsd"
+		namespace="http://ei/core/notification_property">
+	</xsd:import>
+	<xsd:complexType name="SendElectronicNotificationRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="UserId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ServiceConsumerSystemId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="SyntheticTransactionTypeCode" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AdditionalOptionsText"
+				type="xsd:string" maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UserTypeDescription"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExternalUserId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="NotificationCode"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="ContactNotificationCategoryDescription" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PersonGIN"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="NotificationProperty"
+				type="bons0:NotificationProperty" maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" maxOccurs="unbounded"
+				name="DataSourceOptionsText" type="xsd:string"><xsd:annotation><xsd:documentation>This element specifies which data source(s) the consumer wants called for this service when multiple data sources are
+available.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

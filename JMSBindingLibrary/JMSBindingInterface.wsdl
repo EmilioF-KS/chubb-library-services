@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+	xmlns:bons1="http://com.ibm.websphere.jms.data.bindings/schema"
+	xmlns:tns="http://JMSBindingLibrary/JMSBindingInterface/"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="JMSBindingInterface"
+	targetNamespace="http://JMSBindingLibrary/JMSBindingInterface/">
+
+	<wsdl:types>
+		<xsd:schema
+			targetNamespace="http://JMSBindingLibrary/JMSBindingInterface/"
+			xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+			<xsd:import
+				namespace="http://com.ibm.websphere.jms.data.bindings/schema"
+				schemaLocation="StandardImportFilesGen/JMSBodySchema.xsd" />
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="JMSTextMessage">
+		<wsdl:part name="body" type="bons1:JMSTextBody" />
+	</wsdl:message>
+
+	<wsdl:portType name="JMSBindingInterface">
+		<wsdl:operation name="handleText">
+			<wsdl:input message="tns:JMSTextMessage" />
+			<wsdl:output message="tns:JMSTextMessage" />
+			<wsdl:fault message="tns:JMSTextMessage" name="TextFault" />
+		</wsdl:operation>
+	</wsdl:portType>
+</wsdl:definitions>

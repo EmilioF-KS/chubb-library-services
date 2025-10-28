@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://CorporateLibrary/WIPPolicyTypeRetrievalCRM6X1/WIPPolicyTypeRetrievalCRM6X1" xmlns:tns="http://ei/corporate/wip_policy_type_retrieval_crp801x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WIPPolicyTypeRetrieval6X1" targetNamespace="http://ei/corporate/wip_policy_type_retrieval_crp801x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/corporate/get_wip_policy_type_reply_crp801x1" xmlns:bons2="http://ei/corporate/wip_policy_type_retrieval_crp801x1" xmlns:bons3="http://ei/corporate/get_wip_policy_type_request_crp801x1" xmlns:tns="http://CorporateLibrary/WIPPolicyTypeRetrieval6X1/WIPPolicyTypeRetrieval6X1" targetNamespace="http://ei/corporate/wip_policy_type_retrieval_crp801x1" xmlns:bons1="http://ei/core/simplefault" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_wip_policy_type_request_crp801x1" schemaLocation="GetWIPPolicyTypeRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_wip_policy_type_reply_crp801x1" schemaLocation="GetWIPPolicyTypeReply.xsd"/>
+            <xsd:element name="GetWIPPolicyType">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetWIPPolicyTypeRequest" nillable="true" type="bons3:GetWIPPolicyTypeRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetWIPPolicyTypeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetWIPPolicyTypeReply" nillable="true" type="bons0:GetWIPPolicyTypeReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetWIPPolicyTypeRequestMsg">
+    <wsdl:part element="tns:GetWIPPolicyType" name="GetWIPPolicyTypeParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetWIPPolicyTypeResponseMsg">
+    <wsdl:part element="tns:GetWIPPolicyTypeResponse" name="GetWIPPolicyTypeResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetWIPPolicyType_SimpleReplyFaultMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleReplyFault"/>
+  </wsdl:message>
+    <wsdl:portType name="WIPPolicyTypeRetrievalCRP801X1">
+    <wsdl:operation name="GetWIPPolicyType">
+      <wsdl:input message="tns:GetWIPPolicyTypeRequestMsg" name="GetWIPPolicyTypeRequest"/>
+      <wsdl:output message="tns:GetWIPPolicyTypeResponseMsg" name="GetWIPPolicyTypeResponse"/>
+            <wsdl:fault message="tns:GetWIPPolicyType_SimpleReplyFaultMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

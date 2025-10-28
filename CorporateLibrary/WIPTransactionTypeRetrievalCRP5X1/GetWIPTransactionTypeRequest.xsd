@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/wip_transaction_type_retrieval_crp5X1">
+	<xsd:complexType name="GetWIPTransactionTypeRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="BookingEntryTypeCode"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains a code identifying the type of financial booking transaction being processed.
+The E1T00271 Corporate Table contains valid values for this element in the &quot;ENT_TY_C&quot; column and the rows relevant to booking.
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

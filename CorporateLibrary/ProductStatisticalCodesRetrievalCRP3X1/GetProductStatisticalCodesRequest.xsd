@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_product_statistical_codes_request_crp3x1"
+	xmlns:bons0="http://ei/corporate/product_statistical_codes_inputs_crp3x1">
+	<xsd:import schemaLocation="ProductStatisticalCodesInputs.xsd"
+		namespace="http://ei/corporate/product_statistical_codes_inputs_crp3x1">
+	</xsd:import>
+	<xsd:complexType name="GetProductStatisticalCodesRequest">
+		<xsd:sequence>			<xsd:element minOccurs="0"
+				name="ProductStatisticalCodesInputs"
+				type="bons0:ProductStatisticalCodesInputs" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

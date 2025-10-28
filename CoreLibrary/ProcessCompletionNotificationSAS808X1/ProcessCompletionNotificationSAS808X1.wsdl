@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://ei/core/process_completion_notification_sas808x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProcessCompletionNotificationSAS808X1" targetNamespace="http://ei/core/process_completion_notification_sas808x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/process_completion_notification_sas808x1" xmlns:tns="http://ei/core/process_completion_notification_sas808x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:element name="NotifyCompletion">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="MessageStreamName" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="NotifyCompletionRequestMsg">
+    <wsdl:part element="tns:NotifyCompletion" name="NotifyCompletionParameters"/>
+  </wsdl:message>
+    <wsdl:portType name="ProcessCompletionNotificationSAS808X1">
+    <wsdl:operation name="NotifyCompletion">
+      <wsdl:input message="tns:NotifyCompletionRequestMsg" name="NotifyCompletionRequest"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

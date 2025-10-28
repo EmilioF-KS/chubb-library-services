@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/location/get_us_ppc_information_reply_loc809x1"
+	xmlns:bons0="http://ei/location/locationx5"
+	xmlns:bons2="http://ei/core/status_informationx2">
+	<xsd:import schemaLocation="../Schemas/StatusInformationX2.xsd"
+		namespace="http://ei/core/status_informationx2">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/LocationX5.xsd"
+		namespace="http://ei/location/locationx5">
+	</xsd:import>
+
+
+	<xsd:complexType name="GetUSPPCInformationReply">
+		<xsd:sequence>
+
+			<xsd:element minOccurs="0" name="Location"
+				type="bons0:Location">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons2:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

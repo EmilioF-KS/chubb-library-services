@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="PolicyContractAssociationCRP37X1Http" targetNamespace="http://ei/corporate/policy_contract_association_crp37x1_http" xmlns:Port_0="http://ei/corporate/policy_contract_association_crp37x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/policy_contract_association_crp37x1_http">
+  <wsdl:import location="PolicyContractAssociationCRP37X1.wsdl" namespace="http://ei/corporate/policy_contract_association_crp37x1"/>
+  <wsdl:binding name="PolicyContractAssociationCRP37X1HttpBinding" type="Port_0:PolicyContractAssociationCRP37X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetAssociatedPolicyNumber">
+      <soap:operation soapAction="GetAssociatedPolicyNumber"/>
+      <wsdl:input name="GetAssociatedPolicyNumberRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetAssociatedPolicyNumberResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AssociateContractNumber">
+      <soap:operation soapAction="AssociateContractNumber"/>
+      <wsdl:input name="AssociateContractNumberRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="AssociateContractNumberResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+      <wsdl:operation name="GetAssociatedPolicyNumberList">
+      <soap:operation soapAction="GetAssociatedPolicyNumberList"/>
+      <wsdl:input name="GetAssociatedPolicyNumberListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetAssociatedPolicyNumberListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PolicyContractAssociationCRP37X1HttpService">
+    <wsdl:port binding="this:PolicyContractAssociationCRP37X1HttpBinding" name="PolicyContractAssociationCRP37X1HTTP_PolicyContractAssociationCRP37X1HttpPort">
+      <soap:address location="http://EIPOLCNTRCTASSOCCRP37X1-ut/Corporate5ServicesWeb/sca/PolicyContractAssociationCRP37X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

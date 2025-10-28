@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:import xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:MQ="http://www.ibm.com/xmlns/prod/websphere/scdl/mq/6.0.0" xmlns:ns1="http://LocationMediationLibrary/EliasELGP040/elgp040_z2/ELGP040" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="ELGPS040_MQ_LOC3X3" name="ELGPS040_MQ_LOC3X3">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="async" portType="ns1:ELGP040">
+      <scdl:interfaceQualifier xsi:type="scdl:JoinTransaction" value="false"/>
+    </interface>
+  </interfaces>
+  <esbBinding xsi:type="MQ:MQImportBinding">
+    <connection target="jms/CORPORATE_MEDIATION_CF" targetAS="jms/replyQ_LOC3X3_ELGPS040_AS">
+      <mqConfiguration>
+        <clientConfig>
+          <hostname></hostname>
+          <port>1414</port>
+          <channel></channel>
+        </clientConfig>
+      </mqConfiguration>
+    </connection>
+    <request>
+      <destination target="jms/requestQ_LOC3X3_ELGPS040">
+        <queue></queue>
+      </destination>
+      <msgId>New</msgId>
+      <replyTo>Override</replyTo>
+      <msgType>Override</msgType>
+      <bodyDataBinding>elias.location.elgp040request.cobol.mq.ELGPS040REQUESTDataBinding</bodyDataBinding>
+    </request>
+    <response>
+      <destination target="jms/replyQ_LOC3X3_ELGPS040">
+        <queue></queue>
+      </destination>
+      <bodyDataBinding>ei.location.elgp040reply.cobol.mq.ELGPS040REPLYDataBinding</bodyDataBinding>
+    </response>
+    <methodBinding inputDataBindingType="elias.location.elgp040request.cobol.mq.ELGPS040REQUESTDataBinding" method="GetGLTerritoryCode" outputDataBindingType="ei.location.elgp040reply.cobol.mq.ELGPS040REPLYDataBinding"/>
+    <responseCorrelationScheme>CorrelIdCopiedFromCorrelId</responseCorrelationScheme>
+  </esbBinding>
+</scdl:import>

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:LOC2X3MToOSUSLOC2X2Request="http://LocationServices/LOC2X3" xmlns:StandardizeAddressListInputs="http://ei/location/standardize_address_list_inputs_loc2x3b" xmlns:StandardizeOSUSAddressRequest="http://ei/location/standardize_osus_address_request_loc2x2" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC2X3">
+  <map:name>LOC2X3MToOSUSLOC2X2Request</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="StandardizeAddressListInputs:StandardizeAddressListInputs" name="StandardizeAddressListInputs"/>
+  <map:outputBusinessObjectVariable businessObjectRef="StandardizeOSUSAddressRequest:StandardizeOSUSAddressRequest" name="StandardizeOSUSAddressRequest"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/AddressLine1"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/AddressLine1"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/AddressLine2"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/AddressLine2"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/AddressLine3"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/AddressLine3"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/CityName"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/CityName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/CountyName"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/CountyName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/StateOrProvinceCode"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/StateOrProvinceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/StateOrProvinceName"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/StateOrProvinceName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="8">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/StateOrProvinceAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/StateOrProvinceAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="9">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/PostalStateAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/PostalStateAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="10">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/PostalCode"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/PostalCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="11">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/CountryCode"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/CountryCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="12">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/CountryName"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/CountryName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="13">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/CountryAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/CountryAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="14">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/ISOCountryCode"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/ISOCountryCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="15">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/LocationPlaceCode"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/LocationPlaceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="16">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/POBoxIndicator"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/POBoxIndicator"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="17">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/BuildingName"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/BuildingName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="18">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/StreetNumber"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/StreetNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="19">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/PreDirectionalAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/PreDirectionalAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="20">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/StreetName"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/StreetName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="21">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/StreetSuffixAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/StreetSuffixAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="22">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/PostDirectionalAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/PostDirectionalAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="23">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/AddressUnitNumber"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/AddressUnitNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="24">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/AddressUnitTypeAbbreviation"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/AddressUnitTypeAbbreviation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="25">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/DeliveryPointNumber"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/DeliveryPointNumber"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="26">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/Latitude"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/Latitude"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="27">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/Longitude"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/Longitude"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="28">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/FIPSCountyCode"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/FIPSCountyCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="29">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/FIPSStateCode"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/FIPSStateCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="30">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/EnclosingPostalCode"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/EnclosingPostalCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="31">
+    <map:move>
+      <map:input businessObjectVariableRef="StandardizeAddressListInputs" property="StandardizedAddress/GeoCodingStatusCode"/>
+      <map:output businessObjectVariableRef="StandardizeOSUSAddressRequest" property="StandardizedAddress/GeoCodingStatusCode"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

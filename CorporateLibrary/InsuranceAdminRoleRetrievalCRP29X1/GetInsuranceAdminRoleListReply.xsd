@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/get_insurance_admin_role_list_reply_crp29x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons1="http://ei/core/extended_insurance_admin_role">
+	<xsd:import
+		schemaLocation="../Schemas/ExtendedInsuranceAdminRole.xsd"
+		namespace="http://ei/core/extended_insurance_admin_role">
+	</xsd:import>
+	<xsd:complexType name="GetInsuranceAdminRoleListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ExtendedInsuranceAdminRole"
+				type="bons1:ExtendedInsuranceAdminRole" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="BusinessObjectCachingSAS812X2Http" targetNamespace="http://ei/core/business_object_caching_sas812x2_http" xmlns:Port_0="http://ei/core/business_object_caching_sas812x2" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/core/business_object_caching_sas812x2_http">
+  <wsdl:import location="BusinessObjectCachingSAS812X2.wsdl" namespace="http://ei/core/business_object_caching_sas812x2"/>
+  <wsdl:binding name="BusinessObjectCachingSAS812X2HttpBinding" type="Port_0:BusinessObjectCachingSAS812X2">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetBusinessObjectFromCache">
+      <soap:operation soapAction="GetBusinessObjectFromCache"/>
+      <wsdl:input name="GetBusinessObjectFromCacheRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetBusinessObjectFromCacheResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="PutBusinessObjectIntoCache">
+      <soap:operation soapAction="PutBusinessObjectIntoCache"/>
+      <wsdl:input name="PutBusinessObjectIntoCacheRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="BusinessObjectCachingSAS812X2HttpService">
+    <wsdl:port binding="this:BusinessObjectCachingSAS812X2HttpBinding" name="BusinessObjectCachingSAS812X2HTTP_BusinessObjectCachingSAS812X2HttpPort">
+      <soap:address location="http://localhost:9080/BindingMeditationWeb/sca/BusinessObjectCachingSAS812X2Export1"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="MarketingProgramRetrievalCRP26X1Http" targetNamespace="http://ei/corporate/marketing_program_retrieval_crp26x1_http" xmlns:Port_0="http://ei/corporate/marketing_program_retrieval_crp26x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/marketing_program_retrieval_crp26x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="MarketingProgramRetrievalCRP26X1.wsdl" namespace="http://ei/corporate/marketing_program_retrieval_crp26x1"/>
+  <wsdl:binding name="MarketingProgramRetrievalCRP26X1HttpBinding" type="Port_0:MarketingProgramRetrievalCRP26X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetMarketingProgram">
+      <soap:operation soapAction="GetMarketingProgram"/>
+      <wsdl:input name="GetMarketingProgramRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetMarketingProgramResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetMarketingProgramList">
+      <soap:operation soapAction="GetMarketingProgramList"/>
+      <wsdl:input name="GetMarketingProgramListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetMarketingProgramListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MarketingProgramRetrievalCRP26X1HttpService">
+    <wsdl:port binding="this:MarketingProgramRetrievalCRP26X1HttpBinding" name="MarketingProgramRetrievalCRP26X1HTTP_MarketingProgramRetrievalCRP26X1HttpPort">
+      <soap:address location="http://EIMRKTGPGMRETVLCRP26X1-ut/Corporate5ServicesWeb/sca/MarketingProgramRetrievalCRP26X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

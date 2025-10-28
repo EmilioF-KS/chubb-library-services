@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="USMMIRetrievalLOC804X1Http" targetNamespace="http://ei/location/us_mmi_retrieval_loc804x1_http" xmlns:Port_0="http://ei/location/us_mmi_retrieval_loc804x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/location/us_mmi_retrieval_loc804x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="USMMIRetrievalLOC804X1.wsdl" namespace="http://ei/location/us_mmi_retrieval_loc804x1"/>
+  <wsdl:binding name="USMMIRetrievalLOC804X1HttpBinding" type="Port_0:USMMIRetrievalLOC804X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetUSMMI">
+      <soap:operation soapAction="GetUSMMI"/>
+      <wsdl:input name="GetUSMMIRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetUSMMIResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="USMMIRetrievalLOC804X1HttpService">
+    <wsdl:port binding="this:USMMIRetrievalLOC804X1HttpBinding" name="USMMIRetrievalLOC804X1HTTP_USMMIRetrievalLOC804X1HttpPort">
+      <soap:address location="http://localhost:9080/LocationServicesWeb/sca/USMMIRetrievalLOC804X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

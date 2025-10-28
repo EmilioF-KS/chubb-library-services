@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="CurrencyExchangeRateRetrievalCRP12X1M" targetNamespace="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1m" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_currency_exchange_rate_request_crp12x1m" xmlns:bons3="http://ei/corporate/get_currency_exchange_rate_reply_crp12x1m" xmlns:tns="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1m" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/currency_exchange_rate_retrieval_crp12x1m">
+      <xsd:import namespace="http://ei/corporate/get_currency_exchange_rate_reply_crp12x1m" schemaLocation="GetCurrencyExchangeRateReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_currency_exchange_rate_request_crp12x1m" schemaLocation="GetCurrencyExchangeRateRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetMostRecentCurrencyExchangeRate12X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="SystemId" nillable="true" type="xsd:string"/>
+            <xsd:element name="FromISOCurrencyCode" nillable="true" type="xsd:string"/>
+            <xsd:element name="ToISOCurrencyCode" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetMostRecentCurrencyExchangeRate12X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CurrencyExchangeRate" nillable="true" type="xsd:decimal"/>
+            <xsd:element name="ExchangeRateDate" nillable="true" type="xsd:date"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCurrencyExchangeRate12X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCurrencyExchangeRateRequest" nillable="true" type="bons2:GetCurrencyExchangeRateRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCurrencyExchangeRate12X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+                        <xsd:element name="GetCurrencyExchangeRateReply" nillable="true" type="bons3:GetCurrencyExchangeRateReply"/>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetMostRecentCurrencyExchangeRate12X1MRequestMsg">
+    <wsdl:part element="tns:GetMostRecentCurrencyExchangeRate12X1M" name="GetMostRecentCurrencyExchangeRate12X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetMostRecentCurrencyExchangeRate12X1MResponseMsg">
+    <wsdl:part element="tns:GetMostRecentCurrencyExchangeRate12X1MResponse" name="GetMostRecentCurrencyExchangeRate12X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCurrencyExchangeRate12X1MRequestMsg">
+    <wsdl:part element="tns:GetCurrencyExchangeRate12X1M" name="GetCurrencyExchangeRate12X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCurrencyExchangeRate12X1MResponseMsg">
+    <wsdl:part element="tns:GetCurrencyExchangeRate12X1MResponse" name="GetCurrencyExchangeRate12X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCurrencyExchangeRate12X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetMostRecentCurrencyExchangeRate12X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="CurrencyExchangeRateRetrievalCRP12X1M">
+    <wsdl:operation name="GetMostRecentCurrencyExchangeRate12X1M">
+      <wsdl:input message="tns:GetMostRecentCurrencyExchangeRate12X1MRequestMsg" name="GetMostRecentCurrencyExchangeRate12X1MRequest"/>
+      <wsdl:output message="tns:GetMostRecentCurrencyExchangeRate12X1MResponseMsg" name="GetMostRecentCurrencyExchangeRate12X1MResponse"/>
+            <wsdl:fault message="tns:GetMostRecentCurrencyExchangeRate12X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+    <wsdl:operation name="GetCurrencyExchangeRate12X1M">
+      <wsdl:input message="tns:GetCurrencyExchangeRate12X1MRequestMsg" name="GetCurrencyExchangeRate12X1MRequest"/>
+            <wsdl:output message="tns:GetCurrencyExchangeRate12X1MResponseMsg" name="GetCurrencyExchangeRate12X1MResponse"/>
+            <wsdl:fault message="tns:GetCurrencyExchangeRate12X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

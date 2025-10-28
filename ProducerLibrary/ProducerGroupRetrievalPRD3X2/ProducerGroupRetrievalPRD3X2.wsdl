@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/producer/get_producer_identifier_with_group_list_request_prd3x2" xmlns:bons5="http://ei/producer/get_producer_group_with_membership_list_request_prd3x2" xmlns:bons7="http://ei/producer/get_producer_group_with_membership_list_reply_prd3x2" xmlns:bons8="http://ei/producer/get_producer_identifier_with_group_list_reply_prd3x2" xmlns:tns="http://ei/producer/producer_group_retrieval_prd3x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProducerGroupRetrievalPRD3X2" targetNamespace="http://ei/producer/producer_group_retrieval_prd3x2">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_group_retrieval_prd3x2" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/producer/get_producer_identifier_with_group_list_request_prd3x2" xmlns:bons5="http://ei/producer/get_producer_group_with_membership_list_request_prd3x2" xmlns:bons7="http://ei/producer/get_producer_group_with_membership_list_reply_prd3x2" xmlns:bons8="http://ei/producer/get_producer_identifier_with_group_list_reply_prd3x2" xmlns:tns="http://ei/producer/producer_group_retrieval_prd3x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/producer/get_producer_identifier_with_group_list_reply_prd3x2" schemaLocation="GetProducerIdentifierWithGroupListReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_producer_group_with_membership_list_reply_prd3x2" schemaLocation="GetProducerGroupWithMembershipListReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_producer_group_with_membership_list_request_prd3x2" schemaLocation="GetProducerGroupWithMembershipListRequest.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_producer_identifier_with_group_list_request_prd3x2" schemaLocation="GetProducerIdentifierWithGroupListRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetProducerGroupWithMembershipList3X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerGroupWithMembershipListRequest" nillable="true" type="bons5:GetProducerGroupWithMembershipListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerGroupWithMembershipList3X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerGroupWithMembershipListReply" nillable="true" type="bons7:GetProducerGroupWithMembershipListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+            <xsd:element name="GetProducerIdentifierWithGroupList3X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerIdentifierWithGroupListRequest" nillable="true" type="bons4:GetProducerIdentifierWithGroupListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetProducerIdentifierWithGroupList3X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerIdentifierWithGroupListReply" nillable="true" type="bons8:GetProducerIdentifierWithGroupListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerGroupWithMembershipList3X2RequestMsg">
+    <wsdl:part element="tns:GetProducerGroupWithMembershipList3X2" name="GetProducerGroupWithMembershipList3X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerGroupWithMembershipList3X2ResponseMsg">
+    <wsdl:part element="tns:GetProducerGroupWithMembershipList3X2Response" name="GetProducerGroupWithMembershipList3X2Result"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerIdentifierWithGroupList3X2RequestMsg">
+    <wsdl:part element="tns:GetProducerIdentifierWithGroupList3X2" name="GetProducerIdentifierWithGroupList3X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerIdentifierWithGroupList3X2ResponseMsg">
+    <wsdl:part element="tns:GetProducerIdentifierWithGroupList3X2Response" name="GetProducerIdentifierWithGroupList3X2Result"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerGroupRetrievalPRD3X2">
+    <wsdl:operation name="GetProducerGroupWithMembershipList3X2">
+      <wsdl:input message="tns:GetProducerGroupWithMembershipList3X2RequestMsg" name="GetProducerGroupWithMembershipList3X2Request"/>
+      <wsdl:output message="tns:GetProducerGroupWithMembershipList3X2ResponseMsg" name="GetProducerGroupWithMembershipList3X2Response"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetProducerIdentifierWithGroupList3X2">
+      <wsdl:input message="tns:GetProducerIdentifierWithGroupList3X2RequestMsg" name="GetProducerIdentifierWithGroupList3X2Request"/>
+      <wsdl:output message="tns:GetProducerIdentifierWithGroupList3X2ResponseMsg" name="GetProducerIdentifierWithGroupList3X2Response"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

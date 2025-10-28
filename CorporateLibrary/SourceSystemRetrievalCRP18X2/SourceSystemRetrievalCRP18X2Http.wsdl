@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="SourceSystemRetrievalCRP18X2Http" targetNamespace="http://ei/corporate/source_system_retrieval_crp18x2_http" xmlns:Port_0="http://ei/corporate/source_system_retrieval_crp18x2" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/source_system_retrieval_crp18x2_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="SourceSystemRetrievalCRP18X2.wsdl" namespace="http://ei/corporate/source_system_retrieval_crp18x2"/>
+  <wsdl:binding name="SourceSystemRetrievalCRP18X2HttpBinding" type="Port_0:SourceSystemRetrievalCRP18X2">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetSourceSystemList">
+      <soap:operation soapAction="GetSourceSystemList"/>
+      <wsdl:input name="GetSourceSystemListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetSourceSystemListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSourceSystem">
+      <soap:operation soapAction="GetSourceSystem"/>
+      <wsdl:input name="GetSourceSystemRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetSourceSystemResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SourceSystemRetrievalCRP18X2HTTP_SourceSystemRetrievalCRP18X2HttpService">
+    <wsdl:port binding="this:SourceSystemRetrievalCRP18X2HttpBinding" name="SourceSystemRetrievalCRP18X2HTTP_SourceSystemRetrievalCRP18X2HttpPort">
+      <soap:address location="http://EISRCSYSRETVLCRP18X2-ut/Corporate2ServicesWeb/sca/SourceSystemRetrievalCRP18X2Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

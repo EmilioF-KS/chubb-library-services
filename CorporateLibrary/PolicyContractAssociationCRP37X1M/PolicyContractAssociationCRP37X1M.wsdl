@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="PolicyContractAssociationCRP37X1B" targetNamespace="http://ei/corporate/policy_contract_association_crp37x1m" xmlns:bons0="http://ei/corporate/policy_contract_association_crp37x1b" xmlns:bons1="http://ei/core/simplefault" xmlns:bons5="http://ei/corporate/get_associated_policy_number_list_request_crp37x1m" xmlns:bons7="http://ei/corporate/get_associated_policy_number_list_reply_crp37x1m" xmlns:tns="http://ei/corporate/policy_contract_association_crp37x1m" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/policy_contract_association_crp37x1m" xmlns:bons0="http://ei/corporate/policy_contract_association_crp37x1m" xmlns:bons2="http://ei/corporate/get_associated_policy_number_reply_crp37X1m" xmlns:bons3="http://ei/core/associate_contract_number_request_crp37x1m" xmlns:bons4="http://ei/core/associate_contract_number_reply_crp37x1m" xmlns:bons6="http://ei/corporate/get_associated_policy_number_request_crp37X1m">
+            <xsd:import namespace="http://ei/corporate/get_associated_policy_number_list_reply_crp37x1m" schemaLocation="GetAssociatedPolicyNumberListReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_associated_policy_number_list_request_crp37x1m" schemaLocation="GetAssociatedPolicyNumberListRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/associate_contract_number_reply_crp37x1m" schemaLocation="AssociateContractNumberReply.xsd"/>
+            <xsd:import namespace="http://ei/core/associate_contract_number_request_crp37x1m" schemaLocation="AssociateContractNumberRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_associated_policy_number_reply_crp37X1m" schemaLocation="GetAssociatedPolicyNumberReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_associated_policy_number_request_crp37X1m" schemaLocation="GetAssociatedPolicyNumberRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetAssociatedPolicyNumber37X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetAssociatedPolicyNumberRequest" nillable="true" type="bons6:GetAssociatedPolicyNumberRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetAssociatedPolicyNumber37X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetAssociatedPolicyNumberReply" nillable="true" type="bons2:GetAssociatedPolicyNumberReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="AssociateContractNumber37X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AssociateContractNumberRequest" nillable="true" type="bons3:AssociateContractNumberRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="AssociateContractNumber37X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AssociateContractNumberReply" nillable="true" type="bons4:AssociateContractNumberReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetAssociatedPolicyNumber37X1BFault1_SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+      <xsd:element name="AssociateContractNumber37X1BFault1_SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+            <xsd:element name="GetAssociatedPolicyNumberList37X1M">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetAssociatedPolicyNumberListRequest" nillable="true" type="bons5:GetAssociatedPolicyNumberListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetAssociatedPolicyNumberList37X1MResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetAssociatedPolicyNumberListReply" nillable="true" type="bons7:GetAssociatedPolicyNumberListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetAssociatedPolicyNumberList37X1MFault1_SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetAssociatedPolicyNumber37X1MRequestMsg">
+    <wsdl:part element="tns:GetAssociatedPolicyNumber37X1M" name="GetAssociatedPolicyNumber37X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetAssociatedPolicyNumber37X1MResponseMsg">
+    <wsdl:part element="tns:GetAssociatedPolicyNumber37X1MResponse" name="GetAssociatedPolicyNumber37X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="AssociateContractNumber37X1MRequestMsg">
+    <wsdl:part element="tns:AssociateContractNumber37X1M" name="AssociateContractNumber37X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="AssociateContractNumber37X1MResponseMsg">
+    <wsdl:part element="tns:AssociateContractNumber37X1MResponse" name="AssociateContractNumber37X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetAssociatedPolicyNumber37X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:GetAssociatedPolicyNumber37X1BFault1_SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="AssociateContractNumber37X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:AssociateContractNumber37X1BFault1_SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetAssociatedPolicyNumberList37X1MRequestMsg">
+    <wsdl:part element="tns:GetAssociatedPolicyNumberList37X1M" name="GetAssociatedPolicyNumberList37X1MParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetAssociatedPolicyNumberList37X1MResponseMsg">
+    <wsdl:part element="tns:GetAssociatedPolicyNumberList37X1MResponse" name="GetAssociatedPolicyNumberList37X1MResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetAssociatedPolicyNumberList37X1M_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:GetAssociatedPolicyNumberList37X1MFault1_SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="PolicyContractAssociationCRP37X1M">
+    <wsdl:operation name="GetAssociatedPolicyNumber37X1M">
+      <wsdl:input message="tns:GetAssociatedPolicyNumber37X1MRequestMsg" name="GetAssociatedPolicyNumber37X1MRequest"/>
+      <wsdl:output message="tns:GetAssociatedPolicyNumber37X1MResponseMsg" name="GetAssociatedPolicyNumber37X1MResponse"/>
+      <wsdl:fault message="tns:GetAssociatedPolicyNumber37X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="AssociateContractNumber37X1M">
+      <wsdl:input message="tns:AssociateContractNumber37X1MRequestMsg" name="AssociateContractNumber37X1MRequest"/>
+      <wsdl:output message="tns:AssociateContractNumber37X1MResponseMsg" name="AssociateContractNumber37X1MResponse"/>
+      <wsdl:fault message="tns:AssociateContractNumber37X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetAssociatedPolicyNumberList37X1M">
+      <wsdl:input message="tns:GetAssociatedPolicyNumberList37X1MRequestMsg" name="GetAssociatedPolicyNumberList37X1MRequest"/>
+      <wsdl:output message="tns:GetAssociatedPolicyNumberList37X1MResponseMsg" name="GetAssociatedPolicyNumberList37X1MResponse"/>
+      <wsdl:fault message="tns:GetAssociatedPolicyNumberList37X1M_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

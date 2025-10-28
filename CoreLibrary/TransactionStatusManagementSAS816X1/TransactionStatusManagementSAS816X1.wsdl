@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="TransactionStatusManagementSAS816X1" targetNamespace="http://ei/core/transaction_status_management_sas816x1" xmlns:bons1="http://ei/core/update_transaction_status_request_sas816x1" xmlns:bons2="http://ei/core/update_transaction_status_reply_sas816x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/core/transaction_status_management_sas816x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/transaction_status_management_sas816x1">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/core/update_transaction_status_reply_sas816x1" schemaLocation="UpdateTransactionStatusReply.xsd"/>
+            <xsd:import namespace="http://ei/core/update_transaction_status_request_sas816x1" schemaLocation="UpdateTransactionStatusRequest.xsd"/>
+            <xsd:element name="UpdateTransactionStatus">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateTransactionStatusRequest" nillable="true" type="bons1:UpdateTransactionStatusRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateTransactionStatusResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="UpdateTransactionStatusReply" nillable="true" type="bons2:UpdateTransactionStatusReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="UpdateTransactionStatusRequestMsg">
+    <wsdl:part element="tns:UpdateTransactionStatus" name="UpdateTransactionStatusParameters"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateTransactionStatusResponseMsg">
+    <wsdl:part element="tns:UpdateTransactionStatusResponse" name="UpdateTransactionStatusResult"/>
+  </wsdl:message>
+    <wsdl:message name="UpdateTransactionStatus_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="TransactionStatusManagementSAS816X1">
+    <wsdl:operation name="UpdateTransactionStatus">
+      <wsdl:input message="tns:UpdateTransactionStatusRequestMsg" name="UpdateTransactionStatusRequest"/>
+      <wsdl:output message="tns:UpdateTransactionStatusResponseMsg" name="UpdateTransactionStatusResponse"/>
+      <wsdl:fault message="tns:UpdateTransactionStatus_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

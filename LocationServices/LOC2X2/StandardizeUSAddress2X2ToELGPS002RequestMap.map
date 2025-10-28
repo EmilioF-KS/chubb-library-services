@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:StandardizeUSAddress2X2RequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Faddress_standardization_loc2x2%257DStandardizeUSAddress2X2RequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:StandardizeUSAddress2X2ToELGPS002RequestMap="http://Location4MediationModule" xmlns:StandardizeUSAddressRequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Faddress_standardization_loc801x1%257DStandardizeUSAddressRequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://Location4MediationModule">
+  <map:name>StandardizeUSAddress2X2ToELGPS002RequestMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="StandardizeUSAddress2X2RequestMsg:StandardizeUSAddress2X2RequestMsg" name="StandardizeUSAddress2X2RequestMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="StandardizeUSAddressRequestMsg:StandardizeUSAddressRequestMsg" name="StandardizeUSAddressRequestMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:submap submapName="StandardizeUSAddress2X2ToELGPS002RequestMap:StandardizedAddressToELGPS002RequestMap">
+      <map:input businessObjectVariableRef="StandardizeUSAddress2X2RequestMsg" property="StandardizeUSAddress2X2/StandardizeUSAddressRequest/StandardizedAddress" variableName="StandardizedAddress"/>
+      <map:output businessObjectVariableRef="StandardizeUSAddressRequestMsg" property="StandardizeUSAddress/ELGPS002REQUEST" variableName="_ELGPS002REQUEST"/>
+    </map:submap>
+  </map:propertyMap>
+</map:businessObjectMap>

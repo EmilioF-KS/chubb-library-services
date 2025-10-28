@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="LocationRetrievalLOC3X4Http" targetNamespace="http://ei/location/location_retrieval_loc3x4_http" xmlns:Port_0="http://ei/location/location_retrieval_loc3x4" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/location/location_retrieval_loc3x4_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="LocationRetrievalLOC3X4.wsdl" namespace="http://ei/location/location_retrieval_loc3x4"/>
+  <wsdl:binding name="LocationRetrievalLOC3X4HttpBinding" type="Port_0:LocationRetrievalLOC3X4">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetLocation">
+      <soap:operation soapAction="GetLocation"/>
+      <wsdl:input name="GetLocationRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetLocationResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetLocationList">
+      <soap:operation soapAction="GetLocationList"/>
+      <wsdl:input name="GetLocationListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetLocationListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="LocationRetrievalLOC3X4HttpService">
+    <wsdl:port binding="this:LocationRetrievalLOC3X4HttpBinding" name="LocationRetrievalLOC3X4Export1_LocationRetrievalLOC3X4HttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

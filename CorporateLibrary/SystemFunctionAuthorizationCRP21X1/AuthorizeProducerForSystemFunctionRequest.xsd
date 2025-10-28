@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/authorize_producer_for_system_function_request_crp21x1"
+	xmlns:bons0="http://ei/core/line_of_business_information"
+	xmlns:bons1="http://ei/core/business_unit_information">
+	<xsd:import schemaLocation="../Schemas/BusinessUnitInformation.xsd"
+		namespace="http://ei/core/business_unit_information">
+	</xsd:import>
+	<xsd:import
+		schemaLocation="../Schemas/LineOfBusinessInformation.xsd"
+		namespace="http://ei/core/line_of_business_information">
+	</xsd:import>
+	<xsd:complexType name="AuthorizeProducerForSystemFunctionRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="LineOfBusinessInformation"
+				type="bons0:LineOfBusinessInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BusinessUnitInformation"
+				type="bons1:BusinessUnitInformation">
+			</xsd:element>
+			<xsd:element name="ProducerNumber" type="xsd:string"><xsd:annotation><xsd:documentation>This element is a Chubb ID number for an agent or broker
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;AGT_N&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerSubNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies a subdivision of business within an agent or broker.
+This also known as Sub Agent Number or Sub Producer Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;SUB_AGT_N&quot; column.
+
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies internal/external sources of information.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the &quot;SYS_SRC_C&quot;  column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProcessClassificationName"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element allows the source of the data to be classified so a specific action(process) can be taken based on whay system and/or CCM is supplying the data.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SystemFunctionName"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element contains a name that identifies the function within a system</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AsOfDate"
+				type="xsd:date"><xsd:annotation><xsd:documentation>This element contains the search start date.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StateOrProvinceCode"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is a code for a state, province or territory within a country or nation.
+The E1T00111 Corporate Table contains valid values for this element in the &quot;ST_PROV_C&quot; column. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="CountryCode"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is a code for a country, nation or political state.
+The E1T00101 Corporate Table contains valid values for this element in the &quot;CNTRY_C&quot; column. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

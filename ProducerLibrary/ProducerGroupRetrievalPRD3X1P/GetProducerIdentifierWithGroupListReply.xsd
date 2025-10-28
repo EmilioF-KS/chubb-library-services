@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons1="http://ei/producer/producer_identifier_with_group"
+	targetNamespace="http://ei/producer/get_producer_identifier_with_group_list_reply_prd3x1p">
+	<xsd:import
+		namespace="http://ei/producer/producer_identifier_with_group"
+		schemaLocation="../Schemas/ProducerIdentifierWithGroup.xsd" />
+	<xsd:complexType name="GetProducerIdentifierWithGroupListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="ProducerIdentifierWithGroup"
+				type="bons1:ProducerIdentifierWithGroup">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

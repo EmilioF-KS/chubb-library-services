@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons0="http://ei/core/message_logging_sas1x1" xmlns:bons1="http://ei/core/message_logging_sas1x1_http" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" name="MessageLoggingSAS1X1Http" targetNamespace="http://ei/core/message_logging_sas1x1_http">
+  <wsdl:import location="MessageLoggingSAS1X1.wsdl" namespace="http://ei/core/message_logging_sas1x1"/>
+    <wsdl:binding name="MessageLoggingSAS1X1HttpBinding" type="bons0:MessageLoggingSAS1X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="LogMessage">
+      <soap:operation soapAction="LogMessage"/>
+      <wsdl:input name="LogMessageRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="LogMessageResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MessageLoggingSAS1X1HttpService">
+    <wsdl:port binding="bons1:MessageLoggingSAS1X1HttpBinding" name="MessageLoggingSAS1X1HTTP_MessageLoggingSAS1X1HttpPort">
+      <soap:address location="http://localhost:9080/CoreServicesWeb/sca/MessageLoggingSAS1X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

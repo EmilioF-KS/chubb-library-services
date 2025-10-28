@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns="http://ei/producer/producer_validation_reply_prd1x1"
+	xmlns:bons0="http://ei/producer/producer"
+	targetNamespace="http://ei/producer/producer_validation_reply_prd1x1">
+
+	<xsd:import schemaLocation="../Schemas/Producer.xsd"
+		namespace="http://ei/producer/producer">
+	</xsd:import>
+
+	<xsd:complexType name="ValidateProducerByTransactionReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerFound"
+				type="xsd:boolean">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerValid"
+				type="xsd:boolean">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerReplaced"
+				type="xsd:boolean">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="Producer"
+				type="bons0:Producer" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:element name="ValidateProducerByTransactionReply"
+		type="ValidateProducerByTransactionReply" />
+</xsd:schema>

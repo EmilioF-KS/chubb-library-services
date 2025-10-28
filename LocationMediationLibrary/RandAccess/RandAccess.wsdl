@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="RandAccess" targetNamespace="http://service.rand.chubb.com" xmlns:Q1="http://dto.rand.chubb.com" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://service.rand.chubb.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://service.rand.chubb.com">
+            <xsd:import namespace="http://dto.rand.chubb.com" schemaLocation="../RandSchemas/MunicipalTaxInfo.xsd"/>
+            <xsd:import namespace="http://dto.rand.chubb.com" schemaLocation="../RandSchemas/LocationOutput.xsd"/>
+            <xsd:import namespace="http://dto.rand.chubb.com" schemaLocation="../RandSchemas/QccInfo.xsd"/>
+            <xsd:import namespace="http://dto.rand.chubb.com" schemaLocation="../RandSchemas/TaxInfo.xsd"/>
+            <xsd:import namespace="http://dto.rand.chubb.com" schemaLocation="../RandSchemas/Location.xsd"/>
+            <xsd:import namespace="http://dto.rand.chubb.com" schemaLocation="../RandSchemas/Address.xsd"/>
+    	<xsd:element name="getLocations">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="address" type="Q1:Address"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getLocationsResponse">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element maxOccurs="unbounded" minOccurs="0" name="locations" type="Q1:Location"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="randFault">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="errorMessage" type="xsd:string">
+    				</xsd:element>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getLocationWithTaxInfo">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="address" type="Q1:Address"/>
+    				<xsd:element name="asOfDate" type="xsd:date"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getLocationWithTaxInfoResponse">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="location" type="Q1:Location"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getTaxInfo">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="address" type="Q1:Address"/>
+    				<xsd:element name="asOfDate" type="xsd:date"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getTaxInfoResponse">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="taxInfo" type="Q1:TaxInfo"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getQccInfo">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="address" type="Q1:Address"/>
+    				<xsd:element name="asOfDate" type="xsd:date"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getQccInfoResponse">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="qccInfo" type="Q1:QccInfo"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getLocationWithLineOfBusinessInfo">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="address" type="Q1:Address"/>
+    				<xsd:element name="asOfDate" type="xsd:date"/>
+    				<xsd:element name="lineOfBusinessTypeCode" type="xsd:string"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getLocationWithLineOfBusinessInfoResponse">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="locationOutput" type="Q1:LocationOutput"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getMunicipalTaxInfo">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="address" type="Q1:Address"/>
+    				<xsd:element name="asOfDate" type="xsd:date"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    	<xsd:element name="getMunicipalTaxInfoResponse">
+    		<xsd:complexType>
+    			<xsd:sequence>
+    				<xsd:element name="municipalTaxInfo" type="Q1:MunicipalTaxInfo"/>
+    			</xsd:sequence>
+    		</xsd:complexType>
+    	</xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getLocationsRequest">
+  	<wsdl:part element="tns:getLocations" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getLocationsResponse">
+    <wsdl:part element="tns:getLocationsResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getLocations_faultMsg">
+  	<wsdl:part element="tns:randFault" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getLocationWithTaxInfoRequest">
+  	<wsdl:part element="tns:getLocationWithTaxInfo" name="parameters">
+  	</wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getLocationWithTaxInfoResponse">
+  	<wsdl:part element="tns:getLocationWithTaxInfoResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getLocationWithTaxInfo_faultMsg">
+  	<wsdl:part element="tns:randFault" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getTaxInfoRequest">
+  	<wsdl:part element="tns:getTaxInfo" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getTaxInfoResponse">
+  	<wsdl:part element="tns:getTaxInfoResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getTaxInfo_faultMsg">
+  	<wsdl:part element="tns:randFault" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getQccInfoRequest">
+  	<wsdl:part element="tns:getQccInfo" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getQccInfoResponse">
+  	<wsdl:part element="tns:getQccInfoResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getQccInfo_faultMsg">
+  	<wsdl:part element="tns:randFault" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getLocationWithLineOfBusinessInfoRequest">
+  	<wsdl:part element="tns:getLocationWithLineOfBusinessInfo" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getLocationWithLineOfBusinessInfoResponse">
+  	<wsdl:part element="tns:getLocationWithLineOfBusinessInfoResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getLocation_faultMsg">
+  	<wsdl:part element="tns:randFault" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getMunicipalTaxInfoRequest">
+  	<wsdl:part element="tns:getMunicipalTaxInfo" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getMunicipalTaxInfoResponse">
+  	<wsdl:part element="tns:getMunicipalTaxInfoResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="getMunicipalTaxInfo_faultMsg">
+  	<wsdl:part element="tns:randFault" name="parameters"/>
+  </wsdl:message>
+  <wsdl:portType name="RandAccess">
+    <wsdl:operation name="getLocations">
+      <wsdl:input message="tns:getLocationsRequest"/>
+      <wsdl:output message="tns:getLocationsResponse"/>
+            <wsdl:fault message="tns:getLocations_faultMsg" name="fault"/>
+        </wsdl:operation>
+    <wsdl:operation name="getLocationWithTaxInfo">
+    	<wsdl:input message="tns:getLocationWithTaxInfoRequest"/>
+    	<wsdl:output message="tns:getLocationWithTaxInfoResponse"/>
+            <wsdl:fault message="tns:getLocationWithTaxInfo_faultMsg" name="fault"/>
+        </wsdl:operation>
+    <wsdl:operation name="getTaxInfo">
+    	<wsdl:input message="tns:getTaxInfoRequest"/>
+    	<wsdl:output message="tns:getTaxInfoResponse"/>
+            <wsdl:fault message="tns:getTaxInfo_faultMsg" name="fault"/>
+        </wsdl:operation>
+    <wsdl:operation name="getQccInfo">
+    	<wsdl:input message="tns:getQccInfoRequest"/>
+    	<wsdl:output message="tns:getQccInfoResponse"/>
+            <wsdl:fault message="tns:getQccInfo_faultMsg" name="fault"/>
+        </wsdl:operation>
+    <wsdl:operation name="getLocationWithLineOfBusinessInfo">
+    	<wsdl:input message="tns:getLocationWithLineOfBusinessInfoRequest"/>
+    	<wsdl:output message="tns:getLocationWithLineOfBusinessInfoResponse"/>
+            <wsdl:fault message="tns:getLocation_faultMsg" name="fault"/>
+        </wsdl:operation>
+    <wsdl:operation name="getMunicipalTaxInfo">
+    	<wsdl:input message="tns:getMunicipalTaxInfoRequest"/>
+    	<wsdl:output message="tns:getMunicipalTaxInfoResponse"/>
+            <wsdl:fault message="tns:getMunicipalTaxInfo_faultMsg" name="fault"/>
+        </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RandAccessSOAP" type="tns:RandAccess">
+
+  	<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+  	<wsdl:operation name="getLocations">
+
+  		<soap:operation soapAction="http://service.rand.chubb.com/getLocations"/>
+  		<wsdl:input>
+
+  			<soap:body use="literal"/>
+  		</wsdl:input>
+  		<wsdl:output>
+
+  			<soap:body use="literal"/>
+  		</wsdl:output>
+  		<wsdl:fault name="fault">
+
+  			<soap:fault name="fault" use="literal"/>
+  		</wsdl:fault>
+  	</wsdl:operation>
+  	<wsdl:operation name="getLocationWithTaxInfo">
+
+  		<soap:operation soapAction="http://service.rand.chubb.com/getLocationWithTaxInfo"/>
+  		<wsdl:input>
+
+  			<soap:body use="literal"/>
+  		</wsdl:input>
+  		<wsdl:output>
+
+  			<soap:body use="literal"/>
+  		</wsdl:output>
+  		<wsdl:fault name="fault">
+
+  			<soap:fault name="fault" use="literal"/>
+  		</wsdl:fault>
+  	</wsdl:operation>
+  	<wsdl:operation name="getTaxInfo">
+
+  		<soap:operation soapAction="http://service.rand.chubb.com/getTaxInfo"/>
+  		<wsdl:input>
+
+  			<soap:body use="literal"/>
+  		</wsdl:input>
+  		<wsdl:output>
+
+  			<soap:body use="literal"/>
+  		</wsdl:output>
+  		<wsdl:fault name="fault">
+
+  			<soap:fault name="fault" use="literal"/>
+  		</wsdl:fault>
+  	</wsdl:operation>
+  	<wsdl:operation name="getQccInfo">
+
+  		<soap:operation soapAction="http://service.rand.chubb.com/getQccInfo"/>
+  		<wsdl:input>
+
+  			<soap:body use="literal"/>
+  		</wsdl:input>
+  		<wsdl:output>
+
+  			<soap:body use="literal"/>
+  		</wsdl:output>
+  		<wsdl:fault name="fault">
+
+  			<soap:fault name="fault" use="literal"/>
+  		</wsdl:fault>
+  	</wsdl:operation>
+  	<wsdl:operation name="getLocationWithLineOfBusinessInfo">
+
+  		<soap:operation soapAction="http://service.rand.chubb.com/getLocationWithLineOfBusinessInfo"/>
+  		<wsdl:input>
+
+  			<soap:body use="literal"/>
+  		</wsdl:input>
+  		<wsdl:output>
+
+  			<soap:body use="literal"/>
+  		</wsdl:output>
+  		<wsdl:fault name="fault">
+
+  			<soap:fault name="fault" use="literal"/>
+  		</wsdl:fault>
+  	</wsdl:operation>
+  	<wsdl:operation name="getMunicipalTaxInfo">
+
+  		<soap:operation soapAction="http://service.rand.chubb.com/getMunicipalTaxInfo"/>
+  		<wsdl:input>
+
+  			<soap:body use="literal"/>
+  		</wsdl:input>
+  		<wsdl:output>
+
+  			<soap:body use="literal"/>
+  		</wsdl:output>
+  		<wsdl:fault name="fault">
+
+  			<soap:fault name="fault" use="literal"/>
+  		</wsdl:fault>
+  	</wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RandAccess">
+    <wsdl:port binding="tns:RandAccessSOAP" name="RandAccessSOAP">
+      <soap:address location="http://www.example.org/"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

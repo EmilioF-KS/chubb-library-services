@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="UserProfileRetrievalCRP31X2" targetNamespace="http://ei/corporate/user_profile_retrieval_crp31x2" xmlns:bons1="http://ei/corporate/get_user_profile_request_crp31x2" xmlns:bons2="http://ei/corporate/get_user_profile_reply_crp31x2" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/user_profile_retrieval_crp31x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/user_profile_retrieval_crp31x2">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_user_profile_reply_crp31x2" schemaLocation="GetUserProfileReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_user_profile_request_crp31x2" schemaLocation="GetUserProfileRequest.xsd"/>
+      <xsd:element name="GetUserProfile">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUserProfileRequest" nillable="true" type="bons1:GetUserProfileRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUserProfileResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUserProfileReply" nillable="true" type="bons2:GetUserProfileReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUserProfileRequestMsg">
+    <wsdl:part element="tns:GetUserProfile" name="GetUserProfileParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUserProfileResponseMsg">
+    <wsdl:part element="tns:GetUserProfileResponse" name="GetUserProfileResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUserProfile_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="UserProfileRetrievalCRP31X2">
+    <wsdl:operation name="GetUserProfile">
+      <wsdl:input message="tns:GetUserProfileRequestMsg" name="GetUserProfileRequest"/>
+      <wsdl:output message="tns:GetUserProfileResponseMsg" name="GetUserProfileResponse"/>
+      <wsdl:fault message="tns:GetUserProfile_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

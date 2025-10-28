@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ContactRetrievalCRP30X1B" targetNamespace="http://ei/corporate/contact_retrieval_crp30x1b" xmlns:bons1="http://ei/corporate/get_policy_contact_list_request_crp30x1b" xmlns:bons2="http://ei/corporate/get_policy_contact_list_reply_crp30x1b" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_default_contact_request_crp30x1b" xmlns:bons5="http://ei/corporate/get_policy_contact_list_by_defined_role_request_crp30x1b" xmlns:bons6="http://ei/corporate/get_default_contact_reply_crp30x1b" xmlns:bons7="http://ei/corporate/get_policy_contact_list_by_defined_role_reply_crp30x1b" xmlns:tns="http://ei/corporate/contact_retrieval_crp30x1b" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/contact_retrieval_crp30x1b">
+            <xsd:import namespace="http://ei/corporate/get_policy_contact_list_by_defined_role_reply_crp30x1b" schemaLocation="GetPolicyContactListByDefinedRoleReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_policy_contact_list_by_defined_role_request_crp30x1b" schemaLocation="GetPolicyContactListByDefinedRoleRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_default_contact_reply_crp30x1b" schemaLocation="GetDefaultContactReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_default_contact_request_crp30x1b" schemaLocation="GetDefaultContactRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_policy_contact_list_reply_crp30x1b" schemaLocation="GetPolicyContactListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_policy_contact_list_request_crp30x1b" schemaLocation="GetPolicyContactListRequest.xsd"/>
+      <xsd:element name="GetPolicyContactList30X1B">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetPolicyContactListRequest" nillable="true" type="bons1:GetPolicyContactListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetPolicyContactList30X1BResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetPolicyContactListReply" nillable="true" type="bons2:GetPolicyContactListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetDefaultContact30X1B">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetDefaultContactRequest" nillable="true" type="bons4:GetDefaultContactRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetDefaultContact30X1BResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetDefaultContactReply" nillable="true" type="bons6:GetDefaultContactReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+            <xsd:element name="GetPolicyContactListByDefinedRole30X1B">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetPolicyContactListByDefinedRoleRequest" nillable="true" type="bons5:GetPolicyContactListByDefinedRoleRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetPolicyContactListByDefinedRole30X1BResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetPolicyContactListByDefinedRoleReply" nillable="true" type="bons7:GetPolicyContactListByDefinedRoleReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetPolicyContactList30X1BRequestMsg">
+    <wsdl:part element="tns:GetPolicyContactList30X1B" name="GetPolicyContactList30X1BParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyContactList30X1BResponseMsg">
+    <wsdl:part element="tns:GetPolicyContactList30X1BResponse" name="GetPolicyContactList30X1BResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetDefaultContact30X1BRequestMsg">
+    <wsdl:part element="tns:GetDefaultContact30X1B" name="GetDefaultContact30X1BParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetDefaultContact30X1BResponseMsg">
+    <wsdl:part element="tns:GetDefaultContact30X1BResponse" name="GetDefaultContact30X1BResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyContactList30X1B_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetDefaultContact30X1B_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyContactListByDefinedRole30X1BRequestMsg">
+    <wsdl:part element="tns:GetPolicyContactListByDefinedRole30X1B" name="GetPolicyContactListByDefinedRole30X1BParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyContactListByDefinedRole30X1BResponseMsg">
+    <wsdl:part element="tns:GetPolicyContactListByDefinedRole30X1BResponse" name="GetPolicyContactListByDefinedRole30X1BResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetPolicyContactListByDefinedRole30X1B_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ContactRetrievalCRP30X1B">
+    <wsdl:operation name="GetPolicyContactList30X1B">
+      <wsdl:input message="tns:GetPolicyContactList30X1BRequestMsg" name="GetPolicyContactList30X1BRequest"/>
+      <wsdl:output message="tns:GetPolicyContactList30X1BResponseMsg" name="GetPolicyContactList30X1BResponse"/>
+      <wsdl:fault message="tns:GetPolicyContactList30X1B_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDefaultContact30X1B">
+      <wsdl:input message="tns:GetDefaultContact30X1BRequestMsg" name="GetDefaultContact30X1BRequest"/>
+      <wsdl:output message="tns:GetDefaultContact30X1BResponseMsg" name="GetDefaultContact30X1BResponse"/>
+            <wsdl:fault message="tns:GetDefaultContact30X1B_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+        <wsdl:operation name="GetPolicyContactListByDefinedRole30X1B">
+      <wsdl:input message="tns:GetPolicyContactListByDefinedRole30X1BRequestMsg" name="GetPolicyContactListByDefinedRole30X1BRequest"/>
+      <wsdl:output message="tns:GetPolicyContactListByDefinedRole30X1BResponseMsg" name="GetPolicyContactListByDefinedRole30X1BResponse"/>
+      <wsdl:fault message="tns:GetPolicyContactListByDefinedRole30X1B_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

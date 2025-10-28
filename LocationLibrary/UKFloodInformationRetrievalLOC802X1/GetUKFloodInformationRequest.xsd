@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/location/get_uk_flood_information_request_loc802x1">
+	<xsd:complexType name="GetUKFloodInformationRequest">
+		<xsd:sequence>			<xsd:element minOccurs="0" name="Latitude"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="Longitude"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ISOCountryCode"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="GeoCodingStatusCode"
+				type="xsd:string">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ServiceProcessClassificationRetrievalCRP33X1" targetNamespace="http://ei/corporate/service_process_classification_retrieval_crp33x1" xmlns:bons1="http://ei/corporate/get_service_process_classification_request_crp33x1" xmlns:bons2="http://ei/corporate/get_service_process_classification_reply_crp33x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/service_process_classification_retrieval_crp33x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/service_process_classification_retrieval_crp33x1">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_service_process_classification_reply_crp33x1" schemaLocation="GetServiceProcessClassificationReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_service_process_classification_request_crp33x1" schemaLocation="GetServiceProcessClassificationRequest.xsd"/>
+      <xsd:element name="GetServiceProcessClassification">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetServiceProcessClassificationRequest" nillable="true" type="bons1:GetServiceProcessClassificationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetServiceProcessClassificationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetServiceProcessClassificationReply" nillable="true" type="bons2:GetServiceProcessClassificationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetServiceProcessClassificationRequestMsg">
+    <wsdl:part element="tns:GetServiceProcessClassification" name="GetServiceProcessClassificationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetServiceProcessClassificationResponseMsg">
+    <wsdl:part element="tns:GetServiceProcessClassificationResponse" name="GetServiceProcessClassificationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetServiceProcessClassification_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ServiceProcessClassificationRetrievalCRP33X1">
+    <wsdl:operation name="GetServiceProcessClassification">
+      <wsdl:input message="tns:GetServiceProcessClassificationRequestMsg" name="GetServiceProcessClassificationRequest"/>
+      <wsdl:output message="tns:GetServiceProcessClassificationResponseMsg" name="GetServiceProcessClassificationResponse"/>
+      <wsdl:fault message="tns:GetServiceProcessClassification_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

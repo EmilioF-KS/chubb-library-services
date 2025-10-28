@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/producer/validate_producer_by_state_output_prd1x6"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:complexType name="ValidateProducerByStateOutput">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" maxOccurs="1"
+				name="RiskStateOrProvinceAbbreviation" type="xsd:string"><xsd:annotation><xsd:documentation>This element is the abbreviation for a state, province or territory within a country or nation of the risk state.
+The E1T00111 Corporate Table contains valid values for this element in the &quot;ST_PROV_AB&quot; column. 
+ 				</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerValidIndicator"
+				type="xsd:boolean"><xsd:annotation><xsd:documentation>This element indicates if the Producer sent in by the consumer is valid.  </xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

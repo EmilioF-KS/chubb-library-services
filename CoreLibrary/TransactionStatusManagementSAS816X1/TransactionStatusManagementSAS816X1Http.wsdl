@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="TransactionStatusManagementSAS816X1Http" targetNamespace="http://ei/core/transaction_status_management_sas816x1_http" xmlns:Port_0="http://ei/core/transaction_status_management_sas816x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/core/transaction_status_management_sas816x1_http">
+  <wsdl:import location="TransactionStatusManagementSAS816X1.wsdl" namespace="http://ei/core/transaction_status_management_sas816x1"/>
+  <wsdl:binding name="TransactionStatusManagementSAS816X1HttpBinding" type="Port_0:TransactionStatusManagementSAS816X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="UpdateTransactionStatus">
+      <soap:operation soapAction="UpdateTransactionStatus"/>
+      <wsdl:input name="UpdateTransactionStatusRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="UpdateTransactionStatusResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="TransactionStatusManagementSAS816X1HttpService">
+    <wsdl:port binding="this:TransactionStatusManagementSAS816X1HttpBinding" name="TransactionStatusManagementSAS816X1HTTP_TransactionStatusManagementSAS816X1HttpPort">
+      <soap:address location="http://localhost:9080/BindingMeditationWeb/sca/TransactionStatusManagementSAS816X1Export1"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

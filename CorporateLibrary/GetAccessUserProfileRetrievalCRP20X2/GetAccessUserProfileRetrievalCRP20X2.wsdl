@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="GetAccessUserProfileRetrievalCRP20X2" targetNamespace="http://ei/corporate/get_access_user_profile_retrieval_crp20x2" xmlns:bons0="http://ei/corporate/get_access_user_profile_retrieval_crp20x2" xmlns:bons3="http://ei/core/simplefault" xmlns:bons6="http://ei/corporate/get_chubb_user_id_request_crp20x2" xmlns:bons7="http://ei/corporate/get_chubb_user_id_reply_crp20x2" xmlns:bons8="http://ei/corporate/get_user_profile_request_crp20x2" xmlns:bons9="http://ei/corporate/get_user_profile_reply_crp20x2" xmlns:tns="http://ei/corporate/get_access_user_profile_retrieval_crp20x2" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/get_access_user_profile_retrieval_crp20x2" xmlns:bons0="http://ei/corporate/get_access_user_profile_retrieval_crp20x2">
+            <xsd:import namespace="http://ei/corporate/get_user_profile_reply_crp20x2" schemaLocation="GetUserProfileReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_user_profile_request_crp20x2" schemaLocation="GetUserProfileRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_chubb_user_id_reply_crp20x2" schemaLocation="GetChubbUserIdReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_chubb_user_id_request_crp20x2" schemaLocation="GetChubbUserIdRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetChubbUserId">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetChubbUserIdRequest" nillable="true" type="bons6:GetChubbUserIdRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetChubbUserIdResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetChubbUserIdReply" nillable="true" type="bons7:GetChubbUserIdReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+            <xsd:element name="GetUserProfile">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUserProfileRequest" nillable="true" type="bons8:GetUserProfileRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetUserProfileResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUserProfileReply" nillable="true" type="bons9:GetUserProfileReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetChubbUserIdRequestMsg">
+    <wsdl:part element="tns:GetChubbUserId" name="GetChubbUserIdParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetChubbUserIdResponseMsg">
+    <wsdl:part element="tns:GetChubbUserIdResponse" name="GetChubbUserIdResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetChubbUserId_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetUserProfileRequestMsg">
+    <wsdl:part element="tns:GetUserProfile" name="GetUserProfileParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUserProfileResponseMsg">
+    <wsdl:part element="tns:GetUserProfileResponse" name="GetUserProfileResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUserProfile_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="GetAccessUserProfileRetrievalCRP20X2">
+    <wsdl:operation name="GetChubbUserId">
+      <wsdl:input message="tns:GetChubbUserIdRequestMsg" name="GetChubbUserIdRequest"/>
+      <wsdl:output message="tns:GetChubbUserIdResponseMsg" name="GetChubbUserIdResponse"/>
+      <wsdl:fault message="tns:GetChubbUserId_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+        <wsdl:operation name="GetUserProfile">
+      <wsdl:input message="tns:GetUserProfileRequestMsg" name="GetUserProfileRequest"/>
+      <wsdl:output message="tns:GetUserProfileResponseMsg" name="GetUserProfileResponse"/>
+      <wsdl:fault message="tns:GetUserProfile_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

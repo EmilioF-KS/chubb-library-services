@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.wbit.wiring.ui.ext.model="http:///com/ibm/wbit/wiring/ui/ext/model.ecore" xmlns:extensionmodel="http:///extensionmodel.ecore" xmlns:sb="http://com.ibm.wbit.stickyboard.model/model/StickyBoard.xsd">
+  <extensionmodel:ExtensionMap xmi:id="ExtensionMap_1331302678262" namespace="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0">
+    <extensions xmi:id="Extension_1331302678262">
+      <extendedObject href="LocationRetrievalLOC3X1.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678262" unknown="false" visible="true" x="30" y="375" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678263">
+      <extendedObject href="AddressStandardizationLOC2X2.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678263" unknown="false" visible="true" x="30" y="671" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678264">
+      <extendedObject href="UKAddressRetrievalLOC803X1.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678264" unknown="false" visible="true" x="30" y="168" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678266">
+      <extendedObject href="LocationRetrievalLOC3X2Process.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678263" unknown="false" visible="true" x="1306" y="843"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678268">
+      <extendedObject href="Elgps202WebPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678265" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2217" y="809"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678269">
+      <extendedObject href="RandAccessPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678266" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2224" y="671"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678270">
+      <extendedObject href="AddressStandardizationLOC2X1.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678265" unknown="false" visible="true" x="30" y="30" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678271">
+      <extendedObject href="AddressStandardizationLOC2X1Http.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678266" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="99" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678272">
+      <extendedObject href="StateOrProvinceRetrievalCRP11X1Partner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678267" unknown="false" visible="true" x="2110" y="464"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678273">
+      <extendedObject href="Elgps212WebPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678268" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2217" y="878"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678274">
+      <extendedObject href="AddressRetrievalLOC4X1.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678267" unknown="false" visible="true" x="30" y="237" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678275">
+      <extendedObject href="CountryRetrievalCRP10X1Partner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678269" unknown="false" visible="true" x="2152" y="533"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678276">
+      <extendedObject href="Elgps211WebPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678270" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2217" y="206"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678277">
+      <extendedObject href="LocationRetrievalLOC3X3Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678271" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0}MediationFlowImplementation" unknown="false" visible="true" x="925" y="1247"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678278">
+      <extendedObject href="AddressRetrievalLOC4X1Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678272" unknown="false" visible="true" x="319" y="226"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678279">
+      <extendedObject href="LocationRetrievalLOC3X2.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678268" unknown="false" visible="true" x="30" y="878" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678280">
+      <extendedObject href="AddressRetrievalLOC4X1Process.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678273" unknown="false" visible="true" x="623" y="409"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678281">
+      <extendedObject href="ELGPS002_MQ_LOC2X1.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678274" unknown="false" visible="true" x="2202" y="97"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678282">
+      <extendedObject href="ELGPS002_MQ_LOC2X2.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678275" unknown="false" visible="true" x="2202" y="740"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678283">
+      <extendedObject href="LocationRetrievalLOC3X1Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678276" unknown="false" visible="true" x="1306" y="447"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678284">
+      <extendedObject href="LocationRetrievalLOC3X2Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678277" unknown="false" visible="true" x="319" y="881"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678285">
+      <extendedObject href="UKFloodInformationRetrievalLOC802X1.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678269" unknown="false" visible="true" x="30" y="740" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678286">
+      <extendedObject href="AddressRetrievalLOC4X1Http.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678270" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="306" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678287">
+      <extendedObject href="AddressStandardizationLOC2X1Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678278" unknown="false" visible="true" x="319" y="96"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678288">
+      <extendedObject href="AddressStandardizationLOC2X2Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678279" unknown="false" visible="true" x="1661" y="797"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678289">
+      <extendedObject href="LocationRetrievalLOC3X2Http.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678271" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="947" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678290">
+      <extendedObject href="LocationRetrievalLOC3X1Http.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678272" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="464" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678291">
+      <extendedObject href="LocationRetrievalLOC3X1Process.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331302678280" unknown="false" visible="true" x="1661" y="448"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678292">
+      <extendedObject href="AddressStandardizationLOC2X2Http.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678273" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="809" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331302678294">
+      <extendedObject href="LocationRetrievalLOC3X3Http.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1331302678274" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="1271" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1331305244441">
+      <extendedObject href="LocationRetrievalLOC3X3Process.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1331305244441" unknown="false" visible="true" x="1306" y="979"/>
+    </extensions>
+    <extensions xmi:id="Extension_1336671770770">
+      <extendedObject href="MasterpieceTerritorySelectionRulesEBE801X1.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1336671770770" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2090" y="1208"/>
+    </extensions>
+    <extensions xmi:id="Extension_1339111880699">
+      <extendedObject href="LocationRetrievalLOC3X3.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1339111880699" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="1409" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1339111880700">
+      <extendedObject href="USMMIRetrievalLOC804X1.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1339111880700" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="1340" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1339111880701">
+      <extendedObject href="USMMIRetrievalLOC804X1Http.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1339111880701" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="1202" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1339176108338">
+      <extendedObject href="JDBC_ELVRF421_CQ.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1339176108338" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/eis/6.0.0}EISImportBinding" unknown="false" visible="true" x="2221" y="1277"/>
+    </extensions>
+    <extensions xmi:id="Extension_1360248899896">
+      <extendedObject href="EndpointRetrievalSAS809X1Partner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1360248899896" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2143" y="1070"/>
+    </extensions>
+    <extensions xmi:id="Extension_1424188903829">
+      <extendedObject href="FloodInformationRetrievalMediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1424188903829" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0}MediationFlowImplementation" unknown="false" visible="true" x="1661" y="1127"/>
+    </extensions>
+    <extensions xmi:id="Extension_1424188903830">
+      <extendedObject href="AUFloodInformationRetrievalLOC805X1.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1424188903829" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="1133" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1424188903831">
+      <extendedObject href="Elgps214WebPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1424188903830" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2217" y="1139"/>
+    </extensions>
+    <extensions xmi:id="Extension_1424188903832">
+      <extendedObject href="AddressStandardizationLOC2X3Process.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1424188903831" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/business-process/6.0.0}ProcessImplementation" unknown="false" visible="true" x="1306" y="597"/>
+    </extensions>
+    <extensions xmi:id="Extension_1424188903833">
+      <extendedObject href="AddressStandardizationLOC2X3Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1424188903832" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0}MediationFlowImplementation" unknown="false" visible="true" x="319" y="599"/>
+    </extensions>
+    <extensions xmi:id="Extension_1424188903834">
+      <extendedObject href="AddressStandardizationLOC2X3.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1424188903830" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="602" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1424188903835">
+      <extendedObject href="AddressStandardizationLOC2X3Http.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" xmi:id="ExportExtension_1424188903831" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="533" bound="true"/>
+    </extensions>
+    <extensions xmi:id="Extension_1424188903836">
+      <extendedObject href="AddressStandardizationLOC2X3MMediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1424188903833" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0}MediationFlowImplementation" unknown="false" visible="true" x="1661" y="606"/>
+    </extensions>
+    <extensions xmi:id="Extension_1424188903837">
+      <extendedObject href="wsAddressValidationPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" xmi:id="NodeExtension_1424188903834" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2178" y="602"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="LocationRetrievalLOC3X4Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0}MediationFlowImplementation" unknown="false" visible="true" x="319" y="1578"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="LocationRetrievalLOC3X4Http.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="1644" bound="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="LocationRetrievalLOC3X4.export#//@export"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ExportExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ExportBinding" unknown="false" visible="true" x="30" y="1575" bound="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="LocationRetrievalLOC3X4Process.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/business-process/6.0.0}ProcessImplementation" unknown="false" visible="true" x="623" y="1553"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="ELGPS040_MQ_LOC3X3.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" unknown="false" visible="true" x="2202" y="1346"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="ELGP007_MQ_LOC3X4.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" unknown="false" visible="true" x="2208" y="1565"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="fourWallMediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0}MediationFlowImplementation" unknown="false" visible="true" x="925" y="1564"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="ELGPS016WebPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2212" y="1484"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="HomeReferralMediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0}MediationFlowImplementation" unknown="false" visible="true" x="925" y="1488"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="sca.module#//@module"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:ModuleExtension" autoLayout="true"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="ELGPS006WebPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2212" y="1415"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="USBrushFireInformationRetrievalLOC806X1Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0}MediationFlowImplementation" unknown="false" visible="true" x="925" y="1639"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="ELGPS029WebPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2212" y="1634"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="ELGPS010WebPartner.import#//@import"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0}ImportBinding" unknown="false" visible="true" x="2212" y="1710"/>
+    </extensions>
+    <extensions>
+      <extendedObject href="USControlZoneInformationRetrievalLOC808X1Mediation.component#//@Component"/>
+      <extensionObject xsi:type="com.ibm.wbit.wiring.ui.ext.model:NodeExtension" type="{http://www.ibm.com/xmlns/prod/websphere/scdl/mfc/6.0.0}MediationFlowImplementation" unknown="false" visible="true" x="925" y="1715"/>
+    </extensions>
+  </extensionmodel:ExtensionMap>
+  <extensionmodel:ExtensionMap xmi:id="ExtensionMap_1331302678263" namespace="http://com.ibm.wbit.stickyboard.model/model/StickyBoard.xsd">
+    <extensions xmi:id="Extension_1331302678296">
+      <extendedObject href="sca.module#//@module"/>
+      <extensionObject xsi:type="sb:StickyDocument" xmi:id="StickyDocument_1331302678262">
+        <stickyBoard xmi:id="StickyBoard_1331302678262" id="default"/>
+      </extensionObject>
+    </extensions>
+  </extensionmodel:ExtensionMap>
+</xmi:XMI>

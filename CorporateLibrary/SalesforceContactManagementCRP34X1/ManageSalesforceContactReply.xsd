@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/manage_salesforce_contact_reply_crp34x1"
+	xmlns:bons0="http://ei/core/status_informationx2">
+	<xsd:import schemaLocation="../Schemas/StatusInformationX2.xsd"
+		namespace="http://ei/core/status_informationx2">
+	</xsd:import>
+	<xsd:complexType name="ManageSalesforceContactReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+
+			<xsd:element minOccurs="0"
+				name="SourceSystemBusinessContactId" type="xsd:string"><xsd:annotation><xsd:documentation>This element contains an identifier for the business contact as it is known by the source system.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

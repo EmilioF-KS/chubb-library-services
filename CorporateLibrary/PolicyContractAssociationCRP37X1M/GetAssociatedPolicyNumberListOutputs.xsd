@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_associated_policy_number_list_outputs_crp37x1m">
+	<xsd:complexType name="GetAssociatedPolicyNumberListOutputs">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies internal/external sources of information.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the "SYS_SRC_C"  column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PolicyAdminSystemId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>The element contains the id of the Policy admin system  this Policy is stored in.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SourceSystemPolicyNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies an insurance contract&amp;nbsp;as it is&amp;nbsp;known by the source system.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="SourceSystemPolicyNumberSuffix" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies a&amp;nbsp;value appended to the end of a source system policy number.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ContractNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies an insurance contract.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

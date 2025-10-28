@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ProducerSpecialArrangementRetrievalPRD5X1" targetNamespace="http://ei/producer/producer_special_arrangement_retrieval_prd5x1" xmlns:bons1="http://ei/producer/get_producer_special_arrangement_request_prd5x1" xmlns:bons2="http://ei/producer/get_producer_special_arrangement_reply_prd5x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/producer/producer_special_arrangement_retrieval_prd5x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_special_arrangement_retrieval_prd5x1">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_producer_special_arrangement_reply_prd5x1" schemaLocation="GetProducerSpecialArrangementReply.xsd"/>
+      <xsd:import namespace="http://ei/producer/get_producer_special_arrangement_request_prd5x1" schemaLocation="GetProducerSpecialArrangementRequest.xsd"/>
+      <xsd:element name="GetProducerSpecialArrangement">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerSpecialArrangementRequest" nillable="true" type="bons1:GetProducerSpecialArrangementRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerSpecialArrangementResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerSpecialArrangementReply" nillable="true" type="bons2:GetProducerSpecialArrangementReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerSpecialArrangementRequestMsg">
+    <wsdl:part element="tns:GetProducerSpecialArrangement" name="GetProducerSpecialArrangementParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerSpecialArrangementResponseMsg">
+    <wsdl:part element="tns:GetProducerSpecialArrangementResponse" name="GetProducerSpecialArrangementResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerSpecialArrangement_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerSpecialArrangementRetrievalPRD5X1">
+    <wsdl:operation name="GetProducerSpecialArrangement">
+      <wsdl:input message="tns:GetProducerSpecialArrangementRequestMsg" name="GetProducerSpecialArrangementRequest"/>
+      <wsdl:output message="tns:GetProducerSpecialArrangementResponseMsg" name="GetProducerSpecialArrangementResponse"/>
+      <wsdl:fault message="tns:GetProducerSpecialArrangement_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

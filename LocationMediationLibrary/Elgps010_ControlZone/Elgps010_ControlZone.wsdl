@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?> 
+<wsdl:definitions targetNamespace="http://service010.eliasEUZ.chubb.com" xmlns:impl="http://service010.eliasEUZ.chubb.com" xmlns:intf="http://service010.eliasEUZ.chubb.com" xmlns:tns2="http://services.eliasEUZ.chubb.com" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsi="http://ws-i.org/profiles/basic/1.1/xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+<wsdl:types>
+<schema attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="http://service010.eliasEUZ.chubb.com" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns2="http://services.eliasEUZ.chubb.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <import namespace="http://services.eliasEUZ.chubb.com" /> 
+<complexType name="Elgps010Request">
+<sequence>
+  <element name="loc_lat" nillable="true" type="xsd:string" /> 
+  <element name="loc_lon" nillable="true" type="xsd:string" /> 
+  <element name="exh" nillable="true" type="tns2:EliasEUZExceptionHandler" /> 
+  </sequence>
+  </complexType>
+<element name="getUSControlZoneResponse">
+<complexType>
+<sequence>
+  <element name="getUSControlZoneReturn" nillable="true" type="impl:Elgps010Reply" /> 
+  </sequence>
+  </complexType>
+  </element>
+<element name="getUSControlZone">
+<complexType>
+<sequence>
+  <element name="req" nillable="true" type="impl:Elgps010Request" /> 
+  </sequence>
+  </complexType>
+  </element>
+<complexType name="Elgps010Reply">
+<sequence>
+  <element name="error_flag" nillable="true" type="xsd:string" /> 
+  <element name="msg" nillable="true" type="xsd:string" /> 
+  <element name="czType" nillable="true" type="xsd:string" /> 
+  <element name="czDesc" nillable="true" type="xsd:string" /> 
+  <element name="czType2" nillable="true" type="xsd:string" /> 
+  <element name="czDesc2" nillable="true" type="xsd:string" /> 
+  </sequence>
+  </complexType>
+  </schema>
+<schema attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="http://services.eliasEUZ.chubb.com" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+<complexType name="EliasEUZExceptionHandler">
+<sequence>
+  <element name="errorFlag" nillable="true" type="xsd:string" /> 
+  </sequence>
+  </complexType>
+  </schema>
+  </wsdl:types>
+<wsdl:message name="getUSControlZoneResponse">
+  <wsdl:part element="impl:getUSControlZoneResponse" name="parameters" /> 
+  </wsdl:message>
+<wsdl:message name="getUSControlZoneRequest">
+  <wsdl:part element="impl:getUSControlZone" name="parameters" /> 
+  </wsdl:message>
+<wsdl:portType name="Elgps010Web">
+<wsdl:operation name="getUSControlZone">
+  <wsdl:input message="impl:getUSControlZoneRequest" name="getUSControlZoneRequest" /> 
+  <wsdl:output message="impl:getUSControlZoneResponse" name="getUSControlZoneResponse" /> 
+  </wsdl:operation>
+  </wsdl:portType>
+<wsdl:binding name="Elgps010WebSoapBinding" type="impl:Elgps010Web">
+  <wsaw:UsingAddressing wsdl:required="false" /> 
+  <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http" /> 
+<wsdl:operation name="getUSControlZone">
+  <wsdlsoap:operation soapAction="getUSControlZone" /> 
+<wsdl:input name="getUSControlZoneRequest">
+  <wsdlsoap:body use="literal" /> 
+  </wsdl:input>
+<wsdl:output name="getUSControlZoneResponse">
+  <wsdlsoap:body use="literal" /> 
+  </wsdl:output>
+  </wsdl:operation>
+  </wsdl:binding>
+<wsdl:service name="Elgps010WebService">
+<wsdl:port binding="impl:Elgps010WebSoapBinding" name="Elgps010Web">
+  <wsdlsoap:address location="http://eielias.chubb.com:8010/EliasEUZ/services/Elgps010Web" /> 
+  </wsdl:port>
+  </wsdl:service>
+  </wsdl:definitions>

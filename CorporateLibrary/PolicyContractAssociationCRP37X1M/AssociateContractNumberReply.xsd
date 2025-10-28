@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/core/associate_contract_number_reply_crp37x1m" xmlns:bons0="http://ei/core/status_informationx1">
+	<xsd:import namespace="http://ei/core/status_informationx1" schemaLocation="../Schemas/StatusInformationX1.xsd">
+	</xsd:import>
+	<xsd:complexType name="AssociateContractNumberReply">
+		<xsd:sequence>
+
+			<xsd:element minOccurs="0" name="ContractNumber" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies an insurance contract.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SourceSystemPolicyNumber" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies an insurance contract&amp;nbsp;as it is&amp;nbsp;known by the source system.&amp;nbsp;&amp;nbsp;</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+
+			<xsd:element minOccurs="0" name="PreAssociatedContractNumberIndicator" type="xsd:boolean">
+				<xsd:annotation>
+          <xsd:documentation>This indicator specifies whether or a contract number pre exists.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ServiceTransactionTimestamp" type="xsd:dateTime">
+				<xsd:annotation>
+          <xsd:documentation>This element contains the timestamp of the service transaction.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation" type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

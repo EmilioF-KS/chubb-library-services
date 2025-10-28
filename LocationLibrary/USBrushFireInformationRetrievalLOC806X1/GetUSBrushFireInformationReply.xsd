@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/location/get_us_brush_fire_information_reply_loc806x1"
+	xmlns:bons2="http://ei/core/hazardous_areax1"
+	xmlns:bons0="http://ei/core/status_informationx2">
+	<xsd:import schemaLocation="../Schemas/StatusInformationX2.xsd"
+		namespace="http://ei/core/status_informationx2">
+	</xsd:import>
+	<xsd:import schemaLocation="../Schemas/HazardousAreaX1.xsd"
+		namespace="http://ei/core/hazardous_areax1">
+	</xsd:import>
+
+
+	<xsd:complexType name="GetUSBrushFireInformationReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" maxOccurs="unbounded"
+				name="HazardousArea" type="bons2:HazardousArea">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

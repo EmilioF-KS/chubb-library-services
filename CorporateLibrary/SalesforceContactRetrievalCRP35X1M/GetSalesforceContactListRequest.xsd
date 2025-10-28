@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_salesforce_contact_list_request_crp35x1m">
+	<xsd:complexType name="GetSalesforceContactListRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UserId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExternalUserId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="SyntheticTransactionTypeCode" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ServiceConsumerSystemId"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UserTypeDescription"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AdditionalOptionsText"
+				type="xsd:string" maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PersonGIN"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ContactTypeDescription"
+				type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ContactCategoryCode"
+				type="xsd:string">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

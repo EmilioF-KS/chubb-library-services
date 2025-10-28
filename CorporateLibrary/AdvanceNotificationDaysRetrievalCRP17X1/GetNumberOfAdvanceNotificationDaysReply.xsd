@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/core/status_informationx1"
+	targetNamespace="http://ei/corporate/get_number_of_advance_notification_days_reply_crp17x1">
+	<xsd:import namespace="http://ei/core/status_informationx1"
+		schemaLocation="../Schemas/StatusInformationX1.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetNumberOfAdvanceNotificationDaysReply">
+		<xsd:sequence>			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="NumberOfAdvanceNotificationDays" type="xsd:integer">
+				<xsd:annotation>
+          
+        <xsd:documentation>This element contains the number of days advance notice that must be given prior to when an action that requires notification is to occur on an account.
+
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

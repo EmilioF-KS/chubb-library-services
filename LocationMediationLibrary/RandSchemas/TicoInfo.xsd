@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" elementFormDefault="qualified">
+
+    <complexType name="TicoInfo">
+    	<sequence>
+    		<element name="changeEffectiveDate" type="date"></element>
+    		<element name="ticoCityCode" type="string"></element>
+    		<element name="ticoCountyCode" type="string"></element>
+    		<element name="protectedIndicator" type="string"></element>
+    		<element name="incorporatedIndicator" type="string"></element>
+    		<element name="priorTexasKeyRate" type="decimal"></element>
+    		<element name="priorTexasFireRate" type="decimal"></element>
+    		<element name="texasKeyRate" type="decimal"></element>
+    		<element name="texasFireRate" type="decimal"></element>
+    		<element name="texasKeyRateEffDate" type="date"></element>
+    		<element name="texasFireRateEffDate" type="date"></element>
+    		<element name="ticoPlaceCode" type="string"></element>
+    	</sequence>
+    </complexType>
+</schema>   

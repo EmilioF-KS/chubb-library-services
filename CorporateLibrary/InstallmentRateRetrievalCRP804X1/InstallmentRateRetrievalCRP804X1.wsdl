@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_installment_rates_reply_crp804x1" xmlns:tns="http://ei/corporate/installment_rate_retrieval_crp804x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="InstallmentRateRetrievalCRP804X1" targetNamespace="http://ei/corporate/installment_rate_retrieval_crp804x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/installment_rate_retrieval_crp804x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_installment_rates_reply_crp804x1" xmlns:tns="http://ei/corporate/installment_rate_retrieval_crp804x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_installment_rates_reply_crp804x1" schemaLocation="GetInstallmentRatesReply.xsd"/>
+            <xsd:element name="GetInstallmentRates">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PaymentScheduleCode" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element  specifies the payment schedule chosen by the Insured.   &#13;
+This element is also known as Installment Code or Premium Payment Plan Code.&#13;
+The E1T00931 Corporate Table contains valid values for this element in the "PREM_PAY_PLAN_C" column. </xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetInstallmentRatesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetInstallmentRatesReply" nillable="true" type="bons2:GetInstallmentRatesReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetInstallmentRatesRequestMsg">
+    <wsdl:part element="tns:GetInstallmentRates" name="GetInstallmentRatesParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetInstallmentRatesResponseMsg">
+    <wsdl:part element="tns:GetInstallmentRatesResponse" name="GetInstallmentRatesResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetInstallmentRates_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="InstallmentRateRetrievalCRP804X1">
+    <wsdl:documentation>This element contains the search start date.</wsdl:documentation>
+    <wsdl:operation name="GetInstallmentRates">
+      <wsdl:input message="tns:GetInstallmentRatesRequestMsg" name="GetInstallmentRatesRequest"/>
+      <wsdl:output message="tns:GetInstallmentRatesResponseMsg" name="GetInstallmentRatesResponse"/>
+            <wsdl:fault message="tns:GetInstallmentRates_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

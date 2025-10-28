@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetHomeToGetLocationReply="http://LocationServices/LOC3X4" xmlns:GetLocation3X4MResponseMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Flocation_retrieval_loc3x4m%257DGetLocation3X4MResponseMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:getHomeReferralZoneResponse="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fservice016.eliasEUZ.chubb.com%257DgetHomeReferralZoneResponse/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>GetHomeToGetLocationReply</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="getHomeReferralZoneResponse:getHomeReferralZoneResponse" name="getHomeReferralZoneResponse"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetLocation3X4MResponseMsg:GetLocation3X4MResponseMsg" name="GetLocation3X4MResponseMsg"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="getHomeReferralZoneResponse" property="getHomeReferralZoneResponse/getHomeReferralZoneReturn/referralInd"/>
+      <map:output businessObjectVariableRef="GetLocation3X4MResponseMsg" property="GetLocation3X4MResponse/GetLocationReply/Location/ReferralZone[1]/ReferralZoneIndicator"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="getHomeReferralZoneResponse" property="getHomeReferralZoneResponse/getHomeReferralZoneReturn/zoneType"/>
+      <map:output businessObjectVariableRef="GetLocation3X4MResponseMsg" property="GetLocation3X4MResponse/GetLocationReply/Location/ReferralZone[1]/ReferralZoneTypeAbbrevation"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="getHomeReferralZoneResponse" property="getHomeReferralZoneResponse/getHomeReferralZoneReturn/zoneName"/>
+      <map:output businessObjectVariableRef="GetLocation3X4MResponseMsg" property="GetLocation3X4MResponse/GetLocationReply/Location/ReferralZone[1]/ReferralZoneName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:custom>
+      <map:input businessObjectVariableRef="getHomeReferralZoneResponse" property="getHomeReferralZoneResponse/getHomeReferralZoneReturn/error_flag"/>
+      <map:input businessObjectVariableRef="getHomeReferralZoneResponse" property="getHomeReferralZoneResponse/getHomeReferralZoneReturn/msg"/>
+      <map:output businessObjectVariableRef="GetLocation3X4MResponseMsg" property="GetLocation3X4MResponse/GetLocationReply/StatusInformation/ErrorInformation"/>
+      <map:javaCode>java.lang.String __getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag = (java.lang.String)getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag;&#xD;
+java.lang.String __getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_msg = (java.lang.String)getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_msg;&#xD;
+java.util.List __GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_ErrorInformation = (java.util.List)GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_ErrorInformation;&#xD;
+boolean __result__2 = ei.core.map.MapUtility.isValued(__getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag);&#xD;
+if (__result__2){&#xD;
+	commonj.sdo.DataObject __result__5;&#xD;
+	{// create ErrorInformation&#xD;
+		com.ibm.websphere.bo.BOFactory factory = 
+		   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&quot;com/ibm/websphere/bo/BOFactory&quot;);
+		 __result__5 = factory.create(&quot;http://ei/core/error_information&quot;,&quot;ErrorInformation&quot;);&#xD;
+	}&#xD;
+	commonj.sdo.DataObject error = __result__5;&#xD;
+	error.setString(&quot;ErrorDescription&quot;, __getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_msg);&#xD;
+	java.lang.String __result__11 = &quot;ELGPS016&quot;;&#xD;
+	error.setString(&quot;ErrorSourceIdentifier&quot;, __result__11);&#xD;
+	error.setString(&quot;ErrorSeverityLevel&quot;, __getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag);&#xD;
+	boolean __result__15;&#xD;
+	{// add item to list&#xD;
+		__result__15 = __GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_ErrorInformation.add(error);&#xD;
+	}&#xD;
+}&#xD;
+else{&#xD;
+}&#xD;
+
+//@generated:com.ibm.wbit.activity.ui
+//&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>
+//&lt;com.ibm.wbit.activity:CompositeActivity xmi:version=&quot;2.0&quot; xmlns:xmi=&quot;http://www.omg.org/XMI&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:com.ibm.wbit.activity=&quot;http:///com/ibm/wbit/activity.ecore&quot; name=&quot;ActivityMethod&quot;>
+//  &lt;parameters name=&quot;getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag&quot; objectType=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/parameters>
+//  &lt;parameters name=&quot;getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_msg&quot; objectType=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/parameters>
+//  &lt;exceptions>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Exception&quot;/>
+//  &lt;/exceptions>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag&quot; variable=&quot;true&quot; assignable=&quot;false&quot; input=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.1/@parameters.0&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:JavaActivity&quot; name=&quot;isValued&quot; category=&quot;ei.core.map.MapUtility&quot; className=&quot;ei.core.map.MapUtility&quot; static=&quot;true&quot; memberName=&quot;isValued&quot;>
+//    &lt;parameters name=&quot;str&quot; dataInputs=&quot;//@executableElements.0/@dataOutputs.0&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.String&quot;/>
+//    &lt;/parameters>
+//    &lt;result>
+//      &lt;dataOutputs target=&quot;//@executableElements.2&quot;/>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:BranchElement&quot; dataInputs=&quot;//@executableElements.1/@result/@dataOutputs.0&quot;>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;create ErrorInformation&quot; description=&quot;create a new ErrorInformation {http://ei/core/error_information}&quot; category=&quot;Advanced Integration and BO services&quot; template=&quot;com.ibm.websphere.bo.BOFactory factory = &amp;#xA;   (com.ibm.websphere.bo.BOFactory) new com.ibm.websphere.sca.ServiceManager().locateService(&amp;quot;com/ibm/websphere/bo/BOFactory&amp;quot;);&amp;#xA; &amp;lt;%return%> factory.create(&amp;quot;http://ei/core/error_information&amp;quot;,&amp;quot;ErrorInformation&amp;quot;);&quot;>
+//        &lt;result>
+//          &lt;dataOutputs target=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.1&quot;/>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot; nillable=&quot;false&quot;/>
+//        &lt;/result>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.0/@result/@dataOutputs.0&quot; value=&quot;error&quot; localVariable=&quot;//@executableElements.2/@conditionalActivities.0/@localVariables.0&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_ErrorInformation&quot; variable=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.10/@parameters.0&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;error&quot; localVariable=&quot;//@executableElements.2/@conditionalActivities.0/@localVariables.0&quot; variable=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.10/@parameters.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_msg&quot; variable=&quot;true&quot; assignable=&quot;false&quot; input=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.5&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.4/@dataOutputs.0&quot; value=&quot;error.ErrorDescription&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;ELGPS016&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.7&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.6/@dataOutputs.0&quot; value=&quot;error.ErrorSourceIdentifier&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag&quot; variable=&quot;true&quot; assignable=&quot;false&quot; input=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.9&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.8/@dataOutputs.0&quot; value=&quot;error.ErrorSeverityLevel&quot; field=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot; nillable=&quot;false&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:LibraryActivity&quot; name=&quot;add item to list&quot; description=&quot;Add the provided Object at the end of the list&quot; category=&quot;list&quot; template=&quot;&amp;lt;%return%> &amp;lt;%list%>.add(&amp;lt;%object%>);&quot;>
+//        &lt;parameters name=&quot;list&quot; dataInputs=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.2/@dataOutputs.0&quot; displayName=&quot;list&quot;>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.util.List&quot;/>
+//        &lt;/parameters>
+//        &lt;parameters name=&quot;object&quot; dataInputs=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.3/@dataOutputs.0&quot; displayName=&quot;object&quot;>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Object&quot;/>
+//        &lt;/parameters>
+//        &lt;result name=&quot;added&quot; displayName=&quot;added&quot;>
+//          &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//        &lt;/result>
+//      &lt;/executableElements>
+//      &lt;localVariables name=&quot;error&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;ErrorInformation&quot; namespace=&quot;http://ei/core/error_information&quot;/>
+//      &lt;/localVariables>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.0 //@executableElements.2/@conditionalActivities.0/@executableElements.1&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.4 //@executableElements.2/@conditionalActivities.0/@executableElements.5&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.6 //@executableElements.2/@conditionalActivities.0/@executableElements.7&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.8 //@executableElements.2/@conditionalActivities.0/@executableElements.9&quot;/>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.2 //@executableElements.2/@conditionalActivities.0/@executableElements.3 //@executableElements.2/@conditionalActivities.0/@executableElements.10&quot;/>
+//      &lt;condition value=&quot;true&quot;/>
+//    &lt;/conditionalActivities>
+//    &lt;conditionalActivities>
+//      &lt;condition value=&quot;&quot;/>
+//    &lt;/conditionalActivities>
+//  &lt;/executableElements>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.0 //@executableElements.1 //@executableElements.2&quot;/>
+//&lt;/com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG&#xD;
+//!SMAP!*L&#xD;
+//!SMAP!2:4,1&#xD;
+//!SMAP!3:5,1&#xD;
+//!SMAP!5:6,6&#xD;
+//!SMAP!6:12,1&#xD;
+//!SMAP!10:13,1&#xD;
+//!SMAP!11:14,1&#xD;
+//!SMAP!12:15,1&#xD;
+//!SMAP!14:16,1&#xD;
+//!SMAP!15:17,4&#xD;
+//!SMAP!1000000:130,1</map:javaCode>
+    </map:custom>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:custom>
+      <map:input businessObjectVariableRef="getHomeReferralZoneResponse" property="getHomeReferralZoneResponse/getHomeReferralZoneReturn/error_flag"/>
+      <map:output businessObjectVariableRef="GetLocation3X4MResponseMsg" property="GetLocation3X4MResponse/GetLocationReply/StatusInformation/StatusCode"/>
+      <map:javaCode>java.lang.String __getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag = (java.lang.String)getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag;&#xD;
+java.lang.String __GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode = (java.lang.String)GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode;&#xD;
+boolean __result__2 = ei.core.map.MapUtility.isValued(__getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag);&#xD;
+if (__result__2){&#xD;
+	__GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode = __getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag;&#xD;
+	GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode = __GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode;&#xD;
+}&#xD;
+else{&#xD;
+	java.lang.String __result__8 = &quot;S&quot;;&#xD;
+	__GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode = __result__8;&#xD;
+	GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode = __GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode;&#xD;
+}&#xD;
+
+//@generated:com.ibm.wbit.activity.ui
+//&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>
+//&lt;com.ibm.wbit.activity:CompositeActivity xmi:version=&quot;2.0&quot; xmlns:xmi=&quot;http://www.omg.org/XMI&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:com.ibm.wbit.activity=&quot;http:///com/ibm/wbit/activity.ecore&quot; name=&quot;ActivityMethod&quot;>
+//  &lt;parameters name=&quot;getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag&quot; objectType=&quot;true&quot;>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/parameters>
+//  &lt;exceptions>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.Exception&quot;/>
+//  &lt;/exceptions>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag&quot; variable=&quot;true&quot; assignable=&quot;false&quot; input=&quot;true&quot;>
+//    &lt;dataOutputs target=&quot;//@executableElements.1/@parameters.0&quot;/>
+//    &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:JavaActivity&quot; name=&quot;isValued&quot; category=&quot;ei.core.map.MapUtility&quot; className=&quot;ei.core.map.MapUtility&quot; static=&quot;true&quot; memberName=&quot;isValued&quot;>
+//    &lt;parameters name=&quot;str&quot; dataInputs=&quot;//@executableElements.0/@dataOutputs.0&quot;>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;java.lang.String&quot;/>
+//    &lt;/parameters>
+//    &lt;result>
+//      &lt;dataOutputs target=&quot;//@executableElements.2&quot;/>
+//      &lt;type xsi:type=&quot;com.ibm.wbit.activity:JavaElementType&quot; name=&quot;boolean&quot;/>
+//    &lt;/result>
+//  &lt;/executableElements>
+//  &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:BranchElement&quot; dataInputs=&quot;//@executableElements.1/@result/@dataOutputs.0&quot;>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;getHomeReferralZoneResponse_getHomeReferralZoneResponse_getHomeReferralZoneReturn_error_flag&quot; variable=&quot;true&quot; assignable=&quot;false&quot; input=&quot;true&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.0/@dataOutputs.0&quot; value=&quot;GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.2/@conditionalActivities.0/@executableElements.0 //@executableElements.2/@conditionalActivities.0/@executableElements.1&quot;/>
+//      &lt;condition value=&quot;true&quot;/>
+//    &lt;/conditionalActivities>
+//    &lt;conditionalActivities>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; value=&quot;&amp;quot;S&amp;quot;&quot; assignable=&quot;false&quot;>
+//        &lt;dataOutputs target=&quot;//@executableElements.2/@conditionalActivities.1/@executableElements.1&quot;/>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableElements xsi:type=&quot;com.ibm.wbit.activity:Expression&quot; dataInputs=&quot;//@executableElements.2/@conditionalActivities.1/@executableElements.0/@dataOutputs.0&quot; value=&quot;GetLocation3X4MResponseMsg_GetLocation3X4MResponse_GetLocationReply_StatusInformation_StatusCode&quot; variable=&quot;true&quot;>
+//        &lt;type xsi:type=&quot;com.ibm.wbit.activity:XSDElementType&quot; name=&quot;string&quot; namespace=&quot;http://www.w3.org/2001/XMLSchema&quot;/>
+//      &lt;/executableElements>
+//      &lt;executableGroups executableElements=&quot;//@executableElements.2/@conditionalActivities.1/@executableElements.0 //@executableElements.2/@conditionalActivities.1/@executableElements.1&quot;/>
+//      &lt;condition value=&quot;&quot;/>
+//    &lt;/conditionalActivities>
+//  &lt;/executableElements>
+//  &lt;executableGroups executableElements=&quot;//@executableElements.0 //@executableElements.1 //@executableElements.2&quot;/>
+//&lt;/com.ibm.wbit.activity:CompositeActivity>
+//@generated:end
+//!SMAP!*S WBIACTDBG&#xD;
+//!SMAP!*L&#xD;
+//!SMAP!2:3,1&#xD;
+//!SMAP!3:4,1&#xD;
+//!SMAP!6:5,2&#xD;
+//!SMAP!8:9,1&#xD;
+//!SMAP!9:10,2&#xD;
+//!SMAP!1000000:71,1</map:javaCode>
+    </map:custom>
+  </map:propertyMap>
+</map:businessObjectMap>

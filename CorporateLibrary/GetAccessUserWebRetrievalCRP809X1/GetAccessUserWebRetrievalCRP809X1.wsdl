@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="GetAccessUserWebRetrievalCRP809X1" targetNamespace="http://ei/corporate/get_access_user_web_retrieval_crp809x1" xmlns:bons2="http://ei/corporate/get_producer_identifier_list_reply_crp809x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/get_access_user_web_retrieval_crp809x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/get_access_user_web_retrieval_crp809x1" xmlns:bons0="http://ei/corporate/get_producer_identifier_list_request_crp809x1">
+            <xsd:import namespace="http://ei/corporate/get_producer_identifier_list_request_crp809x1" schemaLocation="GetProducerIdentifierListRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_producer_identifier_list_reply_crp809x1" schemaLocation="GetProducerIdentifierListReply.xsd"/>
+      <xsd:element name="GetProducerIdentifierList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerIdentifierListRequest" nillable="true" type="bons0:GetProducerIdentifierListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerIdentifierListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerIdentifierListReply" nillable="true" type="bons2:GetProducerIdentifierListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerIdentifierListRequestMsg">
+    <wsdl:part element="tns:GetProducerIdentifierList" name="GetProducerIdentifierListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerIdentifierListResponseMsg">
+    <wsdl:part element="tns:GetProducerIdentifierListResponse" name="GetProducerIdentifierListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerIdentifierList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="GetAccessUserWebRetrievalCRP809X1">
+    <wsdl:operation name="GetProducerIdentifierList">
+      <wsdl:input message="tns:GetProducerIdentifierListRequestMsg" name="GetProducerIdentifierListRequest"/>
+      <wsdl:output message="tns:GetProducerIdentifierListResponseMsg" name="GetProducerIdentifierListResponse"/>
+            <wsdl:fault message="tns:GetProducerIdentifierList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

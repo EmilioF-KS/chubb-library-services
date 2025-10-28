@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_department_list_reply_crp15x1"
+	xmlns:bons0="http://ei/core/departmentx1">
+	<xsd:import schemaLocation="../Schemas/DepartmentX1.xsd"
+		namespace="http://ei/core/departmentx1">
+	</xsd:import>
+	<xsd:complexType name="GetDepartmentListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="Department"
+				type="bons0:Department" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

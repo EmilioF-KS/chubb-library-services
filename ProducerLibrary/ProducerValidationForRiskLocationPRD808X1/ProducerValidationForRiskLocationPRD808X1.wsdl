@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="ProducerValidationForRiskLocationPRD808X1" targetNamespace="http://ei/producer/validate_producer_for_risk_location_prd808x1" xmlns:bons1="http://ei/producer/validate_producer_for_risk_location_request_prd808x1" xmlns:bons2="http://ei/producer/validate_producer_for_risk_location_reply_prd808x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/producer/validate_producer_for_risk_location_with_license_list_request_prd808x1" xmlns:bons5="http://ei/producer/validate_producer_for_risk_location_with_license_list_reply_prd808x1" xmlns:tns="http://ei/producer/validate_producer_for_risk_location_prd808x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/validate_producer_for_risk_location_prd808x1">
+            <xsd:import namespace="http://ei/producer/validate_producer_for_risk_location_with_license_list_reply_prd808x1" schemaLocation="ValidateProducerForRiskLocationWithLicenseListReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/validate_producer_for_risk_location_with_license_list_request_prd808x1" schemaLocation="ValidateProducerForRiskLocationWithLicenseListRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/producer/validate_producer_for_risk_location_reply_prd808x1" schemaLocation="ValidateProducerForRiskLocationReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/validate_producer_for_risk_location_request_prd808x1" schemaLocation="ValidateProducerForRiskLocationRequest.xsd"/>
+      <xsd:element name="ValidateProducerForRiskLocation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerForRiskLocationRequest" nillable="true" type="bons1:ValidateProducerForRiskLocationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ValidateProducerForRiskLocationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerForRiskLocationReply" nillable="true" type="bons2:ValidateProducerForRiskLocationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+            <xsd:element name="ValidateProducerForRiskLocationWithLicenseList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerForRiskLocationWithLicenseListRequest" nillable="true" type="bons4:ValidateProducerForRiskLocationWithLicenseListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="ValidateProducerForRiskLocationWithLicenseListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerForRiskLocationWithLicenseListReply" nillable="true" type="bons5:ValidateProducerForRiskLocationWithLicenseListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="ValidateProducerForRiskLocationRequestMsg">
+    <wsdl:part element="tns:ValidateProducerForRiskLocation" name="ValidateProducerForRiskLocationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerForRiskLocationResponseMsg">
+    <wsdl:part element="tns:ValidateProducerForRiskLocationResponse" name="ValidateProducerForRiskLocationResult"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerForRiskLocation_SimpleFaultReplyValidateProducerForRiskLocationFault1Msg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReplyValidateProducerForRiskLocationFault"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerForRiskLocationWithLicenseListRequestMsg">
+    <wsdl:part element="tns:ValidateProducerForRiskLocationWithLicenseList" name="ValidateProducerForRiskLocationWithLicenseListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerForRiskLocationWithLicenseListResponseMsg">
+    <wsdl:part element="tns:ValidateProducerForRiskLocationWithLicenseListResponse" name="ValidateProducerForRiskLocationWithLicenseListResult"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerForRiskLocationWithLicenseList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerValidationForRiskLocationPRD808X1">
+    <wsdl:operation name="ValidateProducerForRiskLocation">
+      <wsdl:input message="tns:ValidateProducerForRiskLocationRequestMsg" name="ValidateProducerForRiskLocationRequest"/>
+      <wsdl:output message="tns:ValidateProducerForRiskLocationResponseMsg" name="ValidateProducerForRiskLocationResponse"/>
+            <wsdl:fault message="tns:ValidateProducerForRiskLocation_SimpleFaultReplyValidateProducerForRiskLocationFault1Msg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+        <wsdl:operation name="ValidateProducerForRiskLocationWithLicenseList">
+      <wsdl:input message="tns:ValidateProducerForRiskLocationWithLicenseListRequestMsg" name="ValidateProducerForRiskLocationWithLicenseListRequest"/>
+      <wsdl:output message="tns:ValidateProducerForRiskLocationWithLicenseListResponseMsg" name="ValidateProducerForRiskLocationWithLicenseListResponse"/>
+            <wsdl:fault message="tns:ValidateProducerForRiskLocationWithLicenseList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

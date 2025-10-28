@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ProducerSpecialArrangementRetrievalPRD5X2" targetNamespace="http://ei/producer/producer_special_arrangement_retrieval_prd5x2" xmlns:bons1="http://ei/producer/pd05q1msgrequest" xmlns:tns="http://ei/producer/producer_special_arrangement_retrieval_prd5x2" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_special_arrangement_retrieval_prd5x2" xmlns:bons0="http://ei/producer/pd05p1msgreply">
+            <xsd:import namespace="http://ei/producer/pd05p1msgreply" schemaLocation="PD05P1MSGREPLY.xsd"/>
+      <xsd:import namespace="http://ei/producer/pd05q1msgrequest" schemaLocation="PD05Q1MSGREQUEST.xsd"/>
+      <xsd:element name="GetProducerSpecialArrangement5X2">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PD05Q1MSGREQUEST" nillable="true" type="bons1:PD05Q1MSGREQUEST"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerSpecialArrangement5X2Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PD05P1MSGREPLY" nillable="true" type="bons0:PD05P1MSGREPLY"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerSpecialArrangement5X2RequestMsg">
+    <wsdl:part element="tns:GetProducerSpecialArrangement5X2" name="GetProducerSpecialArrangement5X2Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerSpecialArrangement5X2ResponseMsg">
+    <wsdl:part element="tns:GetProducerSpecialArrangement5X2Response" name="GetProducerSpecialArrangement5X2Result"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerSpecialArrangementRetrievalPRD5X2">
+    <wsdl:operation name="GetProducerSpecialArrangement5X2">
+      <wsdl:input message="tns:GetProducerSpecialArrangement5X2RequestMsg" name="GetProducerSpecialArrangement5X2Request"/>
+      <wsdl:output message="tns:GetProducerSpecialArrangement5X2ResponseMsg" name="GetProducerSpecialArrangement5X2Response"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

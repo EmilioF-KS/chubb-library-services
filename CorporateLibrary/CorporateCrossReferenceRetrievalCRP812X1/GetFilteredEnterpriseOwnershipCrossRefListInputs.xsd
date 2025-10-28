@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/corporate/get_filtered_enterprise_ownership_cross_ref_list_inputs_crp812x1">
+	<xsd:complexType name="GetFilteredEnterpriseOwnershipCrossRefListInputs">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="MessageSequenceNumber" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>&lt;br /&gt;
+&lt;p&gt;
+    This element is used to order an list of items within an XML message.
+&lt;/p&gt;</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SourceSystemEnterpriseOwnershipCode" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>&lt;br /&gt;
+&lt;br /&gt;
+&lt;p&gt;
+    This element describes the regulatory system under which a company is organized and operated, as it is known by the
+    source system.
+&lt;/p&gt;</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

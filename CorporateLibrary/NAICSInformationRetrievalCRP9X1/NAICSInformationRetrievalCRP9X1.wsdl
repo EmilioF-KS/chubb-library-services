@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons0="http://ei/corporate/naics_information_retrieval_crp9x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons5="http://ei/core/naics_information" xmlns:tns="http://ei/corporate/naics_information_retrieval_crp9x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="NAICSInformationRetrievalCRP9X1" targetNamespace="http://ei/corporate/naics_information_retrieval_crp9x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/corporate/get_naics_information_list_reply_crp9x1" xmlns:bons2="http://ei/corporate/naics_information_retrieval_crp9x1" xmlns:tns="http://ei/corporate/naics_information_retrieval_crp9x1" targetNamespace="http://ei/corporate/naics_information_retrieval_crp9x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons5="http://ei/core/naics_information" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/corporate/get_naics_information_list_reply_crp9x1" schemaLocation="GetNAICSInformationListReply.xsd"/>
+            <xsd:import namespace="http://ei/core/naics_information" schemaLocation="../Schemas/NAICSInformation.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetNAICSInformationList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetNAICSInformationListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetNAICSInformationListReply" nillable="true" type="bons0:GetNAICSInformationListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetNAICSInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+                        <xsd:element name="NAICSCode" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element identifies a category of business as defined by the United States, Mexican, and Canadian governments. &#13;
+The E1T00611 Corporate Table contains valid values for this element in the "NAICS_C" column.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+                        <xsd:element name="NAICSName" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation> This element identifies a category of business as defined by the United States, Mexican, and Canadian governments. &#13;
+The E1T00611 Corporate Table contains valid values for this element in the "NAICS_NA" column.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+                        <xsd:element name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetNAICSInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="NAICSInformation" nillable="true" type="bons5:NAICSInformation"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetNAICSInformationListRequestMsg">
+    <wsdl:part element="tns:GetNAICSInformationList" name="GetNAICSInformationListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetNAICSInformationListResponseMsg">
+    <wsdl:part element="tns:GetNAICSInformationListResponse" name="GetNAICSInformationListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetNAICSInformationRequestMsg">
+    <wsdl:part element="tns:GetNAICSInformation" name="GetNAICSInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetNAICSInformationResponseMsg">
+    <wsdl:part element="tns:GetNAICSInformationResponse" name="GetNAICSInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetNAICSInformationList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetNAICSInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="NAICSInformationRetrievalCRP9X1">
+    <wsdl:operation name="GetNAICSInformation">
+            <wsdl:input message="tns:GetNAICSInformationRequestMsg" name="GetNAICSInformationRequest"/>
+            <wsdl:output message="tns:GetNAICSInformationResponseMsg" name="GetNAICSInformationResponse"/>
+      <wsdl:fault message="tns:GetNAICSInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+     <wsdl:operation name="GetNAICSInformationList">
+      <wsdl:input message="tns:GetNAICSInformationListRequestMsg" name="GetNAICSInformationListRequest"/>
+      <wsdl:output message="tns:GetNAICSInformationListResponseMsg" name="GetNAICSInformationListResponse"/>
+      <wsdl:fault message="tns:GetNAICSInformationList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/corporate/resource"
+	targetNamespace="http://ei/corporate/assigned_resource">
+	<xsd:import namespace="http://ei/corporate/resource"
+		schemaLocation="Resource.xsd" />
+	<xsd:complexType name="AssignedResource">
+		<xsd:complexContent>
+			<xsd:extension base="bons0:Resource">
+				<xsd:sequence>					<xsd:element minOccurs="0" name="OfferingNumber"
+						type="xsd:string">
+						<xsd:annotation>
+							<xsd:documentation>					
+This element is a unique identifier for each policy or submission in the Client / WIP system.
+							</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>					<xsd:element minOccurs="0" name="CPRoleCode"
+						type="xsd:string">
+						<xsd:annotation><xsd:documentation>This element identifies the function or position a specific contract partcipant may play on a policy offering and/or service offering.
+The E1T00771 Corporate Table contains valid values for this element in the &quot;CNTRCT_PRTC_ROL_C&quot; column. 
+</xsd:documentation></xsd:annotation>
+					</xsd:element>
+					<xsd:element minOccurs="0" name="CPRoleAbbreviation"
+						type="xsd:string"><xsd:annotation><xsd:documentation>This element is the role abbreviation for the name of the role of the Insured.
+The E1T00771 Corporate Table contains valid values for this element in the &quot;CNTRCT_PRTC_ROL_AB&quot; column. 
+				</xsd:documentation></xsd:annotation>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/get_commission_rates_request_prd807x1p"
+	xmlns:bons0="http://ei/producer/get_producer_commission_rates_inputs_prd807x1p">
+	<xsd:import schemaLocation="GetProducerCommissionRatesInputs.xsd"
+		namespace="http://ei/producer/get_producer_commission_rates_inputs_prd807x1p">
+	</xsd:import>
+	<xsd:complexType name="GetProducerCommissionRatesRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0"
+				name="GetProducerCommissionRatesInputs"
+				type="bons0:GetProducerCommissionRatesInputs"
+				maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="1" name="ProducerNumber"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is a Chubb ID number for an agent or broker
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;AGT_N&quot; column.
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="ProducerSubNumber"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element identifies a subdivision of business within an agent or broker.
+This also known as Sub Agent Number or Sub Producer Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the &quot;SUB_AGT_N&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AsOfDate"
+				type="xsd:date">
+				<xsd:annotation><xsd:documentation>This element contains the search start date.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BookingEntryTypeCode"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains a code identifying the type of financial booking transaction being processed.
+The E1T00271 Corporate Table contains valid values for this element in the &quot;ENT_TY_C&quot; column and the rows relevant to booking.
+
+
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="InsurerNumber"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element specifies the code for an indivdual company that issues policies within The Chubb Insurance Group (also known as Writing Company Code). 
+The E1T00011 Corporate Table contains valid values for this element in the &quot;WTE_CO_C&quot; column. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

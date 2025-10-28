@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/producer/get_producer_cross_reference_reply_prd6x1b" xmlns:bons0="http://ei/core/status_informationx2" xmlns:bons1="http://ei/producer/producer_cross_reference">
+	<xsd:import namespace="http://ei/producer/producer_cross_reference" schemaLocation="../Schemas/ProducerCrossReference.xsd">
+	</xsd:import>
+	<xsd:import namespace="http://ei/core/status_informationx2" schemaLocation="../Schemas/StatusInformationX2.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetProducerCrossReferenceReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerCrossReference" type="bons1:ProducerCrossReference">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation" type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_automated_renewal_type_reply_crp805x1">
+	<xsd:complexType name="GetAutomatedRenewalTypeReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0"
+				name="AutomatedRenewalTypeAbbreviation" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0"
+				name="AutomatedRenewalTypeShortName" type="xsd:string">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AutomatedRenewalTypeName"
+				type="xsd:string">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/location/get_address_list_request_loc4x1" xmlns:bons2="http://ei/location/get_address_list_reply_loc4x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/location/address_retrieval_loc4x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AddressRetrievalLOC4X1" targetNamespace="http://ei/location/address_retrieval_loc4x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/address_retrieval_loc4x1" xmlns:bons1="http://ei/location/get_address_list_request_loc4x1" xmlns:bons2="http://ei/location/get_address_list_reply_loc4x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/location/address_retrieval_loc4x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/location/get_address_list_reply_loc4x1" schemaLocation="GetAddressListReply.xsd"/>
+      <xsd:import namespace="http://ei/location/get_address_list_request_loc4x1" schemaLocation="GetAddressListRequest.xsd"/>
+      <xsd:element name="GetAddressList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetAddressListRequest" nillable="true" type="bons1:GetAddressListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetAddressListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetAddressListReply" nillable="true" type="bons2:GetAddressListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetAddressListRequestMsg">
+    <wsdl:part element="tns:GetAddressList" name="GetAddressListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetAddressListResponseMsg">
+    <wsdl:part element="tns:GetAddressListResponse" name="GetAddressListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetAddressList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="AddressRetrievalLOC4X1">
+    <wsdl:operation name="GetAddressList">
+      <wsdl:input message="tns:GetAddressListRequestMsg" name="GetAddressListRequest"/>
+      <wsdl:output message="tns:GetAddressListResponseMsg" name="GetAddressListResponse"/>
+      <wsdl:fault message="tns:GetAddressList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

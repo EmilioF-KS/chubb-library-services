@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:bons0="http://ei/core/naics_information" targetNamespace="http://ei/corporate/get_naics_information_list_reply_crp9x1">
+	<xsd:import namespace="http://ei/core/naics_information" schemaLocation="../Schemas/NAICSInformation.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetNAICSInformationListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="NAICSInformation" type="bons0:NAICSInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="USFloodInformationRetrievalLOC807X1" targetNamespace="http://ei/location/us_flood_information_retrieval_loc807x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/location/get_us_flood_information_request_loc807x1" xmlns:bons3="http://ei/location/get_us_flood_information_reply_loc807x1" xmlns:tns="http://ei/location/us_flood_information_retrieval_loc807x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/us_flood_information_retrieval_loc807x1">
+            <xsd:import namespace="http://ei/location/get_us_flood_information_reply_loc807x1" schemaLocation="GetUSFloodInformationReply.xsd"/>
+            <xsd:import namespace="http://ei/location/get_us_flood_information_request_loc807x1" schemaLocation="GetUSFloodInformationRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:element name="GetUSFloodInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSFloodInformationRequest" nillable="true" type="bons2:GetUSFloodInformationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUSFloodInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSFloodInformationReply" nillable="true" type="bons3:GetUSFloodInformationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUSFloodInformationRequestMsg">
+    <wsdl:part element="tns:GetUSFloodInformation" name="GetUSFloodInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSFloodInformationResponseMsg">
+    <wsdl:part element="tns:GetUSFloodInformationResponse" name="GetUSFloodInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSFloodInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="USFloodInformationRetrievalLOC807X1">
+    <wsdl:operation name="GetUSFloodInformation">
+      <wsdl:input message="tns:GetUSFloodInformationRequestMsg" name="GetUSFloodInformationRequest"/>
+      <wsdl:output message="tns:GetUSFloodInformationResponseMsg" name="GetUSFloodInformationResponse"/>
+            <wsdl:fault message="tns:GetUSFloodInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

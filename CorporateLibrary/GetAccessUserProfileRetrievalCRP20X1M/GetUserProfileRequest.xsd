@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema targetNamespace="http://ei/corporate/get_user_profile_request_crp20x1m" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:complexType name="GetUserProfileRequest">
+		<xsd:annotation>
+      <xsd:documentation>This element specifies which options the consumer wants executed on this service.   
+For exampe, this will be coud be used for enrichment.</xsd:documentation>
+    </xsd:annotation>
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ExternalUserId" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element contains the the user id assigned to a user who needs to access systems from outside Chubb's network.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PersonGIN" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element contains a generated identification number associated with a person's External User Id.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="AdditionalOptionsText" type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element specifies which options the consumer wants executed on this service.   
+For example, this will be coud be used for enrichment.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AsOfDate" type="xsd:date">
+        <xsd:annotation>
+          <xsd:documentation>This element contains the search start date.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="EmailAddress" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>This element contains a person's e-mail address.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

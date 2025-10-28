@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="GetAccessProducerRetrievalCRP815X1" targetNamespace="http://ei/corporate/get_access_producer_retrieval_crp815x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_producer_list_reply_crp815x1" xmlns:bons3="http://ei/corporate/get_producer_list_request_crp815x1" xmlns:tns="http://ei/corporate/get_access_producer_retrieval_crp815x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/get_access_producer_retrieval_crp815x1">
+            <xsd:import namespace="http://ei/corporate/get_producer_list_request_crp815x1" schemaLocation="GetProducerListRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_producer_list_reply_crp815x1" schemaLocation="GetProducerListReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetProducerList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerListRequest" nillable="true" type="bons3:GetProducerListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProducerListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProducerListReply" nillable="true" type="bons2:GetProducerListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProducerListRequestMsg">
+    <wsdl:part element="tns:GetProducerList" name="GetProducerListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerListResponseMsg">
+    <wsdl:part element="tns:GetProducerListResponse" name="GetProducerListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProducerList_SimpleFaultMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFault"/>
+  </wsdl:message>
+    <wsdl:portType name="GetAccessProducerRetrievalCRP815X1">
+    <wsdl:operation name="GetProducerList">
+      <wsdl:input message="tns:GetProducerListRequestMsg" name="GetProducerListRequest"/>
+      <wsdl:output message="tns:GetProducerListResponseMsg" name="GetProducerListResponse"/>
+      <wsdl:fault message="tns:GetProducerList_SimpleFaultMsg" name="SimpleFault"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

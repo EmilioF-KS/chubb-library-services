@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ei/producer/validate_producer_by_transaction_reply_prd809x1m" xmlns:bons1="http://ei/core/status_informationx1" xmlns:bons2="http://ei/producer/extended_producerx4">
+
+	<xsd:import namespace="http://ei/producer/extended_producerx4" schemaLocation="../Schemas/ExtendedProducerX4.xsd">
+	</xsd:import>
+	<xsd:import namespace="http://ei/core/status_informationx1" schemaLocation="../Schemas/StatusInformationX1.xsd">
+	</xsd:import>
+
+	<xsd:complexType name="ValidateProducerByTransactionReply">
+		<xsd:sequence>
+
+			<xsd:element minOccurs="0" name="ProducerFoundIndicator" type="xsd:boolean">
+				<xsd:annotation>
+          <xsd:documentation>This element indicates if the Producer sent in by the consumer was found.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerValidIndicator" type="xsd:boolean">
+				<xsd:annotation>
+          <xsd:documentation>This element indicates if the Producer sent in by the consumer is valid.  </xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ProducerReplacedIndicator" type="xsd:boolean">
+				<xsd:annotation>
+          <xsd:documentation>This element indicates if the Producer sent in by the consumer has been replaced with the Cancel and Use Producer.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="ExtendedProducer" type="bons2:ExtendedProducer">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation" type="bons1:StatusInformation">
+			</xsd:element>
+
+
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

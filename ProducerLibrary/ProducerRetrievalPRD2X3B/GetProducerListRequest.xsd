@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/get_producer_list_request_prd2x3b"
+	xmlns:bons0="http://ei/producer/get_producer_list_inputs_prd2x3b">
+	<xsd:import schemaLocation="GetProducerListInputs.xsd"
+		namespace="http://ei/producer/get_producer_list_inputs_prd2x3b">
+	</xsd:import>
+	<xsd:complexType name="GetProducerListRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="GetProducerListInputs"
+				type="bons0:GetProducerListInputs" maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" maxOccurs="unbounded"
+				name="AdditionalOptionsText" type="xsd:string"><xsd:annotation><xsd:documentation>This element specifies which options the consumers wants executed on this service.   For exampe, this will be coud be used for enrichment.
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

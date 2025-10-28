@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ProducerSpecialArrangementRetrievalPRD5X1Http" targetNamespace="http://ei/producer/producer_special_arrangement_retrieval_prd5x1_http" xmlns:Port_0="http://ei/producer/producer_special_arrangement_retrieval_prd5x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/producer/producer_special_arrangement_retrieval_prd5x1_http" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import location="ProducerSpecialArrangementRetrievalPRD5X1.wsdl" namespace="http://ei/producer/producer_special_arrangement_retrieval_prd5x1"/>
+  <wsdl:binding name="ProducerSpecialArrangementRetrievalPRD5X1HttpBinding" type="Port_0:ProducerSpecialArrangementRetrievalPRD5X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetProducerSpecialArrangement">
+      <soap:operation soapAction="GetProducerSpecialArrangement"/>
+      <wsdl:input name="GetProducerSpecialArrangementRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetProducerSpecialArrangementResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ProducerSpecialArrangementRetrievalPRD5X1HttpService">
+    <wsdl:port binding="this:ProducerSpecialArrangementRetrievalPRD5X1HttpBinding" name="ProducerSpecialArrangementRetrievalPRD5X1HTTP_ProducerSpecialArrangementRetrievalPRD5X1HttpPort">
+      <soap:address location="http://EIPRODSPECARNGRETPRD5X1-ut/Producer2ServicesWeb/sca/ProducerSpecialArrangementRetrievalPRD5X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

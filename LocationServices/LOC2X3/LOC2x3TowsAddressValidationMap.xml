@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<body xmlns:httpsca="http://www.ibm.com/xmlns/prod/websphere/http/sca/6.1.0" xmlns:mq="http://www.ibm.com/xmlns/prod/websphere/mq/sca/6.0.0" xmlns:p="http://ei/core/simplefault" xmlns:p1="http://ei/location/standardize_address_list_reply_loc2x3m" xmlns:p2="http://ei/location/standardize_address_list_outputs_loc2x3m" xmlns:p3="http://ei/core/status_informationx1" xmlns:p4="http://ei/core/error" xmlns:p5="http://ei/core/standardized_addressx5" xmlns:p6="http://ei/core/addressx5" xmlns:p7="http://ei/location/standardize_address_list_request_loc2x3m" xmlns:p8="http://ei/location/standardize_address_list_inputs_loc2x3m" xmlns:smo="http://www.ibm.com/websphere/sibx/smo/v6.0.1" xmlns:tns="http://ei/location/address_standardization_loc2x3m" xmlns:tns1="http://www.w3.org/2005/08/addressing" xmlns:tns2="http://www.w3.org/2003/05/soap-envelope" xmlns:tns_1="wsdl.http://ei/location/address_standardization_loc2x3m" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="foo.xsd">
+  <tns:StandardizeAddressList2X3M>
+    <StandardizeAddressListRequest>
+      <StandardizeAddressListInputs>
+        <AddressSequenceNumber>0</AddressSequenceNumber>
+        <StandardizedAddress>
+          <AddressLine1>AddressLine1</AddressLine1>
+          <AddressLine2>AddressLine2</AddressLine2>
+          <AddressLine3>AddressLine3</AddressLine3>
+          <CityName>CityName</CityName>
+          <CountyName>CountyName</CountyName>
+          <StateOrProvinceCode>StateOrProvinceCode</StateOrProvinceCode>
+          <StateOrProvinceName>New Jersey</StateOrProvinceName>
+          <StateOrProvinceAbbreviation>StateOrProvinceAbbreviation</StateOrProvinceAbbreviation>
+          <PostalStateAbbreviation>PostalStateAbbreviation</PostalStateAbbreviation>
+          <PostalCode>PostalCode</PostalCode>
+          <CountryCode>CountryCode</CountryCode>
+          <CountryName>CountryName</CountryName>
+          <CountryAbbreviation>CountryAbbreviation</CountryAbbreviation>
+          <ISOCountryCode>ISOCountryCode</ISOCountryCode>
+          <LocationPlaceCode>LocationPlaceCode</LocationPlaceCode>
+          <POBoxIndicator>true</POBoxIndicator>
+          <Zip4Code>Zip4Code</Zip4Code>
+          <POBoxNumber>POBoxNumber</POBoxNumber>
+          <ZipCodeFirst5>ZipCodeFirst5</ZipCodeFirst5>
+          <BuildingName>BuildingName</BuildingName>
+          <StreetNumber>StreetNumber</StreetNumber>
+          <PreDirectionalAbbreviation>PreDirectionalAbbreviation</PreDirectionalAbbreviation>
+          <StreetName>StreetName</StreetName>
+          <StreetSuffixAbbreviation>StreetSuffixAbbreviation</StreetSuffixAbbreviation>
+          <PostDirectionalAbbreviation>PostDirectionalAbbreviation</PostDirectionalAbbreviation>
+          <AddressUnitNumber>AddressUnitNumber</AddressUnitNumber>
+          <AddressUnitTypeAbbreviation>AddressUnitTypeAbbreviation</AddressUnitTypeAbbreviation>
+          <DeliveryPointNumber>DeliveryPointNumber</DeliveryPointNumber>
+          <Latitude>Latitude</Latitude>
+          <Longitude>Longitude</Longitude>
+          <FIPSCountyCode>FIPSCountyCode</FIPSCountyCode>
+          <FIPSStateCode>FIPSStateCode</FIPSStateCode>
+          <EnclosingPostalCode>EnclosingPostalCode</EnclosingPostalCode>
+          <GeoCodingStatusCode>GeoCodingStatusCode</GeoCodingStatusCode>
+        </StandardizedAddress>
+      </StandardizeAddressListInputs>
+      <ProcessClassificationName>ProcessClassificationName</ProcessClassificationName>
+      <ProcessClassificationCode>ProcessClassificationCode</ProcessClassificationCode>
+      <UserId>UserId</UserId>
+      <SystemId>SystemId</SystemId>
+      <ServiceConsumerSystemId>ServiceConsumerSystemId</ServiceConsumerSystemId>
+      <DataSourceOptionsText>DataSourceOptionsText</DataSourceOptionsText>
+    </StandardizeAddressListRequest>
+  </tns:StandardizeAddressList2X3M>
+</body>

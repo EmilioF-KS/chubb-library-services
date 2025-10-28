@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema targetNamespace="http://ei/core/schedule_job_request_sas2x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/core/processing_option">
+	<xsd:import schemaLocation="../Schemas/ProcessingOption.xsd"
+		namespace="http://ei/core/processing_option">
+	</xsd:import>
+	<xsd:complexType name="ScheduleJobRequest">
+		<xsd:sequence>
+
+			<xsd:element minOccurs="0" name="ProcessingOption"
+				type="bons0:ProcessingOption" maxOccurs="unbounded">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="UserId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element is used to sign on to an application.  
+This is also known as RACFId.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="SystemId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies internal/external sources of information.
+This is also known as the System Source Code. 
+The Corporate table E1T00871 contains the valid values for this element in the &quot;SYS_SRC_C&quot;  column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="JobName"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element contains the name that is used to identify the job and/or report.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="JobSecurityKeyId"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element contains the key associated to job name that is needed to invoke the job.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

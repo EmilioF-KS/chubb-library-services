@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dto.rand.chubb.com" xmlns:tns="http://dto.rand.chubb.com" elementFormDefault="qualified">
+
+
+
+    <complexType name="AtdInfo">
+    	<sequence>
+    		<element name="changeEffectiveDate" type="date"></element>
+    		<element name="inspectionTerritoryCode1" type="string"></element>
+    		<element name="inspectionTerritoryCode2" type="string"></element>
+    		<element name="inspectionTerritoryCode3" type="string"></element>
+    	</sequence>
+    </complexType>
+</schema>

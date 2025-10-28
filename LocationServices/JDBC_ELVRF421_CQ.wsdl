@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="JDBC_ELVRF421_CQ.wsdl" targetNamespace="http://LocationServices/JDBC_ELVRF421_CQ" xmlns:bons1="http://www.ibm.com/xmlns/prod/websphere/j2ca/jdbc/jdbc_elvrf421_cq" xmlns:bons2="http://www.ibm.com/xmlns/prod/websphere/j2ca/jdbc/jdbc_elvrf421_cqcontainer" xmlns:bons3="http://com/ibm/j2ca/fault/afcfault" xmlns:tns="http://LocationServices/JDBC_ELVRF421_CQ" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <wsdl:types>
+    <xsd:schema elementFormDefault="qualified" targetNamespace="http://com/ibm/j2ca/fault/afcfault">
+      <xsd:include schemaLocation="RecordNotFoundFault.xsd"/>
+      <xsd:include schemaLocation="MatchesExceededLimitFault.xsd"/>
+    </xsd:schema>
+    <xsd:schema elementFormDefault="qualified" targetNamespace="http://LocationServices/JDBC_ELVRF421_CQ" xmlns:bons4="http://com/ibm/j2ca/fault/afcfault">
+            <xsd:import namespace="http://com/ibm/j2ca/fault/afcfault" schemaLocation="RecordNotFoundFault.xsd"/>
+            <xsd:import namespace="http://com/ibm/j2ca/fault/afcfault" schemaLocation="MatchesExceededLimitFault.xsd"/>
+            <xsd:import namespace="http://www.ibm.com/xmlns/prod/websphere/j2ca/jdbc/jdbc_elvrf421_cq" schemaLocation="LOC804X1/JDBC_ELVRF421_CQ.xsd"/>
+            <xsd:import namespace="http://www.ibm.com/xmlns/prod/websphere/j2ca/jdbc/jdbc_elvrf421_cqcontainer" schemaLocation="LOC804X1/JDBC_ELVRF421_CQContainer.xsd"/>
+            <xsd:import namespace="http://com/ibm/j2ca/fault/afcfault"/>
+      <xsd:import namespace="http://www.ibm.com/xmlns/prod/websphere/j2ca/jdbc/jdbc_elvrf421_cqcontainer" schemaLocation="LOC804X1/JDBC_ELVRF421_CQContainer.xsd"/>
+      <xsd:import namespace="http://www.ibm.com/xmlns/prod/websphere/j2ca/jdbc/jdbc_elvrf421_cq" schemaLocation="LOC804X1/JDBC_ELVRF421_CQ.xsd"/>
+      <xsd:element name="retrieveallJDBC_ELVRF421_CQ">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="retrieveallJDBC_ELVRF421_CQInput" type="bons1:JDBC_ELVRF421_CQ"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="retrieveallJDBC_ELVRF421_CQResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="retrieveallJDBC_ELVRF421_CQOutput" type="bons2:JDBC_ELVRF421_CQContainer"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="RecordNotFoundFault_element" nillable="true" type="bons4:RecordNotFoundFault"/>
+      <xsd:element name="MatchesExceededLimitFault_element" nillable="true" type="bons4:MatchesExceededLimitFault"/>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="retrieveallJDBC_ELVRF421_CQRequestMsg">
+    <wsdl:part element="tns:retrieveallJDBC_ELVRF421_CQ" name="retrieveallJDBC_ELVRF421_CQParameters"/>
+  </wsdl:message>
+  <wsdl:message name="retrieveallJDBC_ELVRF421_CQResponseMsg">
+    <wsdl:part element="tns:retrieveallJDBC_ELVRF421_CQResponse" name="retrieveallJDBC_ELVRF421_CQResult"/>
+  </wsdl:message>
+  <wsdl:message name="retrieveallJDBC_ELVRF421_CQRecordNotFoundFaultMsg">
+    <wsdl:part element="tns:RecordNotFoundFault_element" name="RecordNotFoundFault"/>
+  </wsdl:message>
+  <wsdl:message name="retrieveallJDBC_ELVRF421_CQMatchesExceededLimitFaultMsg">
+    <wsdl:part element="tns:MatchesExceededLimitFault_element" name="MatchesExceededLimitFault"/>
+  </wsdl:message>
+  <wsdl:portType name="JDBC_ELVRF421_CQ">
+    <wsdl:operation name="retrieveallJDBC_ELVRF421_CQ">
+      <wsdl:input message="tns:retrieveallJDBC_ELVRF421_CQRequestMsg" name="retrieveallJDBC_ELVRF421_CQRequest"/>
+      <wsdl:output message="tns:retrieveallJDBC_ELVRF421_CQResponseMsg" name="retrieveallJDBC_ELVRF421_CQResponse"/>
+      <wsdl:fault message="tns:retrieveallJDBC_ELVRF421_CQRecordNotFoundFaultMsg" name="RECORD_NOT_FOUND"/>
+      <wsdl:fault message="tns:retrieveallJDBC_ELVRF421_CQMatchesExceededLimitFaultMsg" name="MATCHES_EXCEEDED_LIMIT"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

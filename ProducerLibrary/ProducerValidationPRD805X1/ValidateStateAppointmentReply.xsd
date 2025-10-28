@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/producer/validate_state_appointment_reply_prd805x1"
+	xmlns:bons0="http://ei/core/status_informationx1">	<xsd:import schemaLocation="../Schemas/StatusInformationX1.xsd"
+		namespace="http://ei/core/status_informationx1">
+	</xsd:import>
+	<xsd:complexType name="ValidateStateAppointmentReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ProducerValidIndicator"
+				type="xsd:boolean">
+				<xsd:annotation><xsd:documentation>This element indicates if the Producer sent in by the consumer is valid.  </xsd:documentation></xsd:annotation>
+			</xsd:element>			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

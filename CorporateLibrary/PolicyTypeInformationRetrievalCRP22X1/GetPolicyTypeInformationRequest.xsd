@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/get_policy_type_information_request_crp22x1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:complexType name="GetPolicyTypeInformationRequest">
+		<xsd:sequence>
+
+			<xsd:element minOccurs="0" name="PolicyTypeCode"
+				type="xsd:string"><xsd:annotation><xsd:documentation>This element identifies the type of the insurance contract with a code.
+The Corporate table E1T00221 contain the valid values for this element in the &quot;POL_TY_C&quot; column.
+					</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PolicyTypeSubCode"
+				type="xsd:string"><xsd:annotation><xsd:documentation>The element is used to divide Policy Type Code in order to provide more categories for some insurance contracts.  (This is also known as PolicySubTypeCode.)
+The Corporate table E1T00221 contain the valid values for this element if the &quot;POL_SUB_TY_C&quot; column.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="AsOfDate"
+				type="xsd:date">
+				<xsd:annotation><xsd:documentation>This element contains the search start date.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

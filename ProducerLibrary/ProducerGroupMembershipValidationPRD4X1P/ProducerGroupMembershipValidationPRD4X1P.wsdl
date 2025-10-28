@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/producer/validate_producer_group_membership_request_prd4x1" xmlns:bons2="http://ei/producer/validate_producer_group_membership_reply_prd4x1" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/producer/validate_producer_group_membership_request_prd4x1p" xmlns:bons5="http://ei/producer/validate_producer_group_membership_reply_prd4x1p" xmlns:tns="http://ei/producer/producer_group_membership_validation_prd4x1p" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProducerGroupMembershipValidationPRD4X1P" targetNamespace="http://ei/producer/producer_group_membership_validation_prd4x1p">
+    <wsdl:types>
+    <xsd:schema xmlns:bons="http://ei/core/simplefault" targetNamespace="http://ei/producer/producer_group_membership_validation_prd4x1p" xmlns:bons4="http://ei/producer/validate_producer_group_membership_request_prd4x1p" xmlns:bons5="http://ei/producer/validate_producer_group_membership_reply_prd4x1p" xmlns:tns="http://ei/producer/producer_group_membership_validation_prd4x1p" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/producer/validate_producer_group_membership_reply_prd4x1p" schemaLocation="ValidateProducerGroupMembershipReply.xsd"/>
+      <xsd:import namespace="http://ei/producer/validate_producer_group_membership_request_prd4x1p" schemaLocation="ValidateProducerGroupMembershipRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="ValidateProducerGroupMembership">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerGroupMembershipRequest" nillable="true" type="bons4:ValidateProducerGroupMembershipRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ValidateProducerGroupMembershipResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerGroupMembershipReply" nillable="true" type="bons5:ValidateProducerGroupMembershipReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="ValidateProducerGroupMembershipRequestMsg">
+    <wsdl:part element="tns:ValidateProducerGroupMembership" name="ValidateProducerGroupMembershipParameters1"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerGroupMembershipResponseMsg">
+    <wsdl:part element="tns:ValidateProducerGroupMembershipResponse" name="ValidateProducerGroupMembershipResult1"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerGroupMembership_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply1"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerGroupMembershipValidationPRD4X1P">
+    <wsdl:operation name="ValidateProducerGroupMembership">
+      <wsdl:input message="tns:ValidateProducerGroupMembershipRequestMsg" name="ValidateProducerGroupMembershipRequest"/>
+      <wsdl:output message="tns:ValidateProducerGroupMembershipResponseMsg" name="ValidateProducerGroupMembershipResponse"/>
+      <wsdl:fault message="tns:ValidateProducerGroupMembership_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

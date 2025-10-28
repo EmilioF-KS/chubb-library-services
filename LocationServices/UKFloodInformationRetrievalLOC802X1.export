@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scdl:export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns1="http://ei/location/uk_flood_information_retrieval_loc802x1" xmlns:scdl="http://www.ibm.com/xmlns/prod/websphere/scdl/6.0.0" xmlns:wsdl="http://www.ibm.com/xmlns/prod/websphere/scdl/wsdl/6.0.0" displayName="UKFloodInformationRetrievalLOC802X1" name="UKFloodInformationRetrievalLOC802X1" target="AddressStandardizationLOC2X2Mediation">
+  <interfaces>
+    <interface xsi:type="wsdl:WSDLPortType" preferredInteractionStyle="sync" portType="ns1:UKFloodInformationRetrievalLOC802X1"/>
+  </interfaces>
+</scdl:export>

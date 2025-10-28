@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	targetNamespace="http://ei/corporate/send_electronic_notification_reply_crp36x1"
+	xmlns:bons0="http://ei/core/status_informationx2"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:import namespace="http://ei/core/status_informationx2"
+		schemaLocation="../Schemas/StatusInformationX2.xsd">
+	</xsd:import>
+	<xsd:complexType name="SendElectronicNotificationReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0"
+				name="ElectronicNotificationTrackingId" type="xsd:string"><xsd:annotation><xsd:documentation>This element specifies the electronic communication instance.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+
+			<xsd:element minOccurs="0"
+				name="SourceSystemBusinessContactId" type="xsd:string"><xsd:annotation><xsd:documentation>This element contains an identifier for the business contact as it is known by the source system.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="StatusInformation"
+				type="bons0:StatusInformation">
+			</xsd:element>
+
+
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/customer_group_retrieval_crp16x1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/customer_group_retrieval_crp16x1_http" name="CustomerGroupRetrievalCRP16X1Http" targetNamespace="http://ei/corporate/customer_group_retrieval_crp16x1_http">
+  <wsdl:import location="CustomerGroupRetrievalCRP16X1.wsdl" namespace="http://ei/corporate/customer_group_retrieval_crp16x1"/>
+  <wsdl:binding name="CustomerGroupRetrievalCRP16X1HttpBinding" type="Port_0:CustomerGroupRetrievalCRP16X1">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetCustomerGroup">
+      <soap:operation soapAction="GetCustomerGroup"/>
+      <wsdl:input name="GetCustomerGroupRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetCustomerGroupResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerGroupList">
+      <soap:operation soapAction="GetCustomerGroupList"/>
+      <wsdl:input name="GetCustomerGroupListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetCustomerGroupListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicingAreaList">
+      <soap:operation soapAction="GetServicingAreaList"/>
+      <wsdl:input name="GetServicingAreaListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetServicingAreaListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CustomerGroupRetrievalCRP16X1HttpService">
+    <wsdl:port binding="this:CustomerGroupRetrievalCRP16X1HttpBinding" name="CustomerGroupRetrievalCRP16X1HttpPort">
+      <soap:address location="http://localhost:9083/CorporateServicesWeb/sca/CustomerGroupRetrievalCRP16X1Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/core/get_component_list_reply_sas810x1">
+	<xsd:complexType name="GetComponentListReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="ComponentName" type="xsd:string">
+				<xsd:annotation>
+          
+        <xsd:documentation>This element contains the name of a component such as application name or service name. </xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

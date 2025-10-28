@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="SourceSystemRetrievalCRP18X3Http" targetNamespace="http://ei/corporate/source_system_retrieval_crp18x3_http" xmlns:bons0="http://ei/corporate/source_system_retrieval_crp18x3" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:this="http://ei/corporate/source_system_retrieval_crp18x3_http">
+  <wsdl:import location="SourceSystemRetrievalCRP18X3.wsdl" namespace="http://ei/corporate/source_system_retrieval_crp18x3"/>
+    <wsdl:binding name="SourceSystemRetrievalCRP18X3HttpBinding" type="bons0:SourceSystemRetrievalCRP18X3">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetSourceSystemList">
+      <soap:operation soapAction="GetSourceSystemList"/>
+      <wsdl:input name="GetSourceSystemListRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetSourceSystemListResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSourceSystem">
+      <soap:operation soapAction="GetSourceSystem"/>
+      <wsdl:input name="GetSourceSystemRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetSourceSystemResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="SimpleFaultReply">
+        <soap:fault name="SimpleFaultReply" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SourceSystemRetrievalCRP18X3HTTP_SourceSystemRetrievalCRP18X3HttpService">
+    <wsdl:port binding="this:SourceSystemRetrievalCRP18X3HttpBinding" name="SourceSystemRetrievalCRP18X3HTTP_SourceSystemRetrievalCRP18X3HttpPort">
+      <soap:address location="http://EISRCSYSRETVLCRP18X3-ut/Corporate2ServicesWeb/sca/SourceSystemRetrievalCRP18X3Http"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

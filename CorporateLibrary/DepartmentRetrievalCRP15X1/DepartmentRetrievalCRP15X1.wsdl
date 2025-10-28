@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/departmentx1" xmlns:bons2="http://ei/core/simplefault" xmlns:bons3="http://ei/corporate/get_department_list_reply_crp15x1" xmlns:tns="http://ei/corporate/department_retrieval_crp15x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="DepartmentRetrievalCRP15X1" targetNamespace="http://ei/corporate/department_retrieval_crp15x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/department_retrieval_crp15x1" xmlns:bons1="http://ei/core/departmentx1" xmlns:bons2="http://ei/core/simplefault" xmlns:bons3="http://ei/corporate/get_department_list_reply_crp15x1" xmlns:tns="http://ei/corporate/department_retrieval_crp15x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/corporate/get_department_list_reply_crp15x1" schemaLocation="GetDepartmentListReply.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/core/departmentx1" schemaLocation="../Schemas/DepartmentX1.xsd"/>
+      <xsd:element name="GetDepartment">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element maxOccurs="1" minOccurs="0" name="DepartmentName" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element specifies the name of the department that produces a policy.&#13;
+Valid values for this element may be referenced from several Corporate Tables:&#13;
+The E1T00381 Corporate Table contains valid values for this element in the "DEPT_NA" column.&#13;
+The E1T00061 Corporate Table contains valid values for this element in the "UW_RESPON_DEPT_NA" column.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="DepartmentAbbreviation" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element specifies the abbreviation of the department that produces a policy.&#13;
+Valid values for this element may be referenced from several Corporate Tables:&#13;
+The E1T00381 Corporate Table contains valid values for this element in the "DEPT_AB" column.&#13;
+The E1T00061 Corporate Table contains valid values for this element in the "UW_RESPON_DEPT_AB" column.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="DepartmentNumber" nillable="true" type="xsd:string">
+              <xsd:annotation>
+                <xsd:documentation>This element specifies the number of the department that produces a policy.  &#13;
+Valid values for this element may be referenced from several Corporate Tables:&#13;
+The E1T00381 Corporate Table contains valid values for this element in the "DEPT_N" column. &#13;
+The E1T00061 Corporate Table contains valid values for this element in the "UW_RESPON_DEPT_ N" column.&#13;
+The E1T00051 Corporate Table contains valid values for this element in the "DEPT_SECTN_N" column.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetDepartmentResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Department" nillable="true" type="bons1:Department"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetDepartmentList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element maxOccurs="1" minOccurs="0" name="AsOfDate" nillable="true" type="xsd:date">
+              <xsd:annotation>
+                <xsd:documentation>This element contains the search start date.</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetDepartmentListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetDepartmentListReply" nillable="true" type="bons3:GetDepartmentListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons2:SimpleFault"/>
+   </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetDepartmentRequestMsg">
+    <wsdl:part element="tns:GetDepartment" name="GetDepartmentParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetDepartmentResponseMsg">
+    <wsdl:part element="tns:GetDepartmentResponse" name="GetDepartmentResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetDepartmentListRequestMsg">
+    <wsdl:part element="tns:GetDepartmentList" name="GetDepartmentListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetDepartmentListResponseMsg">
+    <wsdl:part element="tns:GetDepartmentListResponse" name="GetDepartmentListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetDepartmentList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetDepartment_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="DepartmentRetrievalCRP15X1">
+    <wsdl:operation name="GetDepartment">
+      <wsdl:input message="tns:GetDepartmentRequestMsg" name="GetDepartmentRequest"/>
+      <wsdl:output message="tns:GetDepartmentResponseMsg" name="GetDepartmentResponse"/>
+      <wsdl:fault message="tns:GetDepartment_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDepartmentList">
+      <wsdl:input message="tns:GetDepartmentListRequestMsg" name="GetDepartmentListRequest"/>
+      <wsdl:output message="tns:GetDepartmentListResponseMsg" name="GetDepartmentListResponse"/>
+      <wsdl:fault message="tns:GetDepartmentList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetLocationRequest="http://ei/location/get_location_request_loc3x4m" xmlns:GetLocationRequest_1="http://ei/location/get_location_request_loc3x4b" xmlns:cd="http://LocationServices" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices">
+  <map:name>cd</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetLocationRequest_1:GetLocationRequest" name="GetLocationRequest"/>
+  <map:outputBusinessObjectVariable businessObjectRef="GetLocationRequest:GetLocationRequest" name="GetLocationRequest_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="GetLocationRequest" property="StandardizedAddress"/>
+      <map:output businessObjectVariableRef="GetLocationRequest_1" property="StandardizedAddress"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

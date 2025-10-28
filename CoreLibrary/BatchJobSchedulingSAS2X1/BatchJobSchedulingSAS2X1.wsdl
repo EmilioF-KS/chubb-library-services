@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="BatchJobSchedulingSAS2X1" targetNamespace="http://ei/core/batch_job_scheduling_sas2x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/core/schedule_job_request_sas2x1" xmlns:bons3="http://ei/core/schedule_job_reply_sas2x1" xmlns:tns="http://ei/core/batch_job_scheduling_sas2x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/core/batch_job_scheduling_sas2x1">
+            <xsd:import namespace="http://ei/core/schedule_job_reply_sas2x1" schemaLocation="ScheduleJobReply.xsd"/>
+            <xsd:import namespace="http://ei/core/schedule_job_request_sas2x1" schemaLocation="ScheduleJobRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="ScheduleJob">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ScheduleJobRequest" nillable="true" type="bons2:ScheduleJobRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ScheduleJobResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ScheduleJobReply" nillable="true" type="bons3:ScheduleJobReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="ScheduleJobRequestMsg">
+    <wsdl:part element="tns:ScheduleJob" name="ScheduleJobParameters"/>
+  </wsdl:message>
+    <wsdl:message name="ScheduleJobResponseMsg">
+    <wsdl:part element="tns:ScheduleJobResponse" name="ScheduleJobResult"/>
+  </wsdl:message>
+    <wsdl:message name="ScheduleJob_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="BatchJobSchedulingSAS2X1">
+    <wsdl:operation name="ScheduleJob">
+      <wsdl:input message="tns:ScheduleJobRequestMsg" name="ScheduleJobRequest"/>
+      <wsdl:output message="tns:ScheduleJobResponseMsg" name="ScheduleJobResponse"/>
+      <wsdl:fault message="tns:ScheduleJob_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

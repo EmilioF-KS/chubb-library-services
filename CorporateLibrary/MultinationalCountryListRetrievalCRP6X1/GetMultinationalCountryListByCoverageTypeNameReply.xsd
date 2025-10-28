@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:bons0="http://ei/core/country" targetNamespace="http://ei/corporate/get_multinational_country_list_by_coverage_type_name_reply_crp6x1">
+	<xsd:import namespace="http://ei/core/country" schemaLocation="../Schemas/Country.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetMultinationalCountryListByCoverageTypeNameReply">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="Country" type="bons0:Country">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

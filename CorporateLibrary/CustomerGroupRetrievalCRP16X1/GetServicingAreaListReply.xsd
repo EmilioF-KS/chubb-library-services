@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_servicing_area_list_reply_crp16x1"
+	xmlns:bons0="http://ei/core/customer_groupx2">
+	<xsd:import schemaLocation="../Schemas/CustomerGroupX2.xsd"
+		namespace="http://ei/core/customer_groupx2">
+	</xsd:import>
+	<xsd:complexType name="GetServicingAreaListReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="ServicingArea"
+				type="bons0:CustomerGroup" maxOccurs="unbounded">
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

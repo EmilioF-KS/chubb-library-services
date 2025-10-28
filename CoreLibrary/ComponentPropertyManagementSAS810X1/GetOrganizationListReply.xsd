@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/core/get_organization_list_reply_sas810x1">
+	<xsd:complexType name="GetOrganizationListReply">
+		<xsd:annotation>
+      
+    </xsd:annotation>
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0"
+				name="OrganizationName" type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains the name of the organization.
+For example:  Chubb Specialty Insurance, Chubb Commercial Insurance, Surety, ICC.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

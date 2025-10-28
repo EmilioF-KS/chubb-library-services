@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/corporate/get_product_statistical_codes_request_crp3x1" xmlns:bons2="http://ei/corporate/get_product_statistical_codes_reply_crp3X1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/product_statistical_code_retrieval_crp3X1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ProductStatisticalCodeRetrievalCRP3X1" targetNamespace="http://ei/corporate/product_statistical_code_retrieval_crp3X1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/product_statistical_code_retrieval_crp3X1" xmlns:bons1="http://ei/corporate/get_product_statistical_codes_request_crp3x1" xmlns:bons2="http://ei/corporate/get_product_statistical_codes_reply_crp3X1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/product_statistical_code_retrieval_crp3X1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_product_statistical_codes_reply_crp3X1" schemaLocation="GetProductStatisticalCodesReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_product_statistical_codes_request_crp3x1" schemaLocation="GetProductStatisticalCodesRequest.xsd"/>
+            <xsd:element name="GetProductStatisticalCodes">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProductStatisticalCodesRequest" nillable="true" type="bons1:GetProductStatisticalCodesRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetProductStatisticalCodesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetProductStatisticalCodesReply" nillable="true" type="bons2:GetProductStatisticalCodesReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault_element" nillable="true" type="bons3:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetProductStatisticalCodesRequestMsg">
+    <wsdl:part element="tns:GetProductStatisticalCodes" name="GetProductStatisticalCodesParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetProductStatisticalCodesResponseMsg">
+    <wsdl:part element="tns:GetProductStatisticalCodesResponse" name="GetProductStatisticalCodesResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetProductStatisticalCodes_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault_element" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProductStatisticalCodesRetrievalCRP3X1">
+    <wsdl:operation name="GetProductStatisticalCodes">
+      <wsdl:input message="tns:GetProductStatisticalCodesRequestMsg" name="GetProductStatisticalCodesRequest"/>
+      <wsdl:output message="tns:GetProductStatisticalCodesResponseMsg" name="GetProductStatisticalCodesResponse"/>
+            <wsdl:fault message="tns:GetProductStatisticalCodes_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

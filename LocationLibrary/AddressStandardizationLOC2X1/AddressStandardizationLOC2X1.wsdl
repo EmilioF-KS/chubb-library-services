@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons0="http://ei/location/address_standardization_loc2x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/core/addressx1" xmlns:bons3="http://ei/location/standardized_address" xmlns:bons4="http://ei/core/status_informationx1" xmlns:tns="http://ei/location/address_standardization_loc2x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AddressStandardizationLOC2X1" targetNamespace="http://ei/location/address_standardization_loc2x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/address_standardization_loc2x1" xmlns:bons0="http://ei/location/address_standardization_loc2x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/core/addressx1" xmlns:bons3="http://ei/location/standardized_address" xmlns:bons4="http://ei/core/status_informationx1" xmlns:tns="http://ei/location/address_standardization_loc2x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/location/standardized_address" schemaLocation="../Schemas/StandardizedAddress.xsd"/>
+            <xsd:import namespace="http://ei/core/status_informationx1" schemaLocation="../Schemas/StatusInformationX1.xsd"/>
+            <xsd:import namespace="http://ei/core/addressx1" schemaLocation="../Schemas/AddressX1.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="StandardizeUSAddress">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Address" nillable="true" type="bons2:Address"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="StandardizeUSAddressResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="StandardizedAddress" nillable="true" type="bons3:StandardizedAddress"/>
+                        <xsd:element name="StatusInformation" nillable="true" type="bons4:StatusInformation"/>
+                    </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="StandardizeUSAddressRequestMsg">
+    <wsdl:part element="bons0:StandardizeUSAddress" name="StandardizeUSAddressParameters"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeUSAddressResponseMsg">
+    <wsdl:part element="bons0:StandardizeUSAddressResponse" name="StandardizeUSAddressResult"/>
+  </wsdl:message>
+    <wsdl:message name="StandardizeUSAddress_SimpleFaultReplyMsg">
+    <wsdl:part element="bons0:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="AddressStandardizationLOC2X1">
+    <wsdl:operation name="StandardizeUSAddress">
+      <wsdl:input message="bons0:StandardizeUSAddressRequestMsg" name="StandardizeUSAddressRequest"/>
+            <wsdl:output message="bons0:StandardizeUSAddressResponseMsg" name="StandardizeUSAddressResponse"/>
+            <wsdl:fault message="bons0:StandardizeUSAddress_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

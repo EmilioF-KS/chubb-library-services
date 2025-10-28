@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://ei/corporate/get_wip_transaction_type_reply_crp5X1">
+	<xsd:complexType name="GetWIPTransactionTypeReply">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="WIPTransactionDescription"
+				type="xsd:string">
+				<xsd:annotation><xsd:documentation>This element contains the name of the transaction in the Client / WIP system.  The E1T00271 Corporate Table contains valid values for this element in the "WIP_TRNSLT_TY_AB" column.
+</xsd:documentation></xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

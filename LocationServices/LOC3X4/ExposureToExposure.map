@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:Exposure="http://ei/core/exposurex1" xmlns:ExposureToExposure="http://LocationServices/LOC3X4" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>ExposureToExposure</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="Exposure:Exposure" name="Exposure"/>
+  <map:outputBusinessObjectVariable businessObjectRef="Exposure:Exposure" name="Exposure_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="Exposure" property="ExposureTypeReferenceCode"/>
+      <map:output businessObjectVariableRef="Exposure_1" property="ExposureTypeReferenceCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="Exposure" property="ExposureName"/>
+      <map:output businessObjectVariableRef="Exposure_1" property="ExposureName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="Exposure" property="ExposureAmount"/>
+      <map:output businessObjectVariableRef="Exposure_1" property="ExposureAmount"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:move>
+      <map:input businessObjectVariableRef="Exposure" property="ExposureCurrencyCode"/>
+      <map:output businessObjectVariableRef="Exposure_1" property="ExposureCurrencyCode"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="5">
+    <map:move>
+      <map:input businessObjectVariableRef="Exposure" property="ExposureTypeValue"/>
+      <map:output businessObjectVariableRef="Exposure_1" property="ExposureTypeValue"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="6">
+    <map:move>
+      <map:input businessObjectVariableRef="Exposure" property="ExposureAmountTypeName"/>
+      <map:output businessObjectVariableRef="Exposure_1" property="ExposureAmountTypeName"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="7">
+    <map:move>
+      <map:input businessObjectVariableRef="Exposure" property="UnitOfMeasure"/>
+      <map:output businessObjectVariableRef="Exposure_1" property="UnitOfMeasure"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="8">
+    <map:move>
+      <map:input businessObjectVariableRef="Exposure" property="ExposureRate"/>
+      <map:output businessObjectVariableRef="Exposure_1" property="ExposureRate"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="9">
+    <map:move>
+      <map:input businessObjectVariableRef="Exposure" property="ExposureCode"/>
+      <map:output businessObjectVariableRef="Exposure_1" property="ExposureCode"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

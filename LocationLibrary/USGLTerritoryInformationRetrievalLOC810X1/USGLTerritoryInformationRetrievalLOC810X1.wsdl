@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="USGLTerritoryInformationRetrievalLOC810X1" targetNamespace="http://ei/location/us_gl_territory_information_retrieval_loc810x1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/location/get_us_territory_information_request_loc810x1" xmlns:bons3="http://ei/location/get_us_territory_information_reply_loc810x1" xmlns:tns="http://ei/location/us_gl_territory_information_retrieval_loc810x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/us_gl_territory_information_retrieval_loc810x1">
+            <xsd:import namespace="http://ei/location/get_us_territory_information_reply_loc810x1" schemaLocation="GetUSTerritoryInformationReply.xsd"/>
+            <xsd:import namespace="http://ei/location/get_us_territory_information_request_loc810x1" schemaLocation="GetUSTerritoryInformationRequest.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetUSTerritoryInformation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSTerritoryInformationRequest" nillable="true" type="bons2:GetUSTerritoryInformationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUSTerritoryInformationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSTerritoryInformationReply" nillable="true" type="bons3:GetUSTerritoryInformationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUSTerritoryInformationRequestMsg">
+    <wsdl:part element="tns:GetUSTerritoryInformation" name="GetUSTerritoryInformationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSTerritoryInformationResponseMsg">
+    <wsdl:part element="tns:GetUSTerritoryInformationResponse" name="GetUSTerritoryInformationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSTerritoryInformation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="USGLTerritoryInformationRetrievalLOC810X1">
+    <wsdl:operation name="GetUSTerritoryInformation">
+      <wsdl:input message="tns:GetUSTerritoryInformationRequestMsg" name="GetUSTerritoryInformationRequest"/>
+      <wsdl:output message="tns:GetUSTerritoryInformationResponseMsg" name="GetUSTerritoryInformationResponse"/>
+      <wsdl:fault message="tns:GetUSTerritoryInformation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

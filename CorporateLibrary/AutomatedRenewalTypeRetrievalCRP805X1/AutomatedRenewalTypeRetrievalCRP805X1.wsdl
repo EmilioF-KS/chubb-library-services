@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/corporate/get_automated_renewal_type_request_crp805x1" xmlns:bons2="http://ei/corporate/get_automated_renewal_type_reply_crp805x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/automated_renewal_type_retrieval_crp805x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AutomatedRenewalTypeRetrievalCRP805X1" targetNamespace="http://ei/corporate/automated_renewal_type_retrieval_crp805x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/automated_renewal_type_retrieval_crp805x1" xmlns:bons1="http://ei/corporate/get_automated_renewal_type_request_crp805x1" xmlns:bons2="http://ei/corporate/get_automated_renewal_type_reply_crp805x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/automated_renewal_type_retrieval_crp805x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_automated_renewal_type_reply_crp805x1" schemaLocation="GetAutomatedRenewalTypeReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_automated_renewal_type_request_crp805x1" schemaLocation="GetAutomatedRenewalTypeRequest.xsd"/>
+      <xsd:element name="GetAutomatedRenewalType">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetAutomatedRenewalTypeRequest" nillable="true" type="bons1:GetAutomatedRenewalTypeRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetAutomatedRenewalTypeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetAutomatedRenewalTypeReply" nillable="true" type="bons2:GetAutomatedRenewalTypeReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetAutomatedRenewalTypeRequestMsg">
+    <wsdl:part element="tns:GetAutomatedRenewalType" name="GetAutomatedRenewalTypeParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetAutomatedRenewalTypeResponseMsg">
+    <wsdl:part element="tns:GetAutomatedRenewalTypeResponse" name="GetAutomatedRenewalTypeResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetAutomatedRenewalType_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="AutomatedRenewalTypeRetrievalCRP805X1">
+    <wsdl:operation name="GetAutomatedRenewalType">
+      <wsdl:input message="tns:GetAutomatedRenewalTypeRequestMsg" name="GetAutomatedRenewalTypeRequest"/>
+      <wsdl:output message="tns:GetAutomatedRenewalTypeResponseMsg" name="GetAutomatedRenewalTypeResponse"/>
+            <wsdl:fault message="tns:GetAutomatedRenewalType_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

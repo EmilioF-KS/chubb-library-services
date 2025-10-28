@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:EBE801X1ApplyMasterpieceTerritorySelectionRulesReplyMap="http://LocationServices/LOC3X3" xmlns:EBE801X1FaultMap="http://LocationServices" xmlns:ELGPS002RequestToHandleTextRequestMap="http://LocationMediationModule" xmlns:ELGPS002ToStandardizeUSAddress2X2ResponseMap="http://Location4MediationModule" xmlns:Elgps211Request="http://Location5MediationModule" xmlns:LOC2X2OSUSReplyToStandardizeAddressListOutputsMap="http://LocationServices/LOC2X3" xmlns:LocationOccupancyAggToLocationOccupancyAgg="http://LocationServices/LOC3X4" xmlns:LocationOccupancyAggregation="http://ei/core/location_occupancy_aggregation" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/LOC3X4">
+  <map:name>LocationOccupancyAggToLocationOccupancyAgg</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="LocationOccupancyAggregation:LocationOccupancyAggregation" name="LocationOccupancyAggregation"/>
+  <map:outputBusinessObjectVariable businessObjectRef="LocationOccupancyAggregation:LocationOccupancyAggregation" name="LocationOccupancyAggregation_1"/>
+  <map:propertyMap executionOrder="1">
+    <map:submap submapName="LocationOccupancyAggToLocationOccupancyAgg:ExposureToExposure">
+      <map:input businessObjectVariableRef="LocationOccupancyAggregation" property="Exposure" variableName="Exposure"/>
+      <map:output businessObjectVariableRef="LocationOccupancyAggregation_1" property="Exposure" variableName="Exposure_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:submap submapName="LocationOccupancyAggToLocationOccupancyAgg:LimitToLimit">
+      <map:input businessObjectVariableRef="LocationOccupancyAggregation" property="Limit" variableName="Limit"/>
+      <map:output businessObjectVariableRef="LocationOccupancyAggregation_1" property="Limit" variableName="Limit_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:submap submapName="LocationOccupancyAggToLocationOccupancyAgg:PremiumToPremium">
+      <map:input businessObjectVariableRef="LocationOccupancyAggregation" property="Premium" variableName="Premium"/>
+      <map:output businessObjectVariableRef="LocationOccupancyAggregation_1" property="Premium" variableName="Premium_1"/>
+    </map:submap>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="4">
+    <map:submap submapName="LocationOccupancyAggToLocationOccupancyAgg:LocationOccCalcToLocationOccCalc">
+      <map:input businessObjectVariableRef="LocationOccupancyAggregation" property="LocationOccupancyCalculation" variableName="LocationOccupancyCalculation"/>
+      <map:output businessObjectVariableRef="LocationOccupancyAggregation_1" property="LocationOccupancyCalculation" variableName="LocationOccupancyCalculation_1"/>
+    </map:submap>
+  </map:propertyMap>
+</map:businessObjectMap>

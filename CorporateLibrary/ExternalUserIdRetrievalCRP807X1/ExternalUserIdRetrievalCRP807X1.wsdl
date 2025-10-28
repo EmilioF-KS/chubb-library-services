@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ExternalUserIdRetrievalCRP807X1" targetNamespace="http://ei/corporate/external_user_id_retrieval_crp807x1" xmlns:bons0="http://ei/corporate/external_user_id_retrieval_crp807x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/external_user_id_retrieval_crp807x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/external_user_id_retrieval_crp807x1" xmlns:bons0="http://ei/corporate/get_external_user_id_for_vendor_reply_crp807x1" xmlns:bons1="http://ei/corporate/external_user_id_retrieval_crp807x1" xmlns:bons2="http://ei/corporate/get_external_user_id_for_vendor_request_crp807x1">
+            <xsd:import namespace="http://ei/corporate/get_external_user_id_for_vendor_request_crp807x1" schemaLocation="GetExternalUserIdForVendorRequest.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_external_user_id_for_vendor_reply_crp807x1" schemaLocation="GetExternalUserIdForVendorReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetExternalUserIdForVendor">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetExternalUserIdForVendorRequest" nillable="true" type="bons2:GetExternalUserIdForVendorRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetExternalUserIdForVendorResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetExternalUserIdForVendorReply" nillable="true" type="bons0:GetExternalUserIdForVendorReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetExternalUserIdForVendorRequestMsg">
+    <wsdl:part element="tns:GetExternalUserIdForVendor" name="GetExternalUserIdForVendorParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetExternalUserIdForVendorResponseMsg">
+    <wsdl:part element="tns:GetExternalUserIdForVendorResponse" name="GetExternalUserIdForVendorResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetExternalUserIdForVendor_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="UserIdRetrievalCRP807X1">
+    <wsdl:operation name="GetExternalUserIdForVendor">
+      <wsdl:input message="tns:GetExternalUserIdForVendorRequestMsg" name="GetExternalUserIdForVendorRequest"/>
+      <wsdl:output message="tns:GetExternalUserIdForVendorResponseMsg" name="GetExternalUserIdForVendorResponse"/>
+      <wsdl:fault message="tns:GetExternalUserIdForVendor_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

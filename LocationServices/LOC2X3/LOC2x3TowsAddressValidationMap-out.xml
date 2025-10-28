@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><body xmlns:io6="http://www.w3.org/2005/08/addressing" xmlns:xsd4xsd="http://www.w3.org/2001/XMLSchema" xmlns:io5="http://www.ibm.com/xmlns/prod/websphere/http/sca/6.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:io4="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:io2="http://www.ibm.com/websphere/sibx/smo/v6.0.1" xmlns:io3="http://www.ibm.com/xmlns/prod/websphere/mq/sca/6.0.0" xmlns:io="http://www.w3.org/2003/05/soap-envelope" xmlns:out2="http://www.informatica.com/wsdl/" xmlns:out="wsdl.http://www.informatica.com/" xsi:type="out:ws_Address_ValidationIn">
+  <out2:ws_Address_ValidationRequest>
+    <out2:ws_Address_ValidationRequestElement>
+      <out2:addressKey>0</out2:addressKey>
+      <out2:addressLine1>AddressLine1</out2:addressLine1>
+      <out2:addressLine2>AddressLine2</out2:addressLine2>
+      <out2:addressLine3>AddressLine3</out2:addressLine3>
+      <out2:cityName>CityName</out2:cityName>
+      <out2:stateName>New Jersey</out2:stateName>
+      <out2:zipCode>PostalCode</out2:zipCode>
+      <out2:countryCode>CountryCode</out2:countryCode>
+    </out2:ws_Address_ValidationRequestElement>
+  </out2:ws_Address_ValidationRequest>
+</body>

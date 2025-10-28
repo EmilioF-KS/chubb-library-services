@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/wins_currency_exchange_rate_retrieval_crp802x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WINSCurrencyExchangeRateRetrievalCRP802X1" targetNamespace="http://ei/corporate/wins_currency_exchange_rate_retrieval_crp802x1">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/wins_currency_exchange_rate_retrieval_crp802x1" xmlns:bons1="http://ei/core/simplefault" xmlns:tns="http://ei/corporate/wins_currency_exchange_rate_retrieval_crp802x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetMostRecentWINSCurrencyExchangeRate">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="SystemId" nillable="true" type="xsd:string"/>
+            <xsd:element name="FromISOCurrencyCode" nillable="true" type="xsd:string"/>
+            <xsd:element name="ToISOCurrencyCode" nillable="true" type="xsd:string"/>
+            <xsd:element name="FromDate" nillable="true" type="xsd:date"/>
+            <xsd:element name="ToDate" nillable="true" type="xsd:date"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetMostRecentWINSCurrencyExchangeRateResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CurrencyExchangeRate" nillable="true" type="xsd:decimal"/>
+            <xsd:element name="ExchangeRateDate" nillable="true" type="xsd:date"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFault" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetMostRecentWINSCurrencyExchangeRateRequestMsg">
+    <wsdl:part element="tns:GetMostRecentWINSCurrencyExchangeRate" name="GetMostRecentWINSCurrencyExchangeRateParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetMostRecentWINSCurrencyExchangeRateResponseMsg">
+    <wsdl:part element="tns:GetMostRecentWINSCurrencyExchangeRateResponse" name="GetMostRecentWINSCurrencyExchangeRateResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetMostRecentWINSCurrencyExchangeRate_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="WINSCurrencyExchangeRateRetrievalCRP802X1">
+    <wsdl:operation name="GetMostRecentWINSCurrencyExchangeRate">
+      <wsdl:input message="tns:GetMostRecentWINSCurrencyExchangeRateRequestMsg" name="GetMostRecentWINSCurrencyExchangeRateRequest"/>
+      <wsdl:output message="tns:GetMostRecentWINSCurrencyExchangeRateResponseMsg" name="GetMostRecentWINSCurrencyExchangeRateResponse"/>
+      <wsdl:fault message="tns:GetMostRecentWINSCurrencyExchangeRate_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

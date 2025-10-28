@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://ei/core/webdav_accessor_sas806x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WebDavAccessorSAS806X1" targetNamespace="http://ei/core/webdav_accessor_sas806x1">
+    <wsdl:types>
+    <xsd:schema xmlns:bons0="http://ei/core/get_bytes_reply" xmlns:bons1="http://ei/core/get_string_reply" targetNamespace="http://ei/core/webdav_accessor_sas806x1" xmlns:tns="http://ei/core/webdav_accessor_sas806x1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://ei/core/get_string_reply" schemaLocation="../PrivateSchemas/GetStringReply.xsd"/>
+            <xsd:import namespace="http://ei/core/get_bytes_reply" schemaLocation="../PrivateSchemas/GetBytesReply.xsd"/>
+      <xsd:element name="GetBytes">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="URL" nillable="true" type="xsd:anyURI"/>
+            <xsd:element name="SystemId" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetBytesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetBytesReply" nillable="true" type="bons0:GetBytesReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetString">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="URL" nillable="true" type="xsd:anyURI"/>
+            <xsd:element name="SystemId" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetStringResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetStringReply" nillable="true" type="bons1:GetStringReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PutBytes">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="URL" nillable="true" type="xsd:anyURI"/>
+            <xsd:element name="SystemId" nillable="true" type="xsd:string"/>
+            <xsd:element name="ContentBytes" nillable="true" type="xsd:base64Binary"/>
+            <xsd:element name="ContentTypeCode" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PutBytesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ReturnCode" nillable="true" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PutString">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="URL" nillable="true" type="xsd:anyURI"/>
+            <xsd:element name="SystemId" nillable="true" type="xsd:string"/>
+            <xsd:element name="ContentString" nillable="true" type="xsd:string"/>
+            <xsd:element name="ContentTypeCode" nillable="true" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PutStringResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ReturnCode" nillable="true" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetBytesRequestMsg">
+    <wsdl:part element="tns:GetBytes" name="GetBytesParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetBytesResponseMsg">
+    <wsdl:part element="tns:GetBytesResponse" name="GetBytesResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetStringRequestMsg">
+    <wsdl:part element="tns:GetString" name="GetStringParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetStringResponseMsg">
+    <wsdl:part element="tns:GetStringResponse" name="GetStringResult"/>
+  </wsdl:message>
+    <wsdl:message name="PutBytesRequestMsg">
+    <wsdl:part element="tns:PutBytes" name="PutBytesParameters"/>
+  </wsdl:message>
+    <wsdl:message name="PutBytesResponseMsg">
+    <wsdl:part element="tns:PutBytesResponse" name="PutBytesResult"/>
+  </wsdl:message>
+    <wsdl:message name="PutStringRequestMsg">
+    <wsdl:part element="tns:PutString" name="PutStringParameters"/>
+  </wsdl:message>
+    <wsdl:message name="PutStringResponseMsg">
+    <wsdl:part element="tns:PutStringResponse" name="PutStringResult"/>
+  </wsdl:message>
+    <wsdl:portType name="WebDavAccessorSAS806X1">
+    <wsdl:operation name="GetBytes">
+      <wsdl:input message="tns:GetBytesRequestMsg" name="GetBytesRequest"/>
+      <wsdl:output message="tns:GetBytesResponseMsg" name="GetBytesResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetString">
+      <wsdl:input message="tns:GetStringRequestMsg" name="GetStringRequest"/>
+      <wsdl:output message="tns:GetStringResponseMsg" name="GetStringResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="PutBytes">
+      <wsdl:input message="tns:PutBytesRequestMsg" name="PutBytesRequest"/>
+      <wsdl:output message="tns:PutBytesResponseMsg" name="PutBytesResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="PutString">
+      <wsdl:input message="tns:PutStringRequestMsg" name="PutStringRequest"/>
+      <wsdl:output message="tns:PutStringResponseMsg" name="PutStringResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

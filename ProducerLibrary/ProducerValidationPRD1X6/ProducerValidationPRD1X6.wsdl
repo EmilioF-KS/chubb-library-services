@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="ProducerValidationPRD1X6" targetNamespace="http://ei/producer/producer_validation_prd1x6" xmlns:bons1="http://ei/producer/validate_producer_by_transaction_request_prd1x6" xmlns:bons2="http://ei/core/simplefault" xmlns:bons3="http://ei/producer/validate_producer_by_transaction_reply_prd1x6" xmlns:bons4="http://ei/producer/get_license_for_risk_location_request-prd1x6" xmlns:bons5="http://ei/producer/get_license_for_risk_location_reply_prd1x6" xmlns:tns="http://ei/producer/producer_validation_prd1x6" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/producer/producer_validation_prd1x6">
+            <xsd:import namespace="http://ei/producer/get_license_for_risk_location_reply_prd1x6" schemaLocation="GetLicenseForRiskLocationReply.xsd"/>
+            <xsd:import namespace="http://ei/producer/get_license_for_risk_location_request-prd1x6" schemaLocation="GetLicenseForRiskLocationRequest.xsd"/>
+            <xsd:import namespace="http://ei/producer/validate_producer_by_transaction_reply_prd1x6" schemaLocation="ValidateProducerByTransactionReply.xsd"/>
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/producer/validate_producer_by_transaction_request_prd1x6" schemaLocation="ValidateProducerByTransactionRequest.xsd"/>
+            <xsd:element name="ValidateProducerByTransaction1X6">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerByTransactionRequest" nillable="true" type="bons1:ValidateProducerByTransactionRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ValidateProducerByTransaction1X6Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ValidateProducerByTransactionReply" nillable="true" type="bons3:ValidateProducerByTransactionReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFaultReply" nillable="true" type="bons2:SimpleFault"/>
+            <xsd:element name="GetLicenseForRiskLocation">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetLicenseForRiskLocationRequest" nillable="true" type="bons4:GetLicenseForRiskLocationRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="GetLicenseForRiskLocationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetLicenseForRiskLocationReply" nillable="true" type="bons5:GetLicenseForRiskLocationReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="operation1Fault1_SimpleFaultReply" nillable="true" type="bons2:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="ValidateProducerByTransaction1X6RequestMsg">
+    <wsdl:part element="tns:ValidateProducerByTransaction1X6" name="ValidateProducerByTransaction1X6Parameters"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerByTransaction1X6ResponseMsg">
+    <wsdl:part element="tns:ValidateProducerByTransaction1X6Response" name="ValidateProducerByTransaction1X6Result"/>
+  </wsdl:message>
+    <wsdl:message name="ValidateProducerByTransaction1X6_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetLicenseForRiskLocationRequestMsg">
+    <wsdl:part element="tns:GetLicenseForRiskLocation" name="GetLicenseForRiskLocationParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetLicenseForRiskLocationResponseMsg">
+    <wsdl:part element="tns:GetLicenseForRiskLocationResponse" name="GetLicenseForRiskLocationResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetLicenseForRiskLocation_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:operation1Fault1_SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="ProducerValidationPRD1X6">
+    <wsdl:operation name="ValidateProducerByTransaction1X6">
+      <wsdl:input message="tns:ValidateProducerByTransaction1X6RequestMsg" name="ValidateProducerByTransaction1X6Request"/>
+      <wsdl:output message="tns:ValidateProducerByTransaction1X6ResponseMsg" name="ValidateProducerByTransaction1X6Response"/>
+            <wsdl:fault message="tns:ValidateProducerByTransaction1X6_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+        <wsdl:operation name="GetLicenseForRiskLocation">
+      <wsdl:input message="tns:GetLicenseForRiskLocationRequestMsg" name="GetLicenseForRiskLocationRequest"/>
+      <wsdl:output message="tns:GetLicenseForRiskLocationResponseMsg" name="GetLicenseForRiskLocationResponse"/>
+      <wsdl:fault message="tns:GetLicenseForRiskLocation_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

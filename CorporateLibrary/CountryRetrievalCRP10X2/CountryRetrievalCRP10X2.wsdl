@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="CountryRetrievalCRP10X2" targetNamespace="http://ei/corporate/country_retrieval_crp10x2" xmlns:bons1="http://ei/corporate/get_country_request_crp10x2" xmlns:bons2="http://ei/corporate/get_country_list_reply_crp10x2" xmlns:bons3="http://ei/core/simplefault" xmlns:bons4="http://ei/corporate/get_country_list_request_crp10x2" xmlns:bons5="http://ei/corporate/get_country_reply_crp10x2" xmlns:tns="http://ei/corporate/country_retrieval_crp10x2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/country_retrieval_crp10x2" xmlns:bons6="http://ei/corporate/country_retrieval_crp10x2">
+            <xsd:import namespace="http://ei/corporate/get_country_reply_crp10x2" schemaLocation="GetCountryReply.xsd"/>
+            <xsd:import namespace="http://ei/corporate/get_country_list_request_crp10x2" schemaLocation="GetCountryListRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_country_list_reply_crp10x2" schemaLocation="GetCountryListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_country_request_crp10x2" schemaLocation="GetCountryRequest.xsd"/>
+      <xsd:element name="GetCountry">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCountryRequest" nillable="true" type="bons1:GetCountryRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCountryResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCountryReply" nillable="true" type="bons5:GetCountryReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons3:SimpleFault"/>
+      <xsd:element name="GetCountryList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCountryListRequest" nillable="true" type="bons4:GetCountryListRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetCountryListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetCountryListReply" nillable="true" type="bons2:GetCountryListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetCountryRequestMsg">
+    <wsdl:part element="tns:GetCountry" name="GetCountryParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCountryResponseMsg">
+    <wsdl:part element="tns:GetCountryResponse" name="GetCountryResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCountry_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetCountryListRequestMsg">
+    <wsdl:part element="tns:GetCountryList" name="GetCountryListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetCountryListResponseMsg">
+    <wsdl:part element="tns:GetCountryListResponse" name="GetCountryListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetCountryList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="CountryRetrievalCRP10X2">
+    <wsdl:operation name="GetCountry">
+      <wsdl:input message="tns:GetCountryRequestMsg" name="GetCountryRequest"/>
+      <wsdl:output message="tns:GetCountryResponseMsg" name="GetCountryResponse"/>
+      <wsdl:fault message="tns:GetCountry_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetCountryList">
+      <wsdl:input message="tns:GetCountryListRequestMsg" name="GetCountryListRequest"/>
+      <wsdl:output message="tns:GetCountryListResponseMsg" name="GetCountryListResponse"/>
+      <wsdl:fault message="tns:GetCountryList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:Port_0="http://ei/corporate/advance_notification_days_retrieval_crp17x1p" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:this="http://ei/corporate/advance_notification_days_retrieval_crp17x1p_http" name="AdvanceNotificationDaysRetrievalCRP17X1PHttp" targetNamespace="http://ei/corporate/advance_notification_days_retrieval_crp17x1p_http">
+  <wsdl:import location="AdvanceNotificationDaysRetrievalCRP17X1P.wsdl" namespace="http://ei/corporate/advance_notification_days_retrieval_crp17x1p"/>
+  <wsdl:binding name="AdvanceNotificationDaysRetrievalCRP17X1PHttpBinding" type="Port_0:AdvanceNotificationDaysRetrievalCRP17X1P">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetNumberOfAdvanceNotificationDays">
+      <soap:operation soapAction="GetNumberOfAdvanceNotificationDays"/>
+      <wsdl:input name="GetNumberOfAdvanceNotificationDaysRequest">
+        <soap:body parts="GetNumberOfAdvanceNotificationDaysParameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetNumberOfAdvanceNotificationDaysResponse">
+        <soap:body parts="GetNumberOfAdvanceNotificationDaysResult" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AdvanceNotificationDaysRetrievalCRP17X1PHttpService">
+    <wsdl:port binding="this:AdvanceNotificationDaysRetrievalCRP17X1PHttpBinding" name="AdvanceNotificationDaysRetrievalCRP17X1PHTTP_AdvanceNotificationDaysRetrievalCRP17X1PHttpPort">
+      <soap:address location="http://tempuri"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

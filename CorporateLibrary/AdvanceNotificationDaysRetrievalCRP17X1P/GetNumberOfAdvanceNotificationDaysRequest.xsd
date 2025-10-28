@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:bons0="http://ei/core/addressx2"
+	targetNamespace="http://ei/corporate/get_number_of_advance_notification_days_request_crp17x1p">
+	<xsd:import namespace="http://ei/core/addressx2"
+		schemaLocation="../Schemas/AddressX2.xsd">
+	</xsd:import>
+	<xsd:complexType name="GetNumberOfAdvanceNotificationDaysRequest">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="InsuredAddress"
+				type="bons0:Address">
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PlannedMailDate"
+				type="xsd:date">
+				<xsd:annotation>
+          
+        <xsd:documentation>This element contains the anticipated mailing date.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="ODENNoticeTypeCode"
+				type="xsd:string">
+				<xsd:annotation>
+          
+        <xsd:documentation>This element contains a code for the notice types from the ODEN vendor. 
+Valid options for this element are: 'C'-Cancellation, 'E'-Renewal Premium, 'F'-Free Form, 'I'-Refusal To Write, 'N'-Non Renewal, 'P'-Policy Change, 'R'- Conditional Renewal, 'T'-Reinstatement.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="ODENReasonCode"
+				type="xsd:string">
+				<xsd:annotation>
+          
+        <xsd:documentation>This element contains a code for the reason codes from the ODEN vendor. These ODEN Reason Codes do not align to the Chubb Cancellation Reason Codes. 
+Some valid options for this element are: 'CRIME'-Conviction of Crime Increasing Hazard Insured, 'NONPMNT'-Nonpayment of Premium, 'LOSREINS'- Loss of Reinsurance.  There are additional valid values.</xsd:documentation></xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="PolicyNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>
+This element identifies an insurance contract.
+				</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="InceptionDate"
+				type="xsd:date">
+				<xsd:annotation>
+          <xsd:documentation>
+This element specifies the inception date of a policy term. 
+					</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="ExpirationDate"
+				type="xsd:date">
+				<xsd:annotation>
+          <xsd:documentation>
+This element specifies the expiration date of a policy term. 
+				</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="PolicyTypeCode"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>
+This element identifies the type of the insurance contract with a code.
+The Corporate table E1T00221 contain the valid values for this element in the "POL_TY_C" column.
+</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="PolicyTypeSubCode"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>
+The element is used to divide Policy Type Code in order to provide more categories for some insurance contracts.  (This is also known as PolicySubTypeCode.)
+The Corporate table E1T00221 contain the valid values for this element if the "POL_SUB_TY_C" column.
+</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="InsurerNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>
+This element specifies the code for an indivdual company that issues policies within The Chubb Insurance Group (also known as Writing Company Code). 
+The E1T00011 Corporate Table contains valid values for this element in the "WTE_CO_C" column. 
+					</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="ProducerNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element is a Chubb ID number for an agent or broker
+This is also known as the Agent Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the "AGT_N" column.</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="ProducerSubNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>This element identifies a subdivision of business within an agent or broker.
+This also known as Sub Agent Number or Sub Producer Number.
+The AGTAGDA1 Corporate Table contains valid values for this element in the "SUB_AGT_N" column.
+
+					</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BranchAbbreviation"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>
+This element specifies the abbreviation of the Chubb office that receives premium credit for a policy.
+The E1T00031 Corporate Table contains valid values for this element in the "BR_AB" column.
+						</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="BranchNumber"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>
+This element specifies the number of the Chubb office that receives premium credit for a policy.
+The E1T00031 Corporate Table contains valid values for this element in the "BR_LOC_N" column.
+						</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>
+			<xsd:element minOccurs="1" name="InsuredName"
+				type="xsd:string">
+				<xsd:annotation>
+          <xsd:documentation>
+This element is the primary name of the Insured.
+				</xsd:documentation>
+        </xsd:annotation>
+			</xsd:element>		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

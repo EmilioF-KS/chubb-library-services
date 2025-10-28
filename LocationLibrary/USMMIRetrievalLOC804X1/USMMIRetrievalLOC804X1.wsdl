@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="USMMIRetrievalLOC804X1" targetNamespace="http://ei/location/us_mmi_retrieval_loc804x1" xmlns:bons1="http://ei/location/get_us_mmi_request_loc804x1" xmlns:bons2="http://ei/location/get_us_mmi_reply_loc804x1" xmlns:bons3="http://ei/core/simplefault" xmlns:tns="http://ei/location/us_mmi_retrieval_loc804x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/location/us_mmi_retrieval_loc804x1">
+            <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+            <xsd:import namespace="http://ei/location/get_us_mmi_reply_loc804x1" schemaLocation="GetUSMMIReply.xsd"/>
+      <xsd:import namespace="http://ei/location/get_us_mmi_request_loc804x1" schemaLocation="GetUSMMIRequest.xsd"/>
+      <xsd:element name="GetUSMMI">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSMMIRequest" nillable="true" type="bons1:GetUSMMIRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUSMMIResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetUSMMIReply" nillable="true" type="bons2:GetUSMMIReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+            <xsd:element name="SimpleFault" nillable="true" type="bons3:SimpleFault"/>
+        </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetUSMMIRequestMsg">
+    <wsdl:part element="tns:GetUSMMI" name="GetUSMMIParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSMMIResponseMsg">
+    <wsdl:part element="tns:GetUSMMIResponse" name="GetUSMMIResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetUSMMI_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFault" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="USMMIRetrievalLOC804X1">
+    <wsdl:operation name="GetUSMMI">
+      <wsdl:input message="tns:GetUSMMIRequestMsg" name="GetUSMMIRequest"/>
+      <wsdl:output message="tns:GetUSMMIResponseMsg" name="GetUSMMIResponse"/>
+            <wsdl:fault message="tns:GetUSMMI_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+        </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

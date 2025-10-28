@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map:businessObjectMap xmlns:GetUSBrushFireInformationLOC806X1ToEliasGetBrushFireRequestMap="http://LocationServices/EliasServices/LOC806X1" xmlns:GetUSBrushFireInformationRequestMsg="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Fei%252Flocation%252Fus_brush_fire_information_retrieval_loc806x1%257DGetUSBrushFireInformationRequestMsg/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:IEliasService_GetUSBrushFire_InputMessage="smo://smo/name%3Dwsdl-body/message%3D%257Bhttp%253A%252F%252Ftempuri.org%252F%257DIEliasService_GetUSBrushFire_InputMessage/xpath%3D%252Fbody/namespace%3DBOMap/smo.xsd" xmlns:map="http://www.ibm.com/xmlns/prod/websphere/wbiserver/map/6.0.0" targetNamespace="http://LocationServices/EliasServices/LOC806X1">
+  <map:name>GetUSBrushFireInformationLOC806X1ToEliasGetBrushFireRequestMap</map:name>
+  <map:inputBusinessObjectVariable businessObjectRef="GetUSBrushFireInformationRequestMsg:GetUSBrushFireInformationRequestMsg" name="GetUSBrushFireInformationRequestMsg"/>
+  <map:outputBusinessObjectVariable businessObjectRef="IEliasService_GetUSBrushFire_InputMessage:IEliasService_GetUSBrushFire_InputMessage" name="IEliasService_GetUSBrushFire_InputMessage"/>
+  <map:propertyMap executionOrder="1">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUSBrushFireInformationRequestMsg" property="GetUSBrushFireInformation/GetUSBrushFireInformationRequest/Latitude"/>
+      <map:output businessObjectVariableRef="IEliasService_GetUSBrushFire_InputMessage" property="GetUSBrushFire/request/loc_lat"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="2">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUSBrushFireInformationRequestMsg" property="GetUSBrushFireInformation/GetUSBrushFireInformationRequest/Longitude"/>
+      <map:output businessObjectVariableRef="IEliasService_GetUSBrushFire_InputMessage" property="GetUSBrushFire/request/loc_lon"/>
+    </map:move>
+  </map:propertyMap>
+  <map:propertyMap executionOrder="3">
+    <map:move>
+      <map:input businessObjectVariableRef="GetUSBrushFireInformationRequestMsg" property="GetUSBrushFireInformation/GetUSBrushFireInformationRequest/PostalStateAbbreviation"/>
+      <map:output businessObjectVariableRef="IEliasService_GetUSBrushFire_InputMessage" property="GetUSBrushFire/request/loc_state"/>
+    </map:move>
+  </map:propertyMap>
+</map:businessObjectMap>

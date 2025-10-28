@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions name="OfferingStatusRetrievalCRP24X1" targetNamespace="http://ei/corporate/offering_status_retrieval_crp24x1" xmlns:bons0="http://ei/corporate/OfferingStatusRetrievalCRP24X1" xmlns:bons1="http://ei/core/simplefault" xmlns:bons2="http://ei/corporate/get_offering_status_request_crp24x1" xmlns:bons3="http://ei/corporate/get_offering_status_reply_crp24x1" xmlns:bons4="http://ei/corporate/get_offering_status_list_reply_crp24x1" xmlns:tns="http://ei/corporate/offering_status_retrieval_crp24x1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+    <xsd:schema targetNamespace="http://ei/corporate/offering_status_retrieval_crp24x1" xmlns:bons0="http://ei/corporate/offering_status_retrieval_crp24x1">
+      <xsd:import namespace="http://ei/corporate/get_offering_status_list_reply_crp24x1" schemaLocation="GetOfferingStatusListReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_offering_status_reply_crp24x1" schemaLocation="GetOfferingStatusReply.xsd"/>
+      <xsd:import namespace="http://ei/corporate/get_offering_status_request_crp24x1" schemaLocation="GetOfferingStatusRequest.xsd"/>
+      <xsd:import namespace="http://ei/core/simplefault" schemaLocation="../PrivateSchemas/SimpleFault.xsd"/>
+      <xsd:element name="GetOfferingStatus">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetOfferingStatusRequest" nillable="true" type="bons2:GetOfferingStatusRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetOfferingStatusResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetOfferingStatusReply" nillable="true" type="bons3:GetOfferingStatusReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetOfferingStatusList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AsOfDate" nillable="true" type="xsd:date"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetOfferingStatusListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="GetOfferingStatusListReply" nillable="true" type="bons4:GetOfferingStatusListReply"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SimpleFaultReply" nillable="true" type="bons1:SimpleFault"/>
+    </xsd:schema>
+  </wsdl:types>
+    <wsdl:message name="GetOfferingStatusRequestMsg">
+    <wsdl:part element="tns:GetOfferingStatus" name="GetOfferingStatusParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetOfferingStatusResponseMsg">
+    <wsdl:part element="tns:GetOfferingStatusResponse" name="GetOfferingStatusResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetOfferingStatus_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:message name="GetOfferingStatusListRequestMsg">
+    <wsdl:part element="tns:GetOfferingStatusList" name="GetOfferingStatusListParameters"/>
+  </wsdl:message>
+    <wsdl:message name="GetOfferingStatusListResponseMsg">
+    <wsdl:part element="tns:GetOfferingStatusListResponse" name="GetOfferingStatusListResult"/>
+  </wsdl:message>
+    <wsdl:message name="GetOfferingStatusList_SimpleFaultReplyMsg">
+    <wsdl:part element="tns:SimpleFaultReply" name="SimpleFaultReply"/>
+  </wsdl:message>
+    <wsdl:portType name="OfferingStatusRetrievalCRP24X1">
+    <wsdl:operation name="GetOfferingStatus">
+      <wsdl:input message="tns:GetOfferingStatusRequestMsg" name="GetOfferingStatusRequest"/>
+      <wsdl:output message="tns:GetOfferingStatusResponseMsg" name="GetOfferingStatusResponse"/>
+      <wsdl:fault message="tns:GetOfferingStatus_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOfferingStatusList">
+      <wsdl:input message="tns:GetOfferingStatusListRequestMsg" name="GetOfferingStatusListRequest"/>
+      <wsdl:output message="tns:GetOfferingStatusListResponseMsg" name="GetOfferingStatusListResponse"/>
+      <wsdl:fault message="tns:GetOfferingStatusList_SimpleFaultReplyMsg" name="SimpleFaultReply"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>
